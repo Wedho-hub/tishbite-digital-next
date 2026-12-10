@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import CategoryChips from "@/components/blog/CategoryChips";
 import { slugify, coverObjectPosition } from "@/lib/blog";
 import { cloudinaryOptimizedUrl } from "@/lib/cloudinaryUrl";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-ZA", { year: "numeric", month: "long", day: "numeric" });
@@ -144,10 +145,10 @@ function AuditCtaCard() {
         Get a free, no-pressure audit of your website and Google presence.
       </p>
       <Link
-        href="/contact"
+        href={FREE_AUDIT_HREF}
         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-primary-dark font-bold text-xs no-underline hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
       >
-        Get a Free Audit <FaArrowRight size={10} aria-hidden="true" />
+        {FREE_AUDIT_LABEL} <FaArrowRight size={10} aria-hidden="true" />
       </Link>
     </div>
   );

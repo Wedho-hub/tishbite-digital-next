@@ -31,6 +31,7 @@ import Testimonials from "@/components/Testimonials";
 import Section, { SectionHeading } from "@/components/Section";
 import Card, { CardMuted } from "@/components/Card";
 import { useSwipeCarousel } from "@/hooks/useSwipeCarousel";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 const VIEW = { once: true, amount: 0.2 };
 
@@ -295,10 +296,10 @@ export default function HomePageContent() {
                   className="rounded-xl"
                 >
                   <Link
-                    href="/contact"
+                    href={FREE_AUDIT_HREF}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-linear-to-r from-primary-dark to-primary-light text-white font-bold text-sm no-underline"
                   >
-                    Get My Free Audit
+                    {FREE_AUDIT_LABEL}
                     <motion.span variants={{ rest: { x: 0 }, hover: { x: 5 } }} transition={{ type: "spring", stiffness: 300, damping: 18 }} aria-hidden="true">
                       <FaArrowRight />
                     </motion.span>
@@ -430,10 +431,10 @@ export default function HomePageContent() {
               For small businesses and entrepreneurs ready to attract and convert more customers
             </p>
             <Link
-              href="/contact"
+              href={FREE_AUDIT_HREF}
               className="cta-break group inline-flex items-center justify-center gap-1.5 font-bold text-sm no-underline text-primary-dark rounded-xl px-4 py-2.5"
             >
-              Claim Your Free Audit <FaArrowRight size={11} className="transition-transform duration-200 group-hover:translate-x-1.5" />
+              {FREE_AUDIT_LABEL} <FaArrowRight size={11} className="transition-transform duration-200 group-hover:translate-x-1.5" />
             </Link>
           </motion.article>
 

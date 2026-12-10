@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 import {
   FaArrowRight, FaComments, FaClipboardList,
   FaLaptopCode, FaRocket, FaCheckCircle, FaWhatsapp,
@@ -183,8 +184,8 @@ export default function HowWeWorkPageContent() {
                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
                 className="rounded-xl"
               >
-                <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-primary-dark font-bold no-underline">
-                  Get My Free Audit
+                <Link href={FREE_AUDIT_HREF} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-primary-dark font-bold no-underline">
+                  {FREE_AUDIT_LABEL}
                   <motion.span variants={{ rest: { x: 0 }, hover: { x: 5 } }} transition={{ type: "spring", stiffness: 300, damping: 18 }} aria-hidden="true">
                     <FaArrowRight />
                   </motion.span>

@@ -1,10 +1,17 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
+
+const HIDDEN_ON = ["/checkout", "/thank-you"];
 
 export default function MobileStickyBar() {
+  const pathname = usePathname();
+  if (HIDDEN_ON.some((path) => pathname?.startsWith(path))) return null;
+
   return (
     <motion.div
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden px-4 py-3 flex gap-3"
@@ -20,11 +27,11 @@ export default function MobileStickyBar() {
       transition={{ type: "spring", stiffness: 220, damping: 26, delay: 1.8 }}
     >
       <Link
-        href="/contact"
+        href={FREE_AUDIT_HREF}
         className="flex-1 flex items-center justify-center gap-2 font-bold py-3 rounded-xl text-sm no-underline text-white"
         style={{ background: "linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%)" }}
       >
-        Get Free Audit
+        {FREE_AUDIT_LABEL}
         <FaArrowRight size={11} aria-hidden="true" />
       </Link>
       <motion.a

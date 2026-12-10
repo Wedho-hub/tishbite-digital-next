@@ -20,6 +20,7 @@ import {
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import { PRODUCTS, getProductByTitle, formatZAR, installmentTotal } from "@/lib/products";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 /* ── Animation variants ─────────────────────────────── */
 const spring     = { type: "spring", stiffness: 120, damping: 18 };
@@ -476,10 +477,10 @@ export default function ServicesPageContent() {
               </ul>
             </div>
             <Link
-              href="/contact"
+              href={FREE_AUDIT_HREF}
               className="shrink-0 inline-flex items-center gap-2 bg-accent text-primary-dark font-bold px-5 py-3 rounded-xl text-sm no-underline whitespace-nowrap"
             >
-              Get Free Audit <FaArrowRight size={11} />
+              {FREE_AUDIT_LABEL} <FaArrowRight size={11} />
             </Link>
           </motion.div>
 

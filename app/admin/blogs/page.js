@@ -27,7 +27,7 @@ const SNIPPETS = [
   { label: "Pull quote", insert: ':::pullquote{cite="Source name"}\nA striking line worth pulling out on its own.\n:::' },
   { label: "Callout", insert: ':::callout{type="tip" title="Heads up"}\nA short, useful note for the reader.\n:::' },
   { label: "Key takeaways", insert: ':::keypoints{title="Key takeaways"}\n- First takeaway\n- Second takeaway\n- Third takeaway\n:::' },
-  { label: "Inline CTA", insert: '::cta{title="Want help with this?" button="Get a Free Audit" href="/contact"}' },
+  { label: "Inline CTA", insert: '::cta{title="Want help with this?" button="Get My Free Audit" href="/audit"}' },
   { label: "YouTube embed", insert: '::youtube{id="VIDEO_ID" title="Video title"}' },
   { label: "Highlight", insert: "==highlighted text==" },
 ];
