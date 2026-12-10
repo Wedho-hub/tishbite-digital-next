@@ -29,6 +29,7 @@ export default async function SeoServicePage() {
     getRelevantProjects(service.projectMatchers),
     getRelatedBlogPosts(service.relatedBlogSlugs),
   ]);
+  const { projectMatchers, ...clientService } = service;
 
   return (
     <>
@@ -36,7 +37,7 @@ export default async function SeoServicePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildServiceJsonLd(service)) }}
       />
-      <ServicePageTemplate service={service} relevantProjects={relevantProjects} relatedPosts={relatedPosts} />
+      <ServicePageTemplate service={clientService} relevantProjects={relevantProjects} relatedPosts={relatedPosts} />
     </>
   );
 }

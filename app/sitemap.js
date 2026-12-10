@@ -1,6 +1,7 @@
 import connectDB from "@/lib/db";
 import BlogPost from "@/models/BlogPost";
 import { slugify } from "@/lib/blog";
+import { SERVICES } from "@/lib/services";
 
 const BASE_URL = "https://www.tishbitedigital.co.za";
 
@@ -22,6 +23,18 @@ const STATIC_ENTRIES = [
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: 0.9,
+  },
+  ...SERVICES.map((s) => ({
+    url: `${BASE_URL}/services/${s.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.85,
+  })),
+  {
+    url: `${BASE_URL}/pricing`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.8,
   },
   {
     url: `${BASE_URL}/about`,

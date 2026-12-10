@@ -12,6 +12,7 @@ import {
   FaShieldAlt,
   FaLock,
 } from "react-icons/fa";
+import { SERVICES } from "@/lib/services";
 
 const SOCIAL = [
   {
@@ -38,11 +39,14 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/projects", label: "Projects" },
   { href: "/how-we-work", label: "How We Work" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
+
+const SERVICE_LINKS = SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.title }));
 
 export default function Footer() {
   return (
@@ -91,7 +95,7 @@ export default function Footer() {
         </div>
 
         {/* Main grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
 
           {/* Brand */}
           <motion.div
@@ -134,6 +138,42 @@ export default function Footer() {
             </p>
             <ul className="space-y-2 list-none p-0 m-0" aria-label="Quick links">
               {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <motion.div whileHover="hover" initial="rest">
+                    <Link
+                      href={link.href}
+                      className="relative inline-block text-white/60 text-sm no-underline"
+                      style={{ transition: "color 0.2s" }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-accent, #f4c95d)")}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+                    >
+                      {link.label}
+                      <motion.span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 right-0 block"
+                        style={{ height: "1px", backgroundColor: "var(--color-accent, #f4c95d)", originX: 0 }}
+                        variants={{ rest: { scaleX: 0 }, hover: { scaleX: 1 } }}
+                        transition={{ duration: 0.2 }}
+                      />
+                    </Link>
+                  </motion.div>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Services */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.09 }}
+          >
+            <p className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+              Services
+            </p>
+            <ul className="space-y-2 list-none p-0 m-0" aria-label="Services">
+              {SERVICE_LINKS.map((link) => (
                 <li key={link.href}>
                   <motion.div whileHover="hover" initial="rest">
                     <Link

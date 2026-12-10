@@ -10,7 +10,9 @@ import {
   FaInstagram,
   FaPinterestP,
   FaPhoneAlt,
+  FaChevronDown,
 } from "react-icons/fa";
+import { SERVICES } from "@/lib/services";
 
 const SOCIAL = [
   {
@@ -35,11 +37,17 @@ const SOCIAL = [
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
+  { label: "Services", dropdown: true },
+  { href: "/pricing", label: "Pricing" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
+];
+
+const SERVICE_LINKS = [
+  { href: "/services", label: "All Services" },
+  ...SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.title })),
 ];
 
 const PHONE = { href: "tel:+27640584229", number: "+27 64 058 4229" };
@@ -48,7 +56,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const togglerRef = useRef(null);
+  const servicesMenuRef = useRef(null);
 
   // Close the menu on route change — adjusted during render (React's own
   // pattern for "reset state when a prop changes") rather than in an
@@ -57,7 +68,22 @@ export default function Navbar() {
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     setMenuOpen(false);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
   }
+
+  // Desktop Services dropdown: close on an outside click, since it opens
+  // on click (not just hover) to stay usable for keyboard/touch users too.
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const handler = (e) => {
+      if (servicesMenuRef.current && !servicesMenuRef.current.contains(e.target)) {
+        setServicesOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [servicesOpen]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 40);
@@ -72,11 +98,13 @@ export default function Navbar() {
 
   useEffect(() => {
     const handler = (e) => {
-      if (e.key === "Escape" && menuOpen) closeMenu();
+      if (e.key !== "Escape") return;
+      if (menuOpen) closeMenu();
+      if (servicesOpen) setServicesOpen(false);
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [menuOpen, closeMenu]);
+  }, [menuOpen, servicesOpen, closeMenu]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -124,6 +152,54 @@ export default function Navbar() {
             {/* Nav links — underline slides in via <span> */}
             <ul className="flex flex-1 justify-center gap-0.5 list-none m-0 p-0">
               {NAV_LINKS.map((link) => {
+                if (link.dropdown) {
+                  const isActive = pathname.startsWith("/services");
+                  return (
+                    <li key={link.label} className="relative" ref={servicesMenuRef}>
+                      <button
+                        type="button"
+                        onClick={() => setServicesOpen((prev) => !prev)}
+                        aria-haspopup="true"
+                        aria-expanded={servicesOpen}
+                        className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-200 ${
+                          isActive
+                            ? "text-accent bg-white/10"
+                            : "text-white/80 hover:text-white hover:bg-white/10"
+                        }`}
+                      >
+                        {link.label}
+                        <FaChevronDown
+                          className={`transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`}
+                          size={10}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {servicesOpen && (
+                        <div
+                          role="menu"
+                          className="absolute top-full left-0 mt-2 w-64 rounded-xl border border-white/10 bg-[#0f2016] shadow-2xl py-2 overflow-hidden"
+                        >
+                          {SERVICE_LINKS.map((item) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              role="menuitem"
+                              onClick={() => setServicesOpen(false)}
+                              className={`block px-4 py-2.5 text-sm no-underline transition-colors ${
+                                pathname === item.href
+                                  ? "text-accent bg-white/10"
+                                  : "text-white/75 hover:text-white hover:bg-white/10"
+                              } ${item.href === "/services" ? "font-bold border-b border-white/10 mb-1" : "font-medium"}`}
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </li>
+                  );
+                }
+
                 const isActive = pathname === link.href;
                 return (
                   <li key={link.href}>
@@ -297,6 +373,52 @@ export default function Navbar() {
         <div className="p-6 max-w-sm mx-auto">
           <ul className="list-none m-0 p-0 space-y-1">
             {NAV_LINKS.map((link) => {
+              if (link.dropdown) {
+                const isActive = pathname.startsWith("/services");
+                return (
+                  <li key={link.label}>
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => setMobileServicesOpen((prev) => !prev)}
+                      aria-expanded={mobileServicesOpen}
+                      aria-controls="mobile-services-submenu"
+                      className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl text-lg font-semibold border-l-[3px] transition-colors duration-200 ${
+                        isActive
+                          ? "text-accent bg-white/10 border-accent"
+                          : "text-white/80 hover:text-white hover:bg-white/10 border-transparent hover:border-accent/60"
+                      }`}
+                    >
+                      {link.label}
+                      <FaChevronDown
+                        className={`transition-transform duration-200 ${mobileServicesOpen ? "rotate-180" : ""}`}
+                        size={14}
+                        aria-hidden="true"
+                      />
+                    </motion.button>
+                    {mobileServicesOpen && (
+                      <ul id="mobile-services-submenu" className="list-none m-0 pl-4 mt-1 space-y-1">
+                        {SERVICE_LINKS.map((item) => (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={closeMenu}
+                              className={`block px-4 py-2.5 rounded-lg text-base no-underline transition-colors duration-200 ${
+                                pathname === item.href
+                                  ? "text-accent bg-white/10"
+                                  : "text-white/70 hover:text-white hover:bg-white/10"
+                              } ${item.href === "/services" ? "font-bold" : "font-medium"}`}
+                            >
+                              {item.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              }
+
               const isActive = pathname === link.href;
               return (
                 <li key={link.href}>
