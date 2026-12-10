@@ -50,6 +50,7 @@ const getServicePrice = (s) => s?.price || getProductByTitle(s?.title)?.price ||
 // Numeric amount to send to checkout; null for monthly plans (not a
 // once-off PayFast purchase) so the card can route those to "Enquire" instead.
 const getCheckoutPrice = (s) => getProductByTitle(s?.title)?.numericPrice ?? null;
+const getCheckoutSlug = (s) => getProductByTitle(s?.title)?.slug ?? null;
 
 const getDescription = (s) => {
   const b = getProductByTitle(s?.title);
@@ -84,7 +85,7 @@ const PRICING_ROWS = PRODUCTS.map((p) => ({
       : "Ongoing — no long-term contract",
   maintenance: p.freeSupport ? "1 month free maintenance & support" : "—",
   notes: p.shortDescription,
-  checkoutService: p.numericPrice ? p.title : null,
+  checkoutService: p.numericPrice ? p.slug : null,
   price: p.numericPrice,
 }));
 
@@ -156,8 +157,7 @@ export default function ServicesPageContent() {
   }, []);
 
   const toggle = (id) => setExpanded((p) => ({ ...p, [id]: !p[id] }));
-  const goCheckout = (name, price) =>
-    router.push(`/checkout?service=${encodeURIComponent(name)}&price=${price}`);
+  const goCheckout = (slug) => router.push(`/checkout?service=${encodeURIComponent(slug)}`);
 
   const general = services.filter((s) => (s.category || "general") === "general");
   const bundles  = services.filter((s) => (s.category || "general") === "bundle");
@@ -167,6 +167,7 @@ export default function ServicesPageContent() {
     const isExpanded    = expanded[service._id];
     const badge         = getBadge(service);
     const checkoutPrice = getCheckoutPrice(service);
+    const checkoutSlug  = getCheckoutSlug(service);
     const product       = getProductByTitle(service.title);
     return (
       <Reveal key={service._id} as="li" variant="bounce" index={index}>
@@ -234,7 +235,7 @@ export default function ServicesPageContent() {
           {checkoutPrice ? (
             <motion.button
               className={`ml-auto flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg ${isBundle ? "bg-accent text-primary-dark" : "bg-primary text-white"}`}
-              onClick={() => goCheckout(getDisplayTitle(service), checkoutPrice)}
+              onClick={() => goCheckout(checkoutSlug)}
               aria-label={`Get started with ${getDisplayTitle(service)}`}
               whileHover="hover"
               initial="rest"
@@ -677,7 +678,7 @@ export default function ServicesPageContent() {
                       {row.checkoutService ? (
                         <motion.button
                           className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-accent text-primary-dark whitespace-nowrap"
-                          onClick={() => goCheckout(row.checkoutService, row.price)}
+                          onClick={() => goCheckout(row.checkoutService)}
                           aria-label={`Get started with ${row.service}`}
                           whileHover={{ scale: 1.06, backgroundColor: "#ffe08a", boxShadow: "0 4px 12px rgba(244,201,93,0.45)" }}
                           whileTap={{ scale: 0.95 }}

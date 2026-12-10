@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FaCheckCircle, FaWhatsapp, FaArrowRight } from "react-icons/fa";
 
 export const metadata = {
-  title: "Payment Successful | Tishbite Digital",
+  title: "Payment Successful",
   robots: { index: false, follow: false },
 };
 

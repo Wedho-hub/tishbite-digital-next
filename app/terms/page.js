@@ -1,7 +1,7 @@
 import TermsPageContent from "@/components/TermsPageContent";
 
 export const metadata = {
-  title: "Terms of Service | Tishbite Digital",
+  title: "Terms of Service",
   description:
     "The terms that apply when you use the Tishbite Digital website or engage us for web design, SEO, advertising or other digital services.",
   alternates: { canonical: "https://www.tishbitedigital.co.za/terms" },

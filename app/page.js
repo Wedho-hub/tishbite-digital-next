@@ -1,7 +1,7 @@
 import HomePageContent from "@/components/HomePageContent";
 
 export const metadata = {
-  title: "South Africa Web Design, SEO & Lead Generation | Tishbite Digital",
+  title: "South Africa Web Design, SEO & Lead Generation",
   description:
     "Websites, SEO, and digital systems built for small businesses and new entrepreneurs across South Africa — turn online traffic into real leads and sales.",
   keywords: [
