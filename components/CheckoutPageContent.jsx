@@ -14,6 +14,7 @@ import {
   FaExclamationTriangle,
 } from "react-icons/fa";
 import { PRODUCTS, getProductBySlug, formatZAR, installmentTotal } from "@/lib/products";
+import { isValidSAPhone } from "@/lib/validate";
 
 // Derived from the shared product catalog so the amount charged here always
 // matches what's advertised on the Services page — previously this list was
@@ -29,8 +30,9 @@ function validate(form) {
   if (!form.lastName.trim()) e.lastName = "Last name is required.";
   if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
     e.email = "A valid email address is required.";
-  if (form.phone && !/^[\d\s+()-]{7,15}$/.test(form.phone))
-    e.phone = "Enter a valid phone number.";
+  if (!form.phone.trim()) e.phone = "Phone / WhatsApp number is required.";
+  else if (!isValidSAPhone(form.phone))
+    e.phone = "Enter a valid South African number, e.g. 064 058 4229 or +27 64 058 4229.";
   return e;
 }
 
@@ -446,17 +448,17 @@ function CheckoutForm({ product, initialPlan, onBack }) {
                   htmlFor="phone"
                   className="block text-sm font-semibold text-text-dark mb-1.5"
                 >
-                  Phone Number{" "}
-                  <span className="text-text-muted font-normal text-xs">(optional)</span>
+                  Phone / WhatsApp Number
                 </label>
                 <input
                   id="phone"
                   name="phone"
                   type="tel"
                   autoComplete="tel"
+                  required
                   value={form.phone}
                   onChange={handleChange}
-                  placeholder="+27 64 058 4229"
+                  placeholder="e.g. 064 058 4229 or +27 64 058 4229"
                   disabled={loading}
                   className={`${inputBase} ${errors.phone ? "border-red-400 focus:ring-red-200" : "border-primary/20"}`}
                 />
