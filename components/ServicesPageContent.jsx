@@ -235,27 +235,39 @@ export default function ServicesPageContent() {
             {isExpanded ? "Show Less" : "Read More"}
           </button>
           {checkoutPrice ? (
-            <motion.button
-              className={`ml-auto flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg ${isBundle ? "bg-accent text-primary-dark" : "bg-primary text-white"}`}
-              onClick={() => goCheckout(checkoutSlug)}
-              aria-label={`Get started with ${getDisplayTitle(service)}`}
-              whileHover="hover"
-              initial="rest"
-              whileTap={{ scale: 0.95 }}
-              variants={isBundle ? {
-                rest: { y: 0, backgroundColor: "#f4c95d", boxShadow: "0 2px 6px rgba(244,201,93,0.2)" },
-                hover: { y: -2, backgroundColor: "#ffe08a", boxShadow: "0 6px 18px rgba(244,201,93,0.5)" },
-              } : {
-                rest: { y: 0, backgroundColor: "#2d6a4f", boxShadow: "0 2px 6px rgba(27,67,50,0.15)" },
-                hover: { y: -2, backgroundColor: "#1b4332", boxShadow: "0 6px 18px rgba(27,67,50,0.38)" },
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 18 }}
-            >
-              Get Started
-              <motion.span variants={{ rest: { x: 0 }, hover: { x: 3 } }} transition={{ type: "spring", stiffness: 300, damping: 18 }} aria-hidden="true">
-                <FaArrowRight size={10} />
-              </motion.span>
-            </motion.button>
+            <div className="ml-auto flex items-center gap-2">
+              <motion.button
+                className="flex items-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-lg border border-primary/20 text-primary hover:bg-primary/5"
+                onClick={() => goCheckout(checkoutSlug)}
+                aria-label={`Pay now for ${getDisplayTitle(service)}`}
+                whileTap={{ scale: 0.95 }}
+              >
+                Pay Now
+              </motion.button>
+              <motion.div
+                whileHover="hover"
+                initial="rest"
+                whileTap={{ scale: 0.95 }}
+                variants={isBundle ? {
+                  rest: { y: 0, backgroundColor: "#f4c95d", boxShadow: "0 2px 6px rgba(244,201,93,0.2)" },
+                  hover: { y: -2, backgroundColor: "#ffe08a", boxShadow: "0 6px 18px rgba(244,201,93,0.5)" },
+                } : {
+                  rest: { y: 0, backgroundColor: "#2d6a4f", boxShadow: "0 2px 6px rgba(27,67,50,0.15)" },
+                  hover: { y: -2, backgroundColor: "#1b4332", boxShadow: "0 6px 18px rgba(27,67,50,0.38)" },
+                }}
+                transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                className={`rounded-lg ${isBundle ? "text-primary-dark" : "text-white"}`}
+              >
+                <Link
+                  href="/call"
+                  className="flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg no-underline"
+                  aria-label={`Book a free 15-minute call about ${getDisplayTitle(service)}`}
+                >
+                  Book a Free Call
+                  <FaArrowRight size={10} aria-hidden="true" />
+                </Link>
+              </motion.div>
+            </div>
           ) : (
             <Link
               href={checkoutSlug ? `/contact?service=${encodeURIComponent(checkoutSlug)}` : "/contact"}
@@ -477,12 +489,20 @@ export default function ServicesPageContent() {
                 ))}
               </ul>
             </div>
-            <Link
-              href={FREE_AUDIT_HREF}
-              className="shrink-0 inline-flex items-center gap-2 bg-accent text-primary-dark font-bold px-5 py-3 rounded-xl text-sm no-underline whitespace-nowrap"
-            >
-              {FREE_AUDIT_LABEL} <FaArrowRight size={11} />
-            </Link>
+            <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+              <Link
+                href={FREE_AUDIT_HREF}
+                className="inline-flex items-center gap-2 bg-accent text-primary-dark font-bold px-5 py-3 rounded-xl text-sm no-underline whitespace-nowrap"
+              >
+                {FREE_AUDIT_LABEL} <FaArrowRight size={11} />
+              </Link>
+              <Link
+                href="/onboarding"
+                className="inline-flex items-center gap-1.5 text-white/75 hover:text-white text-xs font-semibold no-underline whitespace-nowrap"
+              >
+                Already decided? Fill out our onboarding form <FaArrowRight size={9} />
+              </Link>
+            </div>
           </motion.div>
 
           <motion.ul
@@ -678,16 +698,32 @@ export default function ServicesPageContent() {
                     <td className="px-4 py-3.5 text-white/50 text-xs">{row.notes}</td>
                     <td className="px-4 py-3.5">
                       {row.checkoutService ? (
-                        <motion.button
-                          className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-accent text-primary-dark whitespace-nowrap"
-                          onClick={() => goCheckout(row.checkoutService)}
-                          aria-label={`Get started with ${row.service}`}
-                          whileHover={{ scale: 1.06, backgroundColor: "#ffe08a", boxShadow: "0 4px 12px rgba(244,201,93,0.45)" }}
-                          whileTap={{ scale: 0.95 }}
-                          transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                        >
-                          Get Started <FaArrowRight size={9} />
-                        </motion.button>
+                        <div className="flex items-center gap-1.5">
+                          <motion.button
+                            className="flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-white/25 text-white whitespace-nowrap"
+                            onClick={() => goCheckout(row.checkoutService)}
+                            aria-label={`Pay now for ${row.service}`}
+                            whileHover={{ scale: 1.06, backgroundColor: "rgba(255,255,255,0.15)" }}
+                            whileTap={{ scale: 0.95 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                          >
+                            Pay
+                          </motion.button>
+                          <motion.div
+                            whileHover={{ scale: 1.06, backgroundColor: "#ffe08a", boxShadow: "0 4px 12px rgba(244,201,93,0.45)" }}
+                            whileTap={{ scale: 0.95 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                            className="rounded-lg bg-accent"
+                          >
+                            <Link
+                              href="/call"
+                              className="flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary-dark whitespace-nowrap no-underline"
+                              aria-label={`Book a free 15-minute call about ${row.service}`}
+                            >
+                              Call <FaArrowRight size={9} />
+                            </Link>
+                          </motion.div>
+                        </div>
                       ) : (
                         <motion.div
                           whileHover={{ scale: 1.06, backgroundColor: "rgba(255,255,255,0.22)" }}
