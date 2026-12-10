@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaWhatsapp, FaPaperPlane, FaClock, FaCalendarAlt, FaPhone, FaEnvelope, FaClipboardList, FaArrowRight } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
+import AuditForm from "@/components/AuditForm";
 import { getProductBySlug } from "@/lib/products";
 import { isValidSAPhone } from "@/lib/validate";
 import { trackEvent } from "@/lib/analytics";
@@ -184,6 +185,12 @@ export default function ContactPageContent() {
                   </motion.span>
                   Chat on WhatsApp
                 </motion.a>
+              </div>
+
+              <div className="bg-white rounded-2xl p-6 border border-primary/8 shadow-sm mb-4">
+                <p className="font-bold text-primary-dark text-sm mb-1">In a hurry? Get your free audit</p>
+                <p className="text-text-muted text-xs mb-3">4 quick questions and we&rsquo;ll WhatsApp you.</p>
+                <AuditForm source="contact" compact />
               </div>
 
               <div className="bg-white rounded-2xl p-6 border border-primary/8 shadow-sm">

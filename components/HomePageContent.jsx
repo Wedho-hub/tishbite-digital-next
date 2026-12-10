@@ -30,6 +30,7 @@ import Hero from "@/components/Hero";
 import Testimonials from "@/components/Testimonials";
 import Section, { SectionHeading } from "@/components/Section";
 import Card, { CardMuted } from "@/components/Card";
+import AuditForm from "@/components/AuditForm";
 import { useSwipeCarousel } from "@/hooks/useSwipeCarousel";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
@@ -457,6 +458,19 @@ export default function HomePageContent() {
               Read Latest Insights <FaArrowRight size={11} className="transition-transform duration-200 group-hover:translate-x-1.5" />
             </Link>
           </Card>
+        </div>
+
+        <div className="max-w-md mx-auto mt-6 bg-white rounded-2xl p-5 sm:p-6 border border-primary/10 shadow-lg">
+          <h3
+            className="text-base sm:text-lg font-bold text-primary-dark mb-1"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Prefer to start right here?
+          </h3>
+          <p className="text-text-muted text-xs mb-3">
+            4 quick questions and we&rsquo;ll WhatsApp you your free audit.
+          </p>
+          <AuditForm source="home" compact />
         </div>
       </Section>
 
