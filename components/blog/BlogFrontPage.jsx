@@ -3,6 +3,7 @@ import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import Reveal from "@/components/Reveal";
 import CategoryChips from "@/components/blog/CategoryChips";
+import LeadMagnet from "@/components/LeadMagnet";
 import { slugify, coverObjectPosition } from "@/lib/blog";
 import { cloudinaryOptimizedUrl } from "@/lib/cloudinaryUrl";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
@@ -158,6 +159,7 @@ function SidebarRail({ categories }) {
   return (
     <aside className="space-y-6">
       <AuditCtaCard />
+      <LeadMagnet source="blog-index" />
 
       {categories?.length > 0 && (
         <div className="rounded-xl border border-primary/15 bg-surface-tint p-5">
@@ -236,8 +238,9 @@ export default function BlogFrontPage({ posts, categories, activeCategory }) {
           </div>
         </div>
       ) : (
-        <div className="max-w-md mx-auto">
+        <div className="max-w-md mx-auto space-y-6">
           <AuditCtaCard />
+          <LeadMagnet source="blog-index" />
         </div>
       )}
     </div>
