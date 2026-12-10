@@ -268,7 +268,7 @@ export default function ServicePageTemplate({ service, relevantProjects = [], re
             >
               Ready to talk about {service.title.toLowerCase()}?
             </h3>
-            <p className="text-primary-dark/70 text-sm m-0">
+            <p className="text-primary-dark/80 text-sm m-0">
               Message us on WhatsApp or request a free Website &amp; SEO audit — no obligation.
             </p>
           </div>

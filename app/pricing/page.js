@@ -3,7 +3,7 @@ import PricingPageContent from "@/components/PricingPageContent";
 const SITE_URL = "https://www.tishbitedigital.co.za";
 
 export const metadata = {
-  title: "Pricing & Payment Options | Tishbite Digital",
+  title: "Pricing & Payment Options",
   description:
     "Real starting prices for website design, SEO, branding, WhatsApp setup and growth bundles in South Africa — with instalment plans, no quote required to see what things cost.",
   alternates: { canonical: `${SITE_URL}/pricing` },

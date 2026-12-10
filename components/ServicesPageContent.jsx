@@ -110,7 +110,7 @@ export default function ServicesPageContent() {
             >
               Want to combine a few of these?
             </h3>
-            <p className="text-primary-dark/70 text-sm m-0">
+            <p className="text-primary-dark/80 text-sm m-0">
               See every price, growth bundle and instalment option in one place.
             </p>
           </div>
