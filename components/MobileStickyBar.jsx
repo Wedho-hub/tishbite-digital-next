@@ -38,14 +38,15 @@ export default function MobileStickyBar() {
         href="https://wa.me/27640584229?text=Hello%20Tishbite%20Digital,%20I%20am%20interested%20in%20your%20services."
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="flex items-center justify-center gap-1.5 text-primary-dark font-bold py-3 px-5 rounded-xl text-sm no-underline"
+        aria-label="WhatsApp us"
+        className="flex items-center justify-center gap-1.5 text-primary-dark font-bold py-3 px-4 rounded-xl text-sm no-underline whitespace-nowrap"
         style={{ background: "#25d366" }}
         whileHover={{ backgroundColor: "#1db954" }}
         whileTap={{ scale: 0.94 }}
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
       >
-        <FaWhatsapp size={20} aria-hidden="true" />
+        <FaWhatsapp size={18} aria-hidden="true" />
+        WhatsApp us
       </motion.a>
     </motion.div>
   );
