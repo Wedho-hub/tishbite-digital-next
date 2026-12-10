@@ -1,9 +1,12 @@
 import ServicesPageContent from "@/components/ServicesPageContent";
+import { SERVICES } from "@/lib/services";
+
+const SITE_URL = "https://www.tishbitedigital.co.za";
 
 export const metadata = {
-  title: "Website Design, SEO & Marketing in South Africa",
+  title: "Website Design, SEO & Digital Marketing Services in South Africa",
   description:
-    "Website design, SEO, ads, and WhatsApp automation built for small businesses and new entrepreneurs across South Africa who want real growth, not just a website.",
+    "Website design, SEO, Google Business Profile, WhatsApp setup, branding, custom web apps and digital marketing for small businesses and new entrepreneurs across South Africa.",
   keywords: [
     "website design South Africa",
     "SEO services small business South Africa",
@@ -14,31 +17,40 @@ export const metadata = {
     "startup digital services South Africa",
   ],
   alternates: {
-    canonical: "https://www.tishbitedigital.co.za/services",
+    canonical: `${SITE_URL}/services`,
   },
   openGraph: {
     title: "Website Design, SEO & Digital Marketing Services",
-    description:
-      "Growth-focused digital services for South African businesses.",
-    url: "https://www.tishbitedigital.co.za/services",
-    images: [{ url: "https://www.tishbitedigital.co.za/assets/tishbiteHero.png" }],
+    description: "Growth-focused digital services for South African businesses.",
+    url: `${SITE_URL}/services`,
+    images: [{ url: `${SITE_URL}/assets/tishbiteHero.png` }],
   },
 };
 
 const servicesStructuredData = {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Digital Services — Tishbite Digital",
-  description:
-    "Website design, SEO, digital marketing, and automation services for South African businesses.",
-  url: "https://www.tishbitedigital.co.za/services",
-  provider: { "@id": "https://www.tishbitedigital.co.za/#organization" },
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Lead-Generating Website Development" },
-    { "@type": "ListItem", position: 2, name: "Local SEO & Google Visibility" },
-    { "@type": "ListItem", position: 3, name: "WhatsApp & CRM Automation" },
-    { "@type": "ListItem", position: 4, name: "Meta & Google Ads Management" },
-    { "@type": "ListItem", position: 5, name: "Brand Identity & Design" },
+  "@graph": [
+    {
+      "@type": "ItemList",
+      name: "Digital Services — Tishbite Digital",
+      description:
+        "Website design, SEO, Google Business Profile, WhatsApp setup, branding, custom web apps and digital marketing for South African businesses.",
+      url: `${SITE_URL}/services`,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      itemListElement: SERVICES.map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: s.title,
+        url: `${SITE_URL}/services/${s.slug}`,
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+      ],
+    },
   ],
 };
 
