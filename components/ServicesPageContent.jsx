@@ -78,6 +78,7 @@ const FALLBACK_SERVICES = [...FALLBACK_GENERAL, ...FALLBACK_BUNDLES];
 
 const PRICING_ROWS = PRODUCTS.map((p) => ({
   service: p.title,
+  slug: p.slug,
   startingPrice: p.price,
   subscription: p.installment
     ? `${p.installment.months} monthly instalments of ${formatZAR(p.installment.amount)} (${formatZAR(installmentTotal(p.installment))} total)`
@@ -257,7 +258,7 @@ export default function ServicesPageContent() {
             </motion.button>
           ) : (
             <Link
-              href="/contact"
+              href={checkoutSlug ? `/contact?service=${encodeURIComponent(checkoutSlug)}` : "/contact"}
               className={`ml-auto flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg no-underline ${isBundle ? "bg-accent text-primary-dark" : "bg-primary text-white"}`}
               aria-label={`Enquire about ${getDisplayTitle(service)}`}
             >
@@ -695,7 +696,7 @@ export default function ServicesPageContent() {
                           className="rounded-lg border border-white/20 bg-white/10 inline-flex"
                         >
                           <Link
-                            href="/contact"
+                            href={row.slug ? `/contact?service=${encodeURIComponent(row.slug)}` : "/contact"}
                             className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg text-white whitespace-nowrap no-underline"
                           >
                             Enquire <FaArrowRight size={9} />

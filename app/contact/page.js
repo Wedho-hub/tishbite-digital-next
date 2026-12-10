@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import ContactPageContent from "@/components/ContactPageContent";
 
 export const metadata = {
@@ -20,5 +21,9 @@ export const metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactPageContent />;
+  return (
+    <Suspense fallback={null}>
+      <ContactPageContent />
+    </Suspense>
+  );
 }

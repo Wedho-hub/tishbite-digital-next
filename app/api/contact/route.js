@@ -2,16 +2,32 @@ import nodemailer from "nodemailer";
 import connectDB from "@/lib/db";
 import Enquiry from "@/models/Enquiry";
 import { escapeHtml } from "@/lib/textToHtml";
-import { isValidEmail } from "@/lib/validate";
+import { isValidEmail, isValidSAPhone } from "@/lib/validate";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
-function buildNotificationHtml({ name, email, service, message }) {
+const SERVICE_GROUP_LABELS = {
+  "free-audit": "Free audit",
+  website: "Website",
+  "google-seo": "Google & SEO",
+  branding: "Branding",
+  "not-sure": "Not sure (recommend for me)",
+};
+
+function buildNotificationHtml({ name, email, phone, service, message }) {
   name = escapeHtml(name);
   email = escapeHtml(email);
+  phone = phone ? escapeHtml(phone) : phone;
   service = service ? escapeHtml(service) : service;
   message = escapeHtml(message);
+
+  const phoneRow = phone
+    ? `<tr>
+        <td style="padding:8px 0;font-weight:bold;color:#374151;width:110px;vertical-align:top;">WhatsApp:</td>
+        <td style="padding:8px 0;color:#555;">${phone}</td>
+      </tr>`
+    : "";
 
   const serviceRow = service
     ? `<tr>
@@ -41,6 +57,7 @@ function buildNotificationHtml({ name, email, service, message }) {
           <td style="padding:8px 0;font-weight:bold;color:#374151;vertical-align:top;">Email:</td>
           <td style="padding:8px 0;"><a href="mailto:${email}" style="color:#1b4332;font-weight:bold;">${email}</a></td>
         </tr>
+        ${phoneRow}
         ${serviceRow}
         <tr>
           <td style="padding:8px 0;font-weight:bold;color:#374151;vertical-align:top;">Message:</td>
@@ -121,14 +138,18 @@ export async function POST(request) {
       return Response.json({ error: "Too many requests. Please try again later." }, { status: 429 });
     }
 
-    const { name, email, service, message } = await request.json();
+    const { name, email, phone, service, message, package: packageName } = await request.json();
 
-    if (!name?.trim() || !email?.trim() || !message?.trim()) {
-      return Response.json({ error: "Name, email, and message are required." }, { status: 400 });
+    if (!name?.trim() || !email?.trim() || !phone?.trim() || !message?.trim()) {
+      return Response.json({ error: "Name, email, WhatsApp number, and message are required." }, { status: 400 });
     }
 
     if (!isValidEmail(email)) {
       return Response.json({ error: "Invalid email address." }, { status: 400 });
+    }
+
+    if (!isValidSAPhone(phone.trim())) {
+      return Response.json({ error: "Please enter a valid South African WhatsApp or phone number." }, { status: 400 });
     }
 
     const smtpUser = process.env.ZOHO_SMTP_USER;
@@ -147,8 +168,9 @@ export async function POST(request) {
       auth: { user: smtpUser, pass: smtpPass },
     });
 
-    const serviceLabel = service?.trim() || null;
-    const subjectSuffix = serviceLabel ? ` — ${serviceLabel}` : "";
+    const serviceLabel = SERVICE_GROUP_LABELS[service?.trim()] || service?.trim() || null;
+    const packageLabel = packageName?.trim() || null;
+    const subjectSuffix = packageLabel ? ` — ${packageLabel}` : serviceLabel ? ` — ${serviceLabel}` : "";
 
     await Promise.all([
       transporter.sendMail({
@@ -156,7 +178,7 @@ export async function POST(request) {
         to: notifyTo,
         replyTo: email,
         subject: `New Enquiry from ${name}${subjectSuffix}`,
-        html: buildNotificationHtml({ name, email, service: serviceLabel, message }),
+        html: buildNotificationHtml({ name, email, phone, service: packageLabel || serviceLabel, message }),
       }),
       transporter.sendMail({
         from: `"Tishbite Digital" <${smtpUser}>`,
@@ -169,7 +191,14 @@ export async function POST(request) {
     // Best-effort: also persist the enquiry for the admin dashboard
     try {
       await connectDB();
-      await Enquiry.create({ name, email, message });
+      await Enquiry.create({
+        name,
+        email,
+        phone,
+        message,
+        service: packageLabel || serviceLabel || "",
+        source: "contact",
+      });
     } catch (dbErr) {
       console.error("DB persistence failed (non-fatal):", dbErr.message);
     }

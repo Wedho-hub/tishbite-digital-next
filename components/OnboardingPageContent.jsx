@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { FaWhatsapp, FaPaperPlane, FaClipboardList } from "react-icons/fa";
+import { FaPaperPlane, FaClipboardList } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
+import { trackEvent } from "@/lib/analytics";
 
 const MARKETING_CHANNELS = ["Google/SEO", "Facebook/Instagram", "WhatsApp", "Referrals", "Print/Flyers", "None yet", "Other"];
 const GOALS = ["More leads/enquiries", "Better Google visibility", "Professional rebrand", "Automate follow-up", "Sell products online", "Other"];
@@ -96,9 +98,9 @@ function CheckboxGroup({ options, selected, onToggle }) {
 }
 
 export default function OnboardingPageContent() {
+  const router = useRouter();
   const [form, setForm] = useState(INITIAL_FORM);
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
@@ -131,7 +133,6 @@ export default function OnboardingPageContent() {
     if (Object.keys(errs).length > 0) return;
 
     setLoading(true);
-    setSuccess(false);
     setSubmitError("");
     try {
       const res = await fetch("/api/onboarding", {
@@ -141,52 +142,14 @@ export default function OnboardingPageContent() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Submission failed. Please try again.");
-      setSuccess(true);
-      setForm(INITIAL_FORM);
-      setFieldErrors({});
+      trackEvent("onboarding_submit");
+      router.push("/thank-you?offer=onboarding");
     } catch (err) {
       setSubmitError(err?.message || "Failed to submit. Please try again.");
     } finally {
       setLoading(false);
     }
   };
-
-  if (success) {
-    return (
-      <>
-        <PageHeader title="Onboarding" subtitle="New client onboarding" />
-        <section className="py-20 bg-bg">
-          <div className="container mx-auto px-4 max-w-lg text-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4 }}
-              className="bg-white rounded-2xl border border-green-200 p-8"
-            >
-              <p className="text-4xl mb-3">✅</p>
-              <h2 className="font-bold text-primary-dark text-xl mb-2" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-                Thank you — we&apos;ve got everything we need
-              </h2>
-              <p className="text-text-muted text-sm mb-5">
-                We&apos;ll review your answers and come back to you within 24 hours with next steps and a tailored quote.
-              </p>
-              <motion.a
-                href="https://wa.me/27640584229?text=Hi%20Tishbite%20Digital,%20I%20just%20completed%20the%20onboarding%20form."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#25d366] text-primary-dark font-bold px-5 py-3 rounded-xl text-sm no-underline"
-                whileHover={{ y: -2, backgroundColor: "#1db954", boxShadow: "0 8px 22px rgba(37,211,102,0.45)" }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 300, damping: 18 }}
-              >
-                <FaWhatsapp /> Chat with us now on WhatsApp
-              </motion.a>
-            </motion.div>
-          </div>
-        </section>
-      </>
-    );
-  }
 
   return (
     <>
