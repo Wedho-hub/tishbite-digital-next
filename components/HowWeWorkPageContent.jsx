@@ -159,7 +159,7 @@ export default function HowWeWorkPageContent() {
         {/* CTA */}
         <motion.div
           variants={itemVariants}
-          className="bg-linear-to-r from-primary-dark via-primary to-primary-light rounded-2xl p-10 text-center"
+          className="bg-linear-to-r from-primary-dark to-primary rounded-2xl p-10 text-center"
         >
           <h2
             className="text-2xl lg:text-3xl font-extrabold text-white mb-3"
@@ -167,7 +167,7 @@ export default function HowWeWorkPageContent() {
           >
             Ready to start the conversation?
           </h2>
-          <p className="text-white/70 text-base max-w-lg mx-auto mb-6">
+          <p className="text-white/85 text-base max-w-lg mx-auto mb-6">
             Tell us about your business and we&apos;ll map out the right growth plan — no pressure, no obligation.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">

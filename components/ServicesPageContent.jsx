@@ -751,7 +751,7 @@ export default function ServicesPageContent() {
       {/* ═══════════════════════════════════════════════
           Section 5 — CTA  (gradient)
       ════════════════════════════════════════════════ */}
-      <section className="py-16 bg-linear-to-r from-primary-dark via-primary to-primary-light">
+      <section className="py-16 bg-linear-to-r from-primary-dark to-primary">
         <motion.div
           className="container mx-auto px-4 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-6"
           variants={stagger}
@@ -766,7 +766,7 @@ export default function ServicesPageContent() {
             >
               Not sure where to start?
             </h3>
-            <p className="text-white/70 text-sm m-0">
+            <p className="text-white/85 text-sm m-0">
               See exactly how we turn your goals into a clear growth plan — step by step.
             </p>
           </motion.div>
