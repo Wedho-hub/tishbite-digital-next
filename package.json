@@ -10,6 +10,7 @@
     "lint:post": "node --env-file=.env.local scripts/lint-post.mjs"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.1",
     "@tailwindcss/typography": "^0.5.20",
     "axios": "^1.17.0",
     "bcryptjs": "^3.0.3",

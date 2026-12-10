@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
+import { trackEvent } from "@/lib/analytics";
 
 const HIDDEN_ON = ["/checkout", "/thank-you"];
 
@@ -39,6 +40,7 @@ export default function MobileStickyBar() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp us"
+        onClick={() => trackEvent("whatsapp_click", { placement: "sticky-bar" })}
         className="flex items-center justify-center gap-1.5 text-primary-dark font-bold py-3 px-4 rounded-xl text-sm no-underline whitespace-nowrap"
         style={{ background: "#25d366" }}
         whileHover={{ backgroundColor: "#1db954" }}

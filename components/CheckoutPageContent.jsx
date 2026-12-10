@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 import { PRODUCTS, getProductBySlug, formatZAR, installmentTotal } from "@/lib/products";
 import { isValidSAPhone } from "@/lib/validate";
+import { trackEvent } from "@/lib/analytics";
 
 // Derived from the shared product catalog so the amount charged here always
 // matches what's advertised on the Services page — previously this list was
@@ -233,6 +234,7 @@ function CheckoutForm({ product, initialPlan, onBack }) {
       return;
     }
     setLoading(true);
+    trackEvent("begin_checkout", { slug: product.slug, payment_type: paymentType, value: displayAmount, currency: "ZAR" });
     try {
       const res = await fetch("/api/payments/initiate", {
         method: "POST",
@@ -244,6 +246,7 @@ function CheckoutForm({ product, initialPlan, onBack }) {
         throw new Error(err.message || "Failed to initiate payment.");
       }
       const { pfUrl, params } = await res.json();
+      trackEvent("checkout_redirect_payfast", { slug: product.slug, payment_type: paymentType });
       submitToPayFast(pfUrl, params);
     } catch (err) {
       setApiError(err.message || "Something went wrong. Please try again.");

@@ -1,6 +1,8 @@
 import { Montserrat, Inter, Fraunces, Source_Serif_4, Noto_Serif_Hebrew, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import PublicWrapper from "@/components/PublicWrapper";
+import Analytics from "@/components/Analytics";
+import ConsentBanner from "@/components/ConsentBanner";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -106,6 +108,8 @@ export default function RootLayout({ children }) {
     >
       <body className="flex flex-col min-h-screen bg-bg text-text-dark">
         <PublicWrapper>{children}</PublicWrapper>
+        <Analytics />
+        <ConsentBanner />
       </body>
     </html>
   );

@@ -1,14 +1,27 @@
 import Link from "next/link";
 import { FaCheckCircle, FaWhatsapp, FaArrowRight } from "react-icons/fa";
+import connectDB from "@/lib/db";
+import Payment from "@/models/Payment";
+import PaymentSuccessTracker from "@/components/PaymentSuccessTracker";
 
 export const metadata = {
   title: "Payment Successful",
   robots: { index: false, follow: false },
 };
 
-export default function PaymentSuccessPage() {
+export default async function PaymentSuccessPage({ searchParams }) {
+  const { ref } = await searchParams;
+  let payment = null;
+  if (ref) {
+    await connectDB();
+    payment = await Payment.findOne({ internalRef: ref }).lean();
+  }
+
   return (
     <section className="min-h-screen bg-bg flex items-center justify-center px-4 py-20">
+      {payment && (
+        <PaymentSuccessTracker transactionId={ref} value={payment.amount} service={payment.service} />
+      )}
       <div className="w-full max-w-md bg-white rounded-2xl border border-primary/10 shadow-lg p-8 text-center">
         <div className="w-20 h-20 rounded-full bg-green-50 border-4 border-green-200 flex items-center justify-center mx-auto mb-6">
           <FaCheckCircle size={36} className="text-green-500" />
