@@ -62,9 +62,11 @@ export default function ServicePageTemplate({ service, relevantProjects = [], re
           >
             {service.h1}
           </h1>
-          <p className="text-white/75 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-            {service.intro}
-          </p>
+          <div className="text-white/75 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl space-y-3">
+            {service.intro.split("\n\n").map((para) => (
+              <p key={para.slice(0, 24)} className="m-0">{para}</p>
+            ))}
+          </div>
           <div className="flex flex-wrap gap-3">
             <motion.a
               href={waHref}
@@ -120,7 +122,11 @@ export default function ServicePageTemplate({ service, relevantProjects = [], re
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <SectionHeading kicker="Our Process">How we work</SectionHeading>
-            <p className="text-primary-dark/80 text-sm leading-relaxed">{service.howWeWork}</p>
+            <div className="text-primary-dark/80 text-sm leading-relaxed space-y-3">
+              {service.howWeWork.split("\n\n").map((para) => (
+                <p key={para.slice(0, 24)} className="m-0">{para}</p>
+              ))}
+            </div>
           </div>
           <Link
             href="/how-we-work"
