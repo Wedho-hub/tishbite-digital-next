@@ -1,4 +1,5 @@
 import HowWeWorkPageContent from "@/components/HowWeWorkPageContent";
+import { HOW_WE_WORK_STEPS } from "@/lib/howWeWorkSteps";
 
 export const metadata = {
   title: "Our Process: How We Build Digital Growth Systems",
@@ -20,6 +21,28 @@ export const metadata = {
   },
 };
 
+const howToStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How Tishbite Digital Builds Your Growth System",
+  description:
+    "Our transparent, collaborative 4-step process: Discovery, Strategy, Development, and Launch.",
+  step: HOW_WE_WORK_STEPS.map((step) => ({
+    "@type": "HowToStep",
+    position: Number(step.number),
+    name: step.title,
+    text: step.body,
+  })),
+};
+
 export default function HowWeWorkPage() {
-  return <HowWeWorkPageContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToStructuredData) }}
+      />
+      <HowWeWorkPageContent />
+    </>
+  );
 }

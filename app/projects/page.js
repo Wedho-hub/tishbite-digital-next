@@ -45,8 +45,29 @@ export const metadata = {
 export default async function ProjectsPage() {
   const projects = await getProjects();
 
+  const projectsStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Web Design & Digital Projects — Tishbite Digital",
+    description:
+      "Portfolio of website design, web development, and digital transformation projects built for South African businesses.",
+    url: "https://www.tishbitedigital.co.za/projects",
+    itemListElement: projects.map((project, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: project.title,
+      url: project.link || "https://www.tishbitedigital.co.za/projects",
+    })),
+  };
+
   return (
     <>
+      {projects.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsStructuredData) }}
+        />
+      )}
       <ProjectsPageContent initialProjects={projects} />
       <CaseStudiesSection />
     </>

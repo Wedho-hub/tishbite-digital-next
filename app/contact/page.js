@@ -20,10 +20,24 @@ export const metadata = {
   },
 };
 
+const contactStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Tishbite Digital",
+  url: "https://www.tishbitedigital.co.za/contact",
+  about: { "@id": "https://www.tishbitedigital.co.za/#organization" },
+};
+
 export default function ContactPage() {
   return (
-    <Suspense fallback={null}>
-      <ContactPageContent />
-    </Suspense>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactStructuredData) }}
+      />
+      <Suspense fallback={null}>
+        <ContactPageContent />
+      </Suspense>
+    </>
   );
 }
