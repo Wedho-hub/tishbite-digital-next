@@ -170,7 +170,7 @@ export default function LeadMagnet({ source = "blog" }) {
         <p className="mt-3 text-red-200 text-xs" role="alert">{submitError}</p>
       )}
 
-      <p className="text-white/60 text-xs mt-3 mb-0">
+      <p className="text-white/85 text-xs mt-3 mb-0">
         We&rsquo;ll email you the checklist. Unsubscribe anytime.
       </p>
     </div>

@@ -498,7 +498,7 @@ export default function ServicesPageContent() {
               </Link>
               <Link
                 href="/onboarding"
-                className="inline-flex items-center gap-1.5 text-white/75 hover:text-white text-xs font-semibold no-underline whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-white/85 hover:text-white text-xs font-semibold no-underline whitespace-nowrap"
               >
                 Already decided? Fill out our onboarding form <FaArrowRight size={9} />
               </Link>

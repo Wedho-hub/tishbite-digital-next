@@ -149,7 +149,7 @@ export default function ContactPageContent() {
                 >
                   Start Your Digital Transformation
                 </p>
-                <p className="text-white/70 text-sm leading-relaxed mb-5">
+                <p className="text-white/85 text-sm leading-relaxed mb-5">
                   Whether you need a professional website, CRM integration, automation system, or SEO-driven marketing strategy — we structure systems that scale your business.
                 </p>
                 <div className="space-y-3 mb-5">

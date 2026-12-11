@@ -129,7 +129,7 @@ function ServicePicker({ onSelect }) {
                   {isFromPrice ? p.price : formatZAR(p.numericPrice)}
                 </p>
                 {p.installment && (
-                  <p className={`text-xs mb-1 ${isFeatured ? "text-white/70" : "text-text-muted"}`}>
+                  <p className={`text-xs mb-1 ${isFeatured ? "text-white/85" : "text-text-muted"}`}>
                     or {p.installment.months} × {formatZAR(p.installment.amount)}/mo ({formatZAR(installmentTotal(p.installment))} total)
                   </p>
                 )}
@@ -283,10 +283,10 @@ function CheckoutForm({ product, initialPlan, onBack }) {
               </h2>
 
               <div className="mb-4">
-                <p className="text-white/60 text-xs uppercase tracking-wide mb-1">Service</p>
+                <p className="text-white/85 text-xs uppercase tracking-wide mb-1">Service</p>
                 <p className="font-bold text-sm leading-snug">{service}</p>
                 {isFromPrice && (
-                  <p className="text-white/60 text-xs mt-1.5 leading-relaxed">
+                  <p className="text-white/85 text-xs mt-1.5 leading-relaxed">
                     Deposit / starting price — the final amount is scoped to your project.
                   </p>
                 )}
@@ -299,7 +299,7 @@ function CheckoutForm({ product, initialPlan, onBack }) {
 
               {installInfo && (
                 <div className="mb-4">
-                  <p className="text-white/60 text-xs uppercase tracking-wide mb-2">
+                  <p className="text-white/85 text-xs uppercase tracking-wide mb-2">
                     Payment Option
                   </p>
                   <div className="flex gap-2">
@@ -319,7 +319,7 @@ function CheckoutForm({ product, initialPlan, onBack }) {
                     ))}
                   </div>
                   {paymentType === "installment" && (
-                    <p className="text-white/70 text-xs mt-2">
+                    <p className="text-white/85 text-xs mt-2">
                       {installInfo.months} monthly payments of {formatZAR(installInfo.amount)} each
                       {" "}({formatZAR(installmentTotal(installInfo))} total)
                     </p>
@@ -328,7 +328,7 @@ function CheckoutForm({ product, initialPlan, onBack }) {
               )}
 
               <div className="border-t border-white/15 pt-4 mb-5">
-                <p className="text-white/60 text-xs uppercase tracking-wide mb-1">
+                <p className="text-white/85 text-xs uppercase tracking-wide mb-1">
                   {paymentType === "installment" ? "Today's Payment" : "Total Amount"}
                 </p>
                 <p className="text-3xl font-extrabold text-accent">
@@ -345,7 +345,7 @@ function CheckoutForm({ product, initialPlan, onBack }) {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 mt-5 text-white/60 text-xs pt-4 border-t border-white/15">
+              <div className="flex items-center gap-2 mt-5 text-white/85 text-xs pt-4 border-t border-white/15">
                 <FaLock size={10} />
                 <span>
                   Secured by <strong className="text-white/80">PayFast</strong>

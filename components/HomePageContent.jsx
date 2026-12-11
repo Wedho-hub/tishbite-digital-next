@@ -355,7 +355,7 @@ export default function HomePageContent() {
               and lead-capture flow so you know exactly what is stopping more
               enquiries.
             </p>
-            <p className="text-xs mb-4 text-white/60">
+            <p className="text-xs mb-4 text-white/85">
               For small businesses and entrepreneurs ready to attract and convert more customers
             </p>
             <Link
