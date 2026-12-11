@@ -423,6 +423,45 @@ export default function HomePageContent() {
       {/* Testimonials — tint surface, handled inside the component */}
       <Testimonials />
 
+      {/* ── Founder Story (light) ── */}
+      <Section surface="light" dividerNext="dark">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEW}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col sm:flex-row items-center gap-8 max-w-3xl mx-auto"
+        >
+          <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full overflow-hidden border-4 border-accent/30 shadow-md">
+            <Image
+              src="/assets/profilePic.jpg"
+              alt="Wellington Dhliwayo — Founder of Tishbite Digital"
+              fill
+              sizes="128px"
+              className="object-cover"
+            />
+          </div>
+          <div className="text-center sm:text-left">
+            <SectionHeading kicker="Who's Behind This" className="text-xl lg:text-2xl">
+              Built by a tradesman who became a developer
+            </SectionHeading>
+            <p className="text-text-muted text-sm leading-relaxed mb-3">
+              Tishbite Digital was founded by Wellington Dhliwayo — 10 years on
+              site as a trade-tested journeyman before becoming a full-stack
+              developer. That background shapes how we work: measure first,
+              build to spec, test before handover, and stand behind what we
+              deliver.
+            </p>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 font-bold text-sm no-underline text-primary hover:text-primary-dark transition-colors"
+            >
+              Read our full story <FaArrowRight size={11} aria-hidden="true" />
+            </Link>
+          </div>
+        </motion.div>
+      </Section>
+
       {/* ── FAQ (dark) ── */}
       <Section surface="dark" texture dividerNext="light">
         <SectionHeading kicker="Questions We Solve" center>

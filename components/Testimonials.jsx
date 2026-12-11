@@ -48,7 +48,7 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <Section surface="tint" dividerNext="dark">
+    <Section surface="tint" dividerNext="light">
       <SectionHeading kicker="Client Results" center>
         What South African businesses say about us
       </SectionHeading>
