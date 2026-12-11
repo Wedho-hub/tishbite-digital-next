@@ -1,7 +1,7 @@
 import UnsubscribePageContent from "@/components/UnsubscribePageContent";
 
 export const metadata = {
-  title: "Unsubscribe | Tishbite Digital",
+  title: "Unsubscribe",
   robots: { index: false, follow: false },
 };
 

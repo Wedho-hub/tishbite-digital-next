@@ -3,8 +3,10 @@ import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import Reveal from "@/components/Reveal";
 import CategoryChips from "@/components/blog/CategoryChips";
+import LeadMagnet from "@/components/LeadMagnet";
 import { slugify, coverObjectPosition } from "@/lib/blog";
 import { cloudinaryOptimizedUrl } from "@/lib/cloudinaryUrl";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-ZA", { year: "numeric", month: "long", day: "numeric" });
@@ -144,10 +146,10 @@ function AuditCtaCard() {
         Get a free, no-pressure audit of your website and Google presence.
       </p>
       <Link
-        href="/contact"
+        href={FREE_AUDIT_HREF}
         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-primary-dark font-bold text-xs no-underline hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
       >
-        Get a Free Audit <FaArrowRight size={10} aria-hidden="true" />
+        {FREE_AUDIT_LABEL} <FaArrowRight size={10} aria-hidden="true" />
       </Link>
     </div>
   );
@@ -157,6 +159,7 @@ function SidebarRail({ categories }) {
   return (
     <aside className="space-y-6">
       <AuditCtaCard />
+      <LeadMagnet source="blog-index" />
 
       {categories?.length > 0 && (
         <div className="rounded-xl border border-primary/15 bg-surface-tint p-5">
@@ -235,8 +238,9 @@ export default function BlogFrontPage({ posts, categories, activeCategory }) {
           </div>
         </div>
       ) : (
-        <div className="max-w-md mx-auto">
+        <div className="max-w-md mx-auto space-y-6">
           <AuditCtaCard />
+          <LeadMagnet source="blog-index" />
         </div>
       )}
     </div>

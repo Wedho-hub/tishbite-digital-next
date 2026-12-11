@@ -12,7 +12,7 @@ export default function NotFound() {
         Page Not Found
       </h1>
       <p className="text-text-muted max-w-md mb-8">
-        The page you're looking for doesn't exist or may have moved. Let's get
+        The page you&apos;re looking for doesn&apos;t exist or may have moved. Let&apos;s get
         you back on track.
       </p>
       <div className="flex flex-wrap gap-3 justify-center">

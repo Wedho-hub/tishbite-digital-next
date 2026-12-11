@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { FaArrowRight, FaCheckCircle, FaWhatsapp } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -85,6 +86,8 @@ export default function Hero() {
       aria-label="Tishbite Digital helping South African businesses get more clients online"
     >
       {/* Background photo — lightly scrimmed only enough to keep text readable, with a subtle scroll parallax */}
+      {/* TODO(Wedho): swap for a real, on-brand photo (your team, a client site,
+          or your own workspace) — this is a generic stock-style background. */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <Image
           ref={bgRef}
@@ -174,10 +177,10 @@ export default function Hero() {
                   className="rounded-xl"
                 >
                   <Link
-                    href="/contact"
+                    href={FREE_AUDIT_HREF}
                     className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-linear-to-r from-primary to-primary-light text-white ring-1 ring-white/20 font-bold text-[0.98rem] no-underline"
                   >
-                    <span>Get Free Website &amp; SEO Audit</span>
+                    <span>{FREE_AUDIT_LABEL}</span>
                     <motion.span
                       variants={{ rest: { x: 0 }, hover: { x: 5 } }}
                       transition={{ type: "spring", stiffness: 300, damping: 18 }}

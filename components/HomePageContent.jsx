@@ -3,8 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import CountUp from "react-countup";
-import { useInView } from "react-intersection-observer";
 import {
   FaBullhorn,
   FaBlog,
@@ -14,12 +12,6 @@ import {
   FaSearch,
   FaWhatsapp,
   FaGlobeAfrica,
-  FaRocket,
-  FaShoppingCart,
-  FaBriefcase,
-  FaUserMd,
-  FaHammer,
-  FaBuilding,
   FaCode,
   FaPaintBrush,
   FaPen,
@@ -30,7 +22,11 @@ import Hero from "@/components/Hero";
 import Testimonials from "@/components/Testimonials";
 import Section, { SectionHeading } from "@/components/Section";
 import Card, { CardMuted } from "@/components/Card";
+import AuditForm from "@/components/AuditForm";
 import { useSwipeCarousel } from "@/hooks/useSwipeCarousel";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
+import { PROJECTS } from "@/lib/projects";
+import { WHO_WE_HELP } from "@/lib/audiences";
 
 const VIEW = { once: true, amount: 0.2 };
 
@@ -94,72 +90,6 @@ const FAQ_ITEMS = [
   },
 ];
 
-const PROJECTS = [
-  {
-    img: "/assets/MaffyPic.png",
-    name: "Maffy Online",
-    desc: "Corporate HR & recruitment website",
-    link: "https://maffyonline.netlify.app/",
-  },
-  {
-    img: "/assets/fogPic.png",
-    name: "FOG Educare",
-    desc: "Early childhood education website",
-    link: null,
-  },
-  {
-    img: "/assets/toolTrackPic.png",
-    name: "Tool Tracking App",
-    desc: "Full-stack inventory management system",
-    link: "https://tooltracking.netlify.app/",
-  },
-  {
-    img: "/assets/churchWebPic.png",
-    name: "Church Website",
-    desc: "Community & ministry web presence",
-    link: "https://inkosiyezasdachurch.netlify.app/",
-  },
-  {
-    img: "/assets/kupumaPic.png",
-    name: "Kupuma",
-    desc: "Funeral & repatriation services website",
-    link: "https://kupuma.vercel.app/",
-  },
-];
-
-const WHO_WE_HELP = [
-  {
-    Icon: FaRocket,
-    label: "New Entrepreneurs",
-    desc: "Launch your idea with a credible brand, website, and digital presence from day one.",
-  },
-  {
-    Icon: FaShoppingCart,
-    label: "Retail & Product Businesses",
-    desc: "Drive traffic to your store or online shop and turn browsers into paying customers.",
-  },
-  {
-    Icon: FaBriefcase,
-    label: "Freelancers & Consultants",
-    desc: "Build authority, attract better clients, and stop relying on word-of-mouth alone.",
-  },
-  {
-    Icon: FaUserMd,
-    label: "Health & Wellness Providers",
-    desc: "Connect with clients searching for your treatments, sessions, or products online.",
-  },
-  {
-    Icon: FaHammer,
-    label: "Trades, Crafts & Creatives",
-    desc: "Show your work professionally and get enquiries from clients who value quality.",
-  },
-  {
-    Icon: FaBuilding,
-    label: "Growing SMEs & Startups",
-    desc: "Scale your systems, reach new markets, and compete with bigger players digitally.",
-  },
-];
-
 const TEAM_SKILLS = [
   { Icon: FaCode, label: "Web Development" },
   { Icon: FaBullhorn, label: "Digital Marketing" },
@@ -173,19 +103,12 @@ const LOCAL_SEO_POINTS = [
   "Lead magnets and WhatsApp conversion paths that reduce friction",
 ];
 
-const STATS = [
-  { end: 50, suffix: "+", label: "Businesses supported with online growth systems" },
-  { end: 120, suffix: "%", label: "Average traffic uplift achieved through SEO and structured pages" },
-  { end: 24, suffix: "", label: "Lead capture & automation systems deployed" },
-];
-
 /* ── Page ───────────────────────────────────────────────────────────────
    Section rhythm: Hero (dark, own component) → Digital Growth Intro
    (light) → What We Improve (tint) → Who We Serve (dark) → Lead Magnets
-   (break) → Stats (light) → Testimonials (tint) → FAQ (dark) → Selected
-   Projects (light). Never the same surface twice in a row. ──────────── */
+   (break) → Testimonials (tint) → Founder Story (light) → FAQ (dark) →
+   Selected Projects (light). Never the same surface twice in a row. ──── */
 export default function HomePageContent() {
-  const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.3 });
   const {
     containerRef: projectsContainerRef,
     trackRef: projectsTrackRef,
@@ -295,10 +218,10 @@ export default function HomePageContent() {
                   className="rounded-xl"
                 >
                   <Link
-                    href="/contact"
+                    href={FREE_AUDIT_HREF}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-linear-to-r from-primary-dark to-primary-light text-white font-bold text-sm no-underline"
                   >
-                    Get My Free Audit
+                    {FREE_AUDIT_LABEL}
                     <motion.span variants={{ rest: { x: 0 }, hover: { x: 5 } }} transition={{ type: "spring", stiffness: 300, damping: 18 }} aria-hidden="true">
                       <FaArrowRight />
                     </motion.span>
@@ -400,13 +323,14 @@ export default function HomePageContent() {
       </Section>
 
       {/* ── Lead Magnets (break — pattern isolation) ── */}
-      <Section surface="break" dividerNext="light">
+      <Section surface="break" dividerNext="tint">
         <SectionHeading kicker="Lead Magnets That Convert" center>
           Turn website traffic into conversations and clients
         </SectionHeading>
         <p className="text-primary-dark/85 max-w-xl text-base text-center mx-auto -mt-6 mb-10">
-          Strong SEO and GEO performance starts with clear offers, answer-first
-          content, and fast next steps for high-intent visitors.
+          Showing up on Google — and in AI tools like ChatGPT — starts with
+          clear offers, answer-first content, and fast next steps for
+          visitors who are ready to buy.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           <motion.article
@@ -426,14 +350,14 @@ export default function HomePageContent() {
               and lead-capture flow so you know exactly what is stopping more
               enquiries.
             </p>
-            <p className="text-xs mb-4 text-white/60">
+            <p className="text-xs mb-4 text-white/85">
               For small businesses and entrepreneurs ready to attract and convert more customers
             </p>
             <Link
-              href="/contact"
+              href={FREE_AUDIT_HREF}
               className="cta-break group inline-flex items-center justify-center gap-1.5 font-bold text-sm no-underline text-primary-dark rounded-xl px-4 py-2.5"
             >
-              Claim Your Free Audit <FaArrowRight size={11} className="transition-transform duration-200 group-hover:translate-x-1.5" />
+              {FREE_AUDIT_LABEL} <FaArrowRight size={11} className="transition-transform duration-200 group-hover:translate-x-1.5" />
             </Link>
           </motion.article>
 
@@ -457,29 +381,62 @@ export default function HomePageContent() {
             </Link>
           </Card>
         </div>
-      </Section>
 
-      {/* ── Stats (light) ── */}
-      <Section surface="light" dividerNext="tint">
-        <SectionHeading center>Focused on measurable business growth</SectionHeading>
-        <div ref={statsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {STATS.map(({ end, suffix, label }, i) => (
-            <Card key={label} variant="stat" index={i} icon={FaRocket}>
-              <p
-                className="text-4xl lg:text-5xl font-extrabold text-primary-dark mb-2"
-                aria-label={`${end}${suffix} ${label}`}
-              >
-                {statsInView ? <CountUp end={end} duration={2.2} /> : end}
-                {suffix}
-              </p>
-              <CardMuted className="max-w-55 mx-auto">{label}</CardMuted>
-            </Card>
-          ))}
+        <div className="max-w-md mx-auto mt-6 bg-white rounded-2xl p-5 sm:p-6 border border-primary/10 shadow-lg">
+          <h3
+            className="text-base sm:text-lg font-bold text-primary-dark mb-1"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Prefer to start right here?
+          </h3>
+          <p className="text-text-muted text-xs mb-3">
+            4 quick questions and we&rsquo;ll WhatsApp you your free audit.
+          </p>
+          <AuditForm source="home" compact />
         </div>
       </Section>
 
       {/* Testimonials — tint surface, handled inside the component */}
       <Testimonials />
+
+      {/* ── Founder Story (light) ── */}
+      <Section surface="light" dividerNext="dark">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEW}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col sm:flex-row items-center gap-8 max-w-3xl mx-auto"
+        >
+          <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-full overflow-hidden border-4 border-accent/30 shadow-md">
+            <Image
+              src="/assets/profilePic.jpg"
+              alt="Wellington Dhliwayo — Founder of Tishbite Digital"
+              fill
+              sizes="128px"
+              className="object-cover"
+            />
+          </div>
+          <div className="text-center sm:text-left">
+            <SectionHeading kicker="Who's Behind This" className="text-xl lg:text-2xl">
+              Built by a tradesman who became a developer
+            </SectionHeading>
+            <p className="text-text-muted text-sm leading-relaxed mb-3">
+              Tishbite Digital was founded by Wellington Dhliwayo — 10 years on
+              site as a trade-tested journeyman before becoming a full-stack
+              developer. That background shapes how we work: measure first,
+              build to spec, test before handover, and stand behind what we
+              deliver.
+            </p>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-1.5 font-bold text-sm no-underline text-primary hover:text-primary-dark transition-colors"
+            >
+              Read our full story <FaArrowRight size={11} aria-hidden="true" />
+            </Link>
+          </div>
+        </motion.div>
+      </Section>
 
       {/* ── FAQ (dark) ── */}
       <Section surface="dark" texture dividerNext="light">
@@ -525,8 +482,8 @@ export default function HomePageContent() {
                   >
                     <div className="relative aspect-4/3 overflow-hidden">
                       <Image
-                        src={project.img}
-                        alt=""
+                        src={project.image}
+                        alt={project.title}
                         width={300}
                         height={225}
                         sizes="(max-width: 640px) 70vw, 220px"
@@ -537,15 +494,15 @@ export default function HomePageContent() {
                       <div className="absolute inset-0 bg-linear-to-t from-primary-dark/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
                     <div className="p-3 text-center">
-                      <p className="font-bold text-primary-dark text-sm m-0 group-hover:text-primary transition-colors duration-200">{project.name}</p>
-                      <p className="text-text-muted text-xs m-0">{project.desc}</p>
+                      <p className="font-bold text-primary-dark text-sm m-0 group-hover:text-primary transition-colors duration-200">{project.title}</p>
+                      <p className="text-text-muted text-xs m-0">{project.tagline}</p>
                     </div>
                   </motion.div>
                 </motion.div>
               );
               return project.link ? (
                 <a
-                  key={project.name}
+                  key={project._id}
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -555,7 +512,7 @@ export default function HomePageContent() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
-                <div key={project.name} className="w-45 sm:w-55 shrink-0">
+                <div key={project._id} className="w-45 sm:w-55 shrink-0">
                   {card}
                 </div>
               );
@@ -577,7 +534,7 @@ export default function HomePageContent() {
           <div className="flex items-center" role="tablist" aria-label="Project slides">
             {PROJECTS.map((project, i) => (
               <button
-                key={project.name}
+                key={project._id}
                 type="button"
                 role="tab"
                 aria-selected={i === projectsActiveIndex}

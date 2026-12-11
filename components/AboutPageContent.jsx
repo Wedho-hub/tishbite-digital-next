@@ -81,7 +81,7 @@ export default function AboutPageContent() {
     <div className="overflow-hidden">
       {/* ── Hero ── */}
       <motion.section
-        className="py-16 bg-linear-to-br from-primary-dark via-primary to-primary-light text-center"
+        className="py-16 bg-linear-to-br from-primary-dark to-primary text-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7 }}
@@ -106,7 +106,7 @@ export default function AboutPageContent() {
             About Tishbite Digital
           </motion.h1>
           <motion.p
-            className="text-white/70 text-base max-w-2xl mx-auto"
+            className="text-white/85 text-base max-w-2xl mx-auto"
             variants={fadeUp}
             initial="hidden"
             animate="visible"
@@ -410,7 +410,7 @@ export default function AboutPageContent() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-16 bg-linear-to-r from-primary-dark via-primary to-primary-light" aria-labelledby="about-cta-heading">
+      <section className="py-16 bg-linear-to-r from-primary-dark to-primary" aria-labelledby="about-cta-heading">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={vp} className="flex flex-col items-center">
             <Eyebrow light>Let&apos;s Work Together</Eyebrow>
@@ -421,7 +421,7 @@ export default function AboutPageContent() {
             >
               Ready to Build Something Great?
             </h2>
-            <p className="text-white/70 text-base max-w-lg mb-6">
+            <p className="text-white/85 text-base max-w-lg mb-6">
               Whether you need a web development team or a growth partner for your business — let&apos;s talk about what&apos;s possible.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">

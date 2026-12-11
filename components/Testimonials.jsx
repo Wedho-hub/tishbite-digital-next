@@ -6,48 +6,7 @@ import { motion } from "framer-motion";
 import { FaStar, FaGoogle, FaCheckCircle, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useSwipeCarousel } from "@/hooks/useSwipeCarousel";
 import Section, { SectionHeading } from "@/components/Section";
-
-// Real reviews from Tishbite Digital's Google Business Profile.
-const FALLBACK_REVIEWS = [
-  {
-    _id: "google-sam",
-    name: "Anthon Sam",
-    rating: 5,
-    quote:
-      "Tishbite Digital did an amazing job with my website. As a small business owner, I really appreciated their professionalism and support. Highly recommend!",
-    source: "Google Review",
-  },
-  {
-    _id: "google-gambinga",
-    name: "Mavis Gambinga",
-    rating: 5,
-    quote: "We hired Tishbite to build our company website from scratch.",
-    source: "Google Review",
-  },
-  {
-    _id: "google-muchati",
-    name: "Philemon Muchati",
-    rating: 5,
-    quote: "We have been with Tishbite Digital so well, very reliable and highly recommended.",
-    source: "Google Review",
-  },
-  {
-    _id: "google-chishiri",
-    name: "Tendai Chishiri",
-    rating: 5,
-    quote: "Tishbite Digital delivered beyond expectations.",
-    source: "Google Review",
-  },
-  {
-    _id: "google-mutiramanja",
-    name: "Benson Mutiramanja",
-    rating: 5,
-    quote: "Thank you for doing best bro.",
-    source: "Google Review",
-  },
-];
-
-const GOOGLE_REVIEW_URL = "https://g.page/r/CcbaVAYMBDDAEBM/review";
+import { FALLBACK_TESTIMONIALS, GOOGLE_REVIEW_URL } from "@/lib/testimonials";
 
 // Same 3-step accent rotation Card.jsx uses, applied here by hand since
 // these cards live inside a GSAP-Draggable track rather than a Reveal grid.
@@ -68,7 +27,7 @@ function getInitials(name = "") {
 }
 
 export default function Testimonials() {
-  const [reviews, setReviews] = useState(FALLBACK_REVIEWS);
+  const [reviews, setReviews] = useState(FALLBACK_TESTIMONIALS);
   const { containerRef, trackRef, activeIndex, goTo, next, prev, canPrev, canNext } =
     useSwipeCarousel(reviews.length);
 
@@ -89,7 +48,7 @@ export default function Testimonials() {
   }, []);
 
   return (
-    <Section surface="tint" dividerNext="dark">
+    <Section surface="tint" dividerNext="light">
       <SectionHeading kicker="Client Results" center>
         What South African businesses say about us
       </SectionHeading>

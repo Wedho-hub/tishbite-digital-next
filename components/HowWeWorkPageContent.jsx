@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
+import { HOW_WE_WORK_STEPS } from "@/lib/howWeWorkSteps";
 import {
   FaArrowRight, FaComments, FaClipboardList,
   FaLaptopCode, FaRocket, FaCheckCircle, FaWhatsapp,
@@ -16,52 +18,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
-const STEPS = [
-  {
-    number: "01",
-    Icon: FaComments,
-    title: "Discovery & Consultation",
-    body: "We start with a focused conversation about your business goals, target audience, and what you want digital to do for you. No jargon, no long forms — just a clear picture of where you are and where you want to go.",
-    bullets: [
-      "Free 30-min audit or strategy call",
-      "We assess your website, SEO, and current lead flow",
-      "You receive honest feedback before any commitment",
-    ],
-  },
-  {
-    number: "02",
-    Icon: FaClipboardList,
-    title: "Strategy & Planning",
-    body: "We map out a tailored plan with clear deliverables, timelines, and milestones. You'll know exactly what you're getting, when, and what it costs — no surprises.",
-    bullets: [
-      "Scoped proposal with itemised deliverables",
-      "Instalment payment plan options available",
-      "Project timeline agreed before work begins",
-    ],
-  },
-  {
-    number: "03",
-    Icon: FaLaptopCode,
-    title: "Design & Development",
-    body: "We build your website, SEO structure, or growth system using modern tools and conversion-focused design principles. You're kept in the loop at every stage with updates and review checkpoints.",
-    bullets: [
-      "Mobile-first, fast-loading builds",
-      "Regular progress check-ins via WhatsApp or email",
-      "Content, copy, and imagery review included",
-    ],
-  },
-  {
-    number: "04",
-    Icon: FaRocket,
-    title: "Launch & Ongoing Support",
-    body: "We review everything together, make final adjustments, and launch with confidence. Our support continues after launch — we don't disappear once the project goes live.",
-    bullets: [
-      "1 month free post-launch support on our growth bundles (Business Launch, Digital Foundation, Growth Acceleration, Revenue Automation and Enterprise)",
-      "SEO monitoring and ranking checks",
-      "Ongoing retainer or update plans available",
-    ],
-  },
-];
+const STEP_ICONS = [FaComments, FaClipboardList, FaLaptopCode, FaRocket];
 
 export default function HowWeWorkPageContent() {
   return (
@@ -94,7 +51,9 @@ export default function HowWeWorkPageContent() {
 
         {/* Steps */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {STEPS.map((step) => (
+          {HOW_WE_WORK_STEPS.map((step, i) => {
+            const Icon = STEP_ICONS[i];
+            return (
             <motion.div
               key={step.number}
               variants={itemVariants}
@@ -111,7 +70,7 @@ export default function HowWeWorkPageContent() {
                   {step.number}
                 </span>
                 <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <step.Icon className="text-primary text-lg" aria-hidden="true" />
+                  <Icon className="text-primary text-lg" aria-hidden="true" />
                 </div>
               </div>
               <h2
@@ -132,7 +91,8 @@ export default function HowWeWorkPageContent() {
                 ))}
               </ul>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Trust bar */}
@@ -158,7 +118,7 @@ export default function HowWeWorkPageContent() {
         {/* CTA */}
         <motion.div
           variants={itemVariants}
-          className="bg-linear-to-r from-primary-dark via-primary to-primary-light rounded-2xl p-10 text-center"
+          className="bg-linear-to-r from-primary-dark to-primary rounded-2xl p-10 text-center"
         >
           <h2
             className="text-2xl lg:text-3xl font-extrabold text-white mb-3"
@@ -166,7 +126,7 @@ export default function HowWeWorkPageContent() {
           >
             Ready to start the conversation?
           </h2>
-          <p className="text-white/70 text-base max-w-lg mx-auto mb-6">
+          <p className="text-white/85 text-base max-w-lg mx-auto mb-6">
             Tell us about your business and we&apos;ll map out the right growth plan — no pressure, no obligation.
           </p>
           <div className="flex flex-wrap gap-3 justify-center">
@@ -183,8 +143,8 @@ export default function HowWeWorkPageContent() {
                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
                 className="rounded-xl"
               >
-                <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-primary-dark font-bold no-underline">
-                  Get My Free Audit
+                <Link href={FREE_AUDIT_HREF} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-primary-dark font-bold no-underline">
+                  {FREE_AUDIT_LABEL}
                   <motion.span variants={{ rest: { x: 0 }, hover: { x: 5 } }} transition={{ type: "spring", stiffness: 300, damping: 18 }} aria-hidden="true">
                     <FaArrowRight />
                   </motion.span>

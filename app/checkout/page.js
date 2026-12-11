@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import CheckoutPageContent from "@/components/CheckoutPageContent";
 
 export const metadata = {
-  title: "Secure Checkout | Tishbite Digital",
+  title: "Secure Checkout",
   description: "Complete your payment securely via PayFast.",
   robots: { index: false, follow: false },
 };

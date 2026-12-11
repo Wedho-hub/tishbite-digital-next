@@ -5,33 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaPinterestP,
-  FaPhoneAlt,
-} from "react-icons/fa";
-
-const SOCIAL = [
-  {
-    href: "https://web.facebook.com/profile.php?id=61584656188539",
-    Icon: FaFacebookF,
-    label: "Facebook",
-    color: "#1877F2",
-  },
-  {
-    href: "https://www.instagram.com/tishbitedigital/",
-    Icon: FaInstagram,
-    label: "Instagram",
-    color: "#E1306C",
-  },
-  {
-    href: "https://za.pinterest.com/Tishbite_Digital/",
-    Icon: FaPinterestP,
-    label: "Pinterest",
-    color: "#E60023",
-  },
-];
+import { FaPhoneAlt, FaArrowRight } from "react-icons/fa";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -158,63 +133,39 @@ export default function Navbar() {
               })}
             </ul>
 
-            {/* Social icons + Phone */}
+            {/* Audit CTA + Phone */}
             <div className="flex items-center gap-3 shrink-0">
-              <div className="flex gap-2">
-                {SOCIAL.map(({ href, Icon, label, color }) => (
-                  <motion.a
-                    key={href}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${label} (opens in a new tab)`}
-                    className="w-8 h-8 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: color }}
-                    whileHover={{ scale: 1.18, filter: "brightness(1.15)" }}
-                    whileTap={{ scale: 0.88 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                  >
-                    <Icon size={13} className="text-white" />
-                  </motion.a>
-                ))}
-              </div>
-
               <motion.a
                 href={PHONE.href}
                 aria-label={`Call Tishbite Digital on ${PHONE.number}`}
-                className="flex items-center gap-2 bg-accent text-primary-dark font-bold text-sm px-3 py-2 rounded-lg no-underline"
-                whileHover={{ y: -2, boxShadow: "0 6px 18px rgba(244,201,93,0.55)" }}
-                whileTap={{ scale: 0.95 }}
+                className="flex items-center gap-2 text-white/80 hover:text-white font-semibold text-sm px-2 no-underline"
+                whileHover={{ x: 2 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
               >
                 <FaPhoneAlt size={12} />
                 {PHONE.number}
               </motion.a>
+
+              <motion.div
+                whileHover={{ y: -2, boxShadow: "0 6px 18px rgba(244,201,93,0.55)" }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 300, damping: 18 }}
+              >
+                <Link
+                  href={FREE_AUDIT_HREF}
+                  className="flex items-center gap-2 bg-accent text-primary-dark font-bold text-sm px-3.5 py-2 rounded-lg no-underline whitespace-nowrap"
+                >
+                  {FREE_AUDIT_LABEL}
+                  <FaArrowRight size={11} aria-hidden="true" />
+                </Link>
+              </motion.div>
             </div>
           </div>
 
           {/* ─── Mobile header ─── */}
           <div className="flex lg:hidden flex-col py-2">
-            {/* Top row: socials + phone */}
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex gap-1.5">
-                {SOCIAL.map(({ href, Icon, label, color }) => (
-                  <motion.a
-                    key={href}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${label} (opens in a new tab)`}
-                    className="w-7 h-7 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: color }}
-                    whileHover={{ scale: 1.18, filter: "brightness(1.15)" }}
-                    whileTap={{ scale: 0.88 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                  >
-                    <Icon size={11} className="text-white" />
-                  </motion.a>
-                ))}
-              </div>
+            {/* Top row: phone */}
+            <div className="flex items-center justify-end mb-2">
               <motion.a
                 href={PHONE.href}
                 aria-label={`Call Tishbite Digital on ${PHONE.number}`}

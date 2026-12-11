@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import ContactPageContent from "@/components/ContactPageContent";
 
 export const metadata = {
@@ -19,6 +20,24 @@ export const metadata = {
   },
 };
 
+const contactStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Tishbite Digital",
+  url: "https://www.tishbitedigital.co.za/contact",
+  about: { "@id": "https://www.tishbitedigital.co.za/#organization" },
+};
+
 export default function ContactPage() {
-  return <ContactPageContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactStructuredData) }}
+      />
+      <Suspense fallback={null}>
+        <ContactPageContent />
+      </Suspense>
+    </>
+  );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { authFetch, resolveUploadUrl } from "@/lib/adminApi";
 import { FaEdit, FaTrash, FaTimes, FaSync, FaEye, FaEyeSlash, FaExclamationTriangle } from "react-icons/fa";
 import {
@@ -27,7 +28,7 @@ const SNIPPETS = [
   { label: "Pull quote", insert: ':::pullquote{cite="Source name"}\nA striking line worth pulling out on its own.\n:::' },
   { label: "Callout", insert: ':::callout{type="tip" title="Heads up"}\nA short, useful note for the reader.\n:::' },
   { label: "Key takeaways", insert: ':::keypoints{title="Key takeaways"}\n- First takeaway\n- Second takeaway\n- Third takeaway\n:::' },
-  { label: "Inline CTA", insert: '::cta{title="Want help with this?" button="Get a Free Audit" href="/contact"}' },
+  { label: "Inline CTA", insert: '::cta{title="Want help with this?" button="Get My Free Audit" href="/audit"}' },
   { label: "YouTube embed", insert: '::youtube{id="VIDEO_ID" title="Video title"}' },
   { label: "Highlight", insert: "==highlighted text==" },
 ];
@@ -539,7 +540,7 @@ export default function ManageBlogsPage() {
               {editing && currentImageUrl && !imagePreview && (
                 <div className="mb-2">
                   <p className="text-[#0f2016]/50 text-xs mb-1">Current image:</p>
-                  <img src={currentImageUrl} alt="Current" className="w-24 h-16 object-cover rounded-lg border border-[#0f2016]/10" />
+                  <Image src={currentImageUrl} alt="Current" width={96} height={64} unoptimized className="w-24 h-16 object-cover rounded-lg border border-[#0f2016]/10" />
                 </div>
               )}
               <input
@@ -552,7 +553,7 @@ export default function ManageBlogsPage() {
               {imagePreview && (
                 <div className="mt-2">
                   <p className="text-[#0f2016]/50 text-xs mb-1">New image:</p>
-                  <img src={imagePreview} alt="Preview" className="w-24 h-16 object-cover rounded-lg border border-[#0f2016]/10" />
+                  <Image src={imagePreview} alt="Preview" width={96} height={64} unoptimized className="w-24 h-16 object-cover rounded-lg border border-[#0f2016]/10" />
                 </div>
               )}
             </div>
@@ -622,10 +623,12 @@ export default function ManageBlogsPage() {
           <div className="bg-bg rounded-2xl border border-[#0f2016]/8 p-6 overflow-y-auto max-h-[calc(100vh-8rem)] lg:sticky lg:top-6">
             {(imagePreview || currentImageUrl) && (
               <div className="relative h-40 rounded-xl overflow-hidden mb-5 bg-surface-tint">
-                <img
+                <Image
                   src={imagePreview || currentImageUrl}
                   alt=""
-                  className="w-full h-full object-cover"
+                  fill
+                  unoptimized
+                  className="object-cover"
                   style={{ objectPosition: coverFocus }}
                 />
               </div>
@@ -673,11 +676,13 @@ export default function ManageBlogsPage() {
             className={`flex items-center gap-4 px-5 py-4 ${i > 0 ? "border-t border-[#0f2016]/6" : ""}`}
           >
             {blog.image && (
-              <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-[#0f2016]/5">
-                <img
+              <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-[#0f2016]/5">
+                <Image
                   src={resolveUploadUrl(blog.image)}
                   alt={blog.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  unoptimized
+                  className="object-cover"
                 />
               </div>
             )}

@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa";
 import LiteYouTube from "@/components/blog/LiteYouTube";
 import { trackEvent } from "@/lib/analytics";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 // Render components for the custom remark-directive blocks authors can
 // type straight into Markdown (":::pullquote", "::youtube{id=...}" etc
@@ -76,7 +77,7 @@ export function Keypoints({ title, children }) {
   );
 }
 
-export function Cta({ title, button, href = "/contact" }) {
+export function Cta({ title, button, href = FREE_AUDIT_HREF }) {
   const isWhatsapp = href.includes("wa.me");
   const handleClick = () => {
     trackEvent("cta_click", { placement: "inline", href });
@@ -90,7 +91,7 @@ export function Cta({ title, button, href = "/contact" }) {
         onClick={handleClick}
         className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent text-primary-dark font-bold text-sm no-underline hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
       >
-        {button || "Get a Free Audit"} <FaArrowRight size={12} aria-hidden="true" />
+        {button || FREE_AUDIT_LABEL} <FaArrowRight size={12} aria-hidden="true" />
       </Link>
     </div>
   );

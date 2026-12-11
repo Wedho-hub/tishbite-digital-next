@@ -1,4 +1,5 @@
 import ServicesPageContent from "@/components/ServicesPageContent";
+import { getZarPerUsd } from "@/lib/currency";
 
 export const metadata = {
   title: "Website Design, SEO & Marketing in South Africa",
@@ -42,14 +43,15 @@ const servicesStructuredData = {
   ],
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const rate = await getZarPerUsd();
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesStructuredData) }}
       />
-      <ServicesPageContent />
+      <ServicesPageContent rate={rate} />
     </>
   );
 }

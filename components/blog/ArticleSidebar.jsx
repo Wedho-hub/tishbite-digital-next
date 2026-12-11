@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FaArrowRight, FaListUl } from "react-icons/fa";
 import { trackEvent } from "@/lib/analytics";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 function CtaCard() {
   return (
@@ -13,11 +14,11 @@ function CtaCard() {
         Get a free, no-pressure audit of your website and Google presence.
       </p>
       <Link
-        href="/contact"
+        href={FREE_AUDIT_HREF}
         onClick={() => trackEvent("cta_click", { placement: "sidebar" })}
         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-primary-dark font-bold text-xs no-underline hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
       >
-        Get a Free Audit <FaArrowRight size={10} aria-hidden="true" />
+        {FREE_AUDIT_LABEL} <FaArrowRight size={10} aria-hidden="true" />
       </Link>
     </div>
   );

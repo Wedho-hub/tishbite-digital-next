@@ -19,7 +19,10 @@ import {
 } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
-import { PRODUCTS, getProductByTitle, formatZAR, installmentTotal } from "@/lib/products";
+import CurrencyToggle from "@/components/CurrencyToggle";
+import { useCurrencyToggle } from "@/hooks/useCurrencyToggle";
+import { PRODUCTS, getProductByTitle, installmentTotal } from "@/lib/products";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 /* ── Animation variants ─────────────────────────────── */
 const spring     = { type: "spring", stiffness: 120, damping: 18 };
@@ -50,6 +53,7 @@ const getServicePrice = (s) => s?.price || getProductByTitle(s?.title)?.price ||
 // Numeric amount to send to checkout; null for monthly plans (not a
 // once-off PayFast purchase) so the card can route those to "Enquire" instead.
 const getCheckoutPrice = (s) => getProductByTitle(s?.title)?.numericPrice ?? null;
+const getCheckoutSlug = (s) => getProductByTitle(s?.title)?.slug ?? null;
 
 const getDescription = (s) => {
   const b = getProductByTitle(s?.title);
@@ -76,15 +80,13 @@ const FALLBACK_SERVICES = [...FALLBACK_GENERAL, ...FALLBACK_BUNDLES];
 
 const PRICING_ROWS = PRODUCTS.map((p) => ({
   service: p.title,
+  slug: p.slug,
   startingPrice: p.price,
-  subscription: p.installment
-    ? `${p.installment.months} monthly instalments of ${formatZAR(p.installment.amount)} (${formatZAR(installmentTotal(p.installment))} total)`
-    : p.numericPrice
-      ? "Once-off, or ask about instalments"
-      : "Ongoing — no long-term contract",
+  installment: p.installment,
+  numericPrice: p.numericPrice,
   maintenance: p.freeSupport ? "1 month free maintenance & support" : "—",
   notes: p.shortDescription,
-  checkoutService: p.numericPrice ? p.title : null,
+  checkoutService: p.numericPrice ? p.slug : null,
   price: p.numericPrice,
 }));
 
@@ -113,8 +115,9 @@ function SectionLabel({ children }) {
   );
 }
 
-export default function ServicesPageContent() {
+export default function ServicesPageContent({ rate }) {
   const router = useRouter();
+  const { currency, setCurrency, formatAmount, formatPrice } = useCurrencyToggle(rate);
   const [services,       setServices]       = useState(FALLBACK_SERVICES);
   const [expanded,       setExpanded]       = useState({});
   const [showAllGeneral, setShowAllGeneral] = useState(false);
@@ -156,8 +159,7 @@ export default function ServicesPageContent() {
   }, []);
 
   const toggle = (id) => setExpanded((p) => ({ ...p, [id]: !p[id] }));
-  const goCheckout = (name, price) =>
-    router.push(`/checkout?service=${encodeURIComponent(name)}&price=${price}`);
+  const goCheckout = (slug) => router.push(`/checkout?service=${encodeURIComponent(slug)}`);
 
   const general = services.filter((s) => (s.category || "general") === "general");
   const bundles  = services.filter((s) => (s.category || "general") === "bundle");
@@ -167,13 +169,27 @@ export default function ServicesPageContent() {
     const isExpanded    = expanded[service._id];
     const badge         = getBadge(service);
     const checkoutPrice = getCheckoutPrice(service);
+    const checkoutSlug  = getCheckoutSlug(service);
     const product       = getProductByTitle(service.title);
     return (
       <Reveal key={service._id} as="li" variant="bounce" index={index}>
       <motion.div
         whileTap={{ scale: 0.98 }}
-        className={`relative flex flex-col bg-white rounded-2xl p-6 border ${isBundle ? "border-accent/30" : "border-primary/10"} shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300`}
+        className={`group relative flex flex-col bg-white rounded-2xl p-6 border ${isBundle ? "border-accent/30" : "border-primary/10"} shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-primary/40 transition-all duration-300 ${product?.slug ? "cursor-pointer" : ""}`}
       >
+        {/* Whole-card link to the detail page — sits BEHIND the other
+            interactive elements (Read More / Pay Now / Book a Call, each
+            lifted onto their own z-10 layer below) so a click anywhere
+            else on the card still goes to /services/[slug], while those
+            specific actions keep working as their own separate clicks. */}
+        {product?.slug && (
+          <Link
+            href={`/services/${product.slug}`}
+            className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            aria-label={`View details for ${getDisplayTitle(service)}`}
+          />
+        )}
+
         {badge && (
           <span className="absolute -top-2.5 left-5 text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full bg-primary-dark text-white shadow-sm">
             {badge}
@@ -190,12 +206,12 @@ export default function ServicesPageContent() {
         </div>
 
         <p className={`text-sm font-bold mb-1 ${isBundle ? "text-[#8a6500]" : "text-primary"}`}>
-          {getServicePrice(service)}
+          {formatPrice(getServicePrice(service))}
         </p>
         {product?.installment && (
           <p className="text-xs text-text-muted mb-2">
-            or {product.installment.months} × {formatZAR(product.installment.amount)}/month
-            {" "}({formatZAR(installmentTotal(product.installment))} total)
+            or {product.installment.months} × {formatAmount(product.installment.amount)}/month
+            {" "}({formatAmount(installmentTotal(product.installment))} total)
           </p>
         )}
         {product?.timeline && (
@@ -205,10 +221,17 @@ export default function ServicesPageContent() {
         )}
 
         <h3
-          className="text-base font-bold text-primary-dark mb-3 leading-snug"
+          className="flex items-start gap-1.5 text-base font-bold text-primary-dark group-hover:text-primary mb-3 leading-snug transition-colors duration-200 pointer-events-none"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          {getDisplayTitle(service)}
+          <span>{getDisplayTitle(service)}</span>
+          {product?.slug && (
+            <FaArrowRight
+              size={11}
+              aria-hidden="true"
+              className="shrink-0 mt-1 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+            />
+          )}
         </h3>
 
         <div className={`flex-1 text-sm text-text-muted leading-relaxed overflow-hidden transition-all duration-300 ${isExpanded ? "max-h-250" : "max-h-20"}`}>
@@ -223,7 +246,7 @@ export default function ServicesPageContent() {
           </p>
         )}
 
-        <div className="flex items-center gap-3 mt-4 pt-4 border-t border-primary/8">
+        <div className="relative z-10 flex items-center gap-3 mt-4 pt-4 border-t border-primary/8">
           <button
             className="text-xs font-semibold text-primary hover:text-primary-dark transition-colors"
             onClick={() => toggle(service._id)}
@@ -232,30 +255,42 @@ export default function ServicesPageContent() {
             {isExpanded ? "Show Less" : "Read More"}
           </button>
           {checkoutPrice ? (
-            <motion.button
-              className={`ml-auto flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg ${isBundle ? "bg-accent text-primary-dark" : "bg-primary text-white"}`}
-              onClick={() => goCheckout(getDisplayTitle(service), checkoutPrice)}
-              aria-label={`Get started with ${getDisplayTitle(service)}`}
-              whileHover="hover"
-              initial="rest"
-              whileTap={{ scale: 0.95 }}
-              variants={isBundle ? {
-                rest: { y: 0, backgroundColor: "#f4c95d", boxShadow: "0 2px 6px rgba(244,201,93,0.2)" },
-                hover: { y: -2, backgroundColor: "#ffe08a", boxShadow: "0 6px 18px rgba(244,201,93,0.5)" },
-              } : {
-                rest: { y: 0, backgroundColor: "#2d6a4f", boxShadow: "0 2px 6px rgba(27,67,50,0.15)" },
-                hover: { y: -2, backgroundColor: "#1b4332", boxShadow: "0 6px 18px rgba(27,67,50,0.38)" },
-              }}
-              transition={{ type: "spring", stiffness: 300, damping: 18 }}
-            >
-              Get Started
-              <motion.span variants={{ rest: { x: 0 }, hover: { x: 3 } }} transition={{ type: "spring", stiffness: 300, damping: 18 }} aria-hidden="true">
-                <FaArrowRight size={10} />
-              </motion.span>
-            </motion.button>
+            <div className="ml-auto flex items-center gap-2">
+              <motion.button
+                className="flex items-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-lg border border-primary/20 text-primary hover:bg-primary/5"
+                onClick={() => goCheckout(checkoutSlug)}
+                aria-label={`Pay now for ${getDisplayTitle(service)}`}
+                whileTap={{ scale: 0.95 }}
+              >
+                Pay Now
+              </motion.button>
+              <motion.div
+                whileHover="hover"
+                initial="rest"
+                whileTap={{ scale: 0.95 }}
+                variants={isBundle ? {
+                  rest: { y: 0, backgroundColor: "#f4c95d", boxShadow: "0 2px 6px rgba(244,201,93,0.2)" },
+                  hover: { y: -2, backgroundColor: "#ffe08a", boxShadow: "0 6px 18px rgba(244,201,93,0.5)" },
+                } : {
+                  rest: { y: 0, backgroundColor: "#2d6a4f", boxShadow: "0 2px 6px rgba(27,67,50,0.15)" },
+                  hover: { y: -2, backgroundColor: "#1b4332", boxShadow: "0 6px 18px rgba(27,67,50,0.38)" },
+                }}
+                transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                className={`rounded-lg ${isBundle ? "text-primary-dark" : "text-white"}`}
+              >
+                <Link
+                  href="/call"
+                  className="flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg no-underline"
+                  aria-label={`Book a free 15-minute call about ${getDisplayTitle(service)}`}
+                >
+                  Book a Free Call
+                  <FaArrowRight size={10} aria-hidden="true" />
+                </Link>
+              </motion.div>
+            </div>
           ) : (
             <Link
-              href="/contact"
+              href={checkoutSlug ? `/contact?service=${encodeURIComponent(checkoutSlug)}` : "/contact"}
               className={`ml-auto flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-lg no-underline ${isBundle ? "bg-accent text-primary-dark" : "bg-primary text-white"}`}
               aria-label={`Enquire about ${getDisplayTitle(service)}`}
             >
@@ -439,18 +474,23 @@ export default function ServicesPageContent() {
             viewport={VIEW}
             className="mb-8"
           >
-            <motion.div variants={fadeUp} className="flex flex-col">
-              <SectionLabel>Individual Services</SectionLabel>
-              <h2
-                id="general-services-heading"
-                className="text-2xl lg:text-3xl font-extrabold text-primary-dark mb-2"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                General Services
-              </h2>
-              <p className="text-text-muted text-sm max-w-xl">
-                Flexible individual services tailored to your business needs.
-              </p>
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <SectionLabel>Individual Services</SectionLabel>
+                <h2
+                  id="general-services-heading"
+                  className="text-2xl lg:text-3xl font-extrabold text-primary-dark mb-2"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  General Services
+                </h2>
+                <p className="text-text-muted text-sm max-w-xl">
+                  Flexible individual services tailored to your business needs.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <CurrencyToggle currency={currency} onChange={setCurrency} />
+              </div>
             </motion.div>
           </motion.div>
 
@@ -474,12 +514,20 @@ export default function ServicesPageContent() {
                 ))}
               </ul>
             </div>
-            <Link
-              href="/contact"
-              className="shrink-0 inline-flex items-center gap-2 bg-accent text-primary-dark font-bold px-5 py-3 rounded-xl text-sm no-underline whitespace-nowrap"
-            >
-              Get Free Audit <FaArrowRight size={11} />
-            </Link>
+            <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+              <Link
+                href={FREE_AUDIT_HREF}
+                className="inline-flex items-center gap-2 bg-accent text-primary-dark font-bold px-5 py-3 rounded-xl text-sm no-underline whitespace-nowrap"
+              >
+                {FREE_AUDIT_LABEL} <FaArrowRight size={11} />
+              </Link>
+              <Link
+                href="/onboarding"
+                className="inline-flex items-center gap-1.5 text-white/85 hover:text-white text-xs font-semibold no-underline whitespace-nowrap"
+              >
+                Already decided? Fill out our onboarding form <FaArrowRight size={9} />
+              </Link>
+            </div>
           </motion.div>
 
           <motion.ul
@@ -627,20 +675,25 @@ export default function ServicesPageContent() {
             viewport={VIEW}
             className="mb-8"
           >
-            <motion.div variants={fadeUp} className="flex flex-col">
-              <p className="inline-flex self-start items-center px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent font-extrabold text-xs uppercase tracking-wider mb-3">
-                Transparent Pricing
-              </p>
-              <h2
-                id="pricing-heading"
-                className="text-2xl lg:text-3xl font-extrabold text-white mb-2"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Pricing &amp; Payment Options
-              </h2>
-              <p className="text-white/55 text-sm max-w-xl">
-                Starting prices and flexible payment plans for all services and bundles.
-              </p>
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <p className="inline-flex self-start items-center px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent font-extrabold text-xs uppercase tracking-wider mb-3">
+                  Transparent Pricing
+                </p>
+                <h2
+                  id="pricing-heading"
+                  className="text-2xl lg:text-3xl font-extrabold text-white mb-2"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Pricing &amp; Payment Options
+                </h2>
+                <p className="text-white/55 text-sm max-w-xl">
+                  Starting prices and flexible payment plans for all services and bundles. Checkout is always charged in South African Rand (ZAR) — USD is shown for reference only.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <CurrencyToggle currency={currency} onChange={setCurrency} dark />
+              </div>
             </motion.div>
           </motion.div>
 
@@ -668,23 +721,49 @@ export default function ServicesPageContent() {
                     key={row.service}
                     className={`${i % 2 === 0 ? "bg-white/4" : "bg-transparent"} border-b border-white/8 hover:bg-white/8 transition-colors`}
                   >
-                    <th scope="row" className="px-4 py-3.5 font-semibold text-white whitespace-nowrap text-left">{row.service}</th>
-                    <td className="px-4 py-3.5 text-accent font-bold whitespace-nowrap">{row.startingPrice}</td>
-                    <td className="px-4 py-3.5 text-white/65">{row.subscription}</td>
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-white whitespace-nowrap text-left">
+                      <Link href={`/services/${row.slug}`} className="text-white no-underline hover:text-accent hover:underline">
+                        {row.service}
+                      </Link>
+                    </th>
+                    <td className="px-4 py-3.5 text-accent font-bold whitespace-nowrap">{formatPrice(row.startingPrice)}</td>
+                    <td className="px-4 py-3.5 text-white/65">
+                      {row.installment
+                        ? `${row.installment.months} monthly instalments of ${formatAmount(row.installment.amount)} (${formatAmount(installmentTotal(row.installment))} total)`
+                        : row.numericPrice
+                          ? "Once-off, or ask about instalments"
+                          : "Ongoing — no long-term contract"}
+                    </td>
                     <td className="px-4 py-3.5 text-white/65">{row.maintenance}</td>
                     <td className="px-4 py-3.5 text-white/50 text-xs">{row.notes}</td>
                     <td className="px-4 py-3.5">
                       {row.checkoutService ? (
-                        <motion.button
-                          className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-accent text-primary-dark whitespace-nowrap"
-                          onClick={() => goCheckout(row.checkoutService, row.price)}
-                          aria-label={`Get started with ${row.service}`}
-                          whileHover={{ scale: 1.06, backgroundColor: "#ffe08a", boxShadow: "0 4px 12px rgba(244,201,93,0.45)" }}
-                          whileTap={{ scale: 0.95 }}
-                          transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                        >
-                          Get Started <FaArrowRight size={9} />
-                        </motion.button>
+                        <div className="flex items-center gap-1.5">
+                          <motion.button
+                            className="flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg border border-white/25 text-white whitespace-nowrap"
+                            onClick={() => goCheckout(row.checkoutService)}
+                            aria-label={`Pay now for ${row.service}`}
+                            whileHover={{ scale: 1.06, backgroundColor: "rgba(255,255,255,0.15)" }}
+                            whileTap={{ scale: 0.95 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                          >
+                            Pay
+                          </motion.button>
+                          <motion.div
+                            whileHover={{ scale: 1.06, backgroundColor: "#ffe08a", boxShadow: "0 4px 12px rgba(244,201,93,0.45)" }}
+                            whileTap={{ scale: 0.95 }}
+                            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                            className="rounded-lg bg-accent"
+                          >
+                            <Link
+                              href="/call"
+                              className="flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg text-primary-dark whitespace-nowrap no-underline"
+                              aria-label={`Book a free 15-minute call about ${row.service}`}
+                            >
+                              Call <FaArrowRight size={9} />
+                            </Link>
+                          </motion.div>
+                        </div>
                       ) : (
                         <motion.div
                           whileHover={{ scale: 1.06, backgroundColor: "rgba(255,255,255,0.22)" }}
@@ -693,7 +772,7 @@ export default function ServicesPageContent() {
                           className="rounded-lg border border-white/20 bg-white/10 inline-flex"
                         >
                           <Link
-                            href="/contact"
+                            href={row.slug ? `/contact?service=${encodeURIComponent(row.slug)}` : "/contact"}
                             className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg text-white whitespace-nowrap no-underline"
                           >
                             Enquire <FaArrowRight size={9} />
@@ -712,7 +791,7 @@ export default function ServicesPageContent() {
       {/* ═══════════════════════════════════════════════
           Section 5 — CTA  (gradient)
       ════════════════════════════════════════════════ */}
-      <section className="py-16 bg-linear-to-r from-primary-dark via-primary to-primary-light">
+      <section className="py-16 bg-linear-to-r from-primary-dark to-primary">
         <motion.div
           className="container mx-auto px-4 max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-6"
           variants={stagger}
@@ -727,7 +806,7 @@ export default function ServicesPageContent() {
             >
               Not sure where to start?
             </h3>
-            <p className="text-white/70 text-sm m-0">
+            <p className="text-white/85 text-sm m-0">
               See exactly how we turn your goals into a clear growth plan — step by step.
             </p>
           </motion.div>
