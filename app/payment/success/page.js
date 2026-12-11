@@ -17,6 +17,11 @@ export default async function PaymentSuccessPage({ searchParams }) {
     payment = await Payment.findOne({ internalRef: ref }).lean();
   }
 
+  const waMessage = payment?.service
+    ? `Hi Tishbite, I just paid for ${payment.service}. Looking forward to getting started!`
+    : "Hi Tishbite, I just completed a payment and wanted to confirm the next steps.";
+  const waHref = `https://wa.me/27640584229?text=${encodeURIComponent(waMessage)}`;
+
   return (
     <section className="min-h-screen bg-bg flex items-center justify-center px-4 py-20">
       {payment && (
@@ -46,7 +51,7 @@ export default async function PaymentSuccessPage({ searchParams }) {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
-            href="https://wa.me/27640584229"
+            href={waHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25d366] text-primary-dark font-bold text-sm no-underline hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"

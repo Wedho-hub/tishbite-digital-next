@@ -91,6 +91,10 @@ function buildAutoReplyHtml({ name, service, message }) {
     ? `<p style="margin:0 0 16px;color:#555;font-size:14px;">Your enquiry is about: <strong style="color:#1b4332;">${service}</strong></p>`
     : "";
 
+  const waText = encodeURIComponent(
+    `Hi Tishbite, it's ${name} — I sent in an enquiry${service ? ` about ${service}` : ""} and it's urgent.`
+  );
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"/></head>
@@ -112,7 +116,7 @@ function buildAutoReplyHtml({ name, service, message }) {
         <ul style="margin:0;padding-left:18px;color:#555;font-size:13px;">
           <li style="margin-bottom:6px;">We'll review your enquiry and prepare a tailored response</li>
           <li style="margin-bottom:6px;">One of our specialists will contact you within 24 hours</li>
-          <li>For urgent matters, WhatsApp us at <a href="https://wa.me/27640584229" style="color:#1b4332;font-weight:bold;">+27 64 058 4229</a></li>
+          <li>For urgent matters, WhatsApp us at <a href="https://wa.me/27640584229?text=${waText}" style="color:#1b4332;font-weight:bold;">+27 64 058 4229</a></li>
         </ul>
       </div>
 

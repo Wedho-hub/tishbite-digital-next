@@ -187,7 +187,7 @@ function ServiceNotFound() {
             <FaArrowLeft size={12} /> Back to Services
           </Link>
           <a
-            href="https://wa.me/27640584229"
+            href="https://wa.me/27640584229?text=Hi%20Tishbite%2C%20I%20followed%20a%20checkout%20link%20but%20couldn%27t%20find%20the%20service.%20Can%20you%20help%3F"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25d366] text-primary-dark font-bold text-sm no-underline"
