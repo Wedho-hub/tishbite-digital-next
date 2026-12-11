@@ -3,8 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import CountUp from "react-countup";
-import { useInView } from "react-intersection-observer";
 import {
   FaBullhorn,
   FaBlog,
@@ -14,7 +12,6 @@ import {
   FaSearch,
   FaWhatsapp,
   FaGlobeAfrica,
-  FaRocket,
   FaCode,
   FaPaintBrush,
   FaPen,
@@ -28,7 +25,6 @@ import Card, { CardMuted } from "@/components/Card";
 import AuditForm from "@/components/AuditForm";
 import { useSwipeCarousel } from "@/hooks/useSwipeCarousel";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
-import { HOME_STATS } from "@/lib/stats";
 import { PROJECTS } from "@/lib/projects";
 import { WHO_WE_HELP } from "@/lib/audiences";
 
@@ -110,10 +106,9 @@ const LOCAL_SEO_POINTS = [
 /* ── Page ───────────────────────────────────────────────────────────────
    Section rhythm: Hero (dark, own component) → Digital Growth Intro
    (light) → What We Improve (tint) → Who We Serve (dark) → Lead Magnets
-   (break) → Stats (light) → Testimonials (tint) → FAQ (dark) → Selected
-   Projects (light). Never the same surface twice in a row. ──────────── */
+   (break) → Testimonials (tint) → Founder Story (light) → FAQ (dark) →
+   Selected Projects (light). Never the same surface twice in a row. ──── */
 export default function HomePageContent() {
-  const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.3 });
   const {
     containerRef: projectsContainerRef,
     trackRef: projectsTrackRef,
@@ -328,7 +323,7 @@ export default function HomePageContent() {
       </Section>
 
       {/* ── Lead Magnets (break — pattern isolation) ── */}
-      <Section surface="break" dividerNext="light">
+      <Section surface="break" dividerNext="tint">
         <SectionHeading kicker="Lead Magnets That Convert" center>
           Turn website traffic into conversations and clients
         </SectionHeading>
@@ -398,25 +393,6 @@ export default function HomePageContent() {
             4 quick questions and we&rsquo;ll WhatsApp you your free audit.
           </p>
           <AuditForm source="home" compact />
-        </div>
-      </Section>
-
-      {/* ── Stats (light) ── */}
-      <Section surface="light" dividerNext="tint">
-        <SectionHeading center>Focused on measurable business growth</SectionHeading>
-        <div ref={statsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {HOME_STATS.map(({ end, suffix, label }, i) => (
-            <Card key={label} variant="stat" index={i} icon={FaRocket}>
-              <p
-                className="text-4xl lg:text-5xl font-extrabold text-primary-dark mb-2"
-                aria-label={`${end}${suffix} ${label}`}
-              >
-                {statsInView ? <CountUp end={end} duration={2.2} /> : end}
-                {suffix}
-              </p>
-              <CardMuted className="max-w-55 mx-auto">{label}</CardMuted>
-            </Card>
-          ))}
         </div>
       </Section>
 
