@@ -229,7 +229,7 @@ export default function ServicesPageContent({ rate }) {
             <FaArrowRight
               size={11}
               aria-hidden="true"
-              className="shrink-0 mt-1 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+              className="shrink-0 mt-1 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-200"
             />
           )}
         </h3>
