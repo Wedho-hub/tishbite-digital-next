@@ -124,7 +124,7 @@ export default function AuditForm({ source = "audit", compact = false }) {
           className="text-base sm:text-lg font-bold text-primary-dark mb-2.5 sm:mb-4"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          Get My Free Audit
+          Get Our Free Audit
         </h2>
       )}
 
@@ -239,7 +239,7 @@ export default function AuditForm({ source = "audit", compact = false }) {
           whileTap={submitting ? {} : { scale: 0.98 }}
           transition={{ type: "spring", stiffness: 300, damping: 18 }}
         >
-          {submitting ? "Sending..." : "Get My Free Audit"}
+          {submitting ? "Sending..." : "Get Our Free Audit"}
           {!submitting && <FaArrowRight size={14} aria-hidden="true" />}
         </motion.button>
 

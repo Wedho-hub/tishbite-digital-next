@@ -47,7 +47,7 @@ A callout reads as a boxed aside — useful for a note, warning, or tip that sho
 
 ::youtube{id="dQw4w9WgXcQ" title="Example video"}
 
-::cta{title="Want help with something like this?" button="Get My Free Audit" href="/audit"}
+::cta{title="Want help with something like this?" button="Get Our Free Audit" href="/audit"}
 
 ## Further reading
 

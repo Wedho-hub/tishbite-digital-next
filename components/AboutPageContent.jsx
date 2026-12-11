@@ -144,7 +144,7 @@ export default function AboutPageContent() {
                   Wellington built Tishbite Digital to bridge a real gap: small and growing businesses across South Africa deserve the same digital quality as large corporates. Every system we deliver — from websites and SEO to CRM automation — is engineered to produce <strong className="text-text-dark">measurable results</strong>, not just aesthetics.
                 </p>
                 <p>
-                  What started as a one-person operation has grown into a small, multi-skilled team. Wellington leads technical delivery, with team members bringing dedicated skills in <strong className="text-text-dark">digital marketing, design and brand identity, and content and editing</strong> — so every project gets a complete, specialist approach rather than one person wearing every hat.
+                  Tishbite Digital is a small, multi-skilled team. Wellington leads technical delivery, with team members bringing dedicated skills in <strong className="text-text-dark">digital marketing, design and brand identity, and content and editing</strong> — so every project gets a complete, specialist approach rather than one person wearing every hat.
                 </p>
               </div>
 
