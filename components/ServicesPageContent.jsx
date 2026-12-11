@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useInView } from "react-intersection-observer";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 
@@ -9,7 +8,6 @@ import dynamic from "next/dynamic";
 // shared/common one — it was previously loading on every page site-wide.
 // SSR stays on (default), so rendered output/SEO is unaffected.
 const ReactMarkdown = dynamic(() => import("react-markdown"));
-import CountUp from "react-countup";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -122,7 +120,6 @@ export default function ServicesPageContent({ rate }) {
   const [expanded,       setExpanded]       = useState({});
   const [showAllGeneral, setShowAllGeneral] = useState(false);
   const [showAllBundles, setShowAllBundles] = useState(false);
-  const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.4 });
 
   // "See All" inserts new cards ABOVE this button, pushing it further
   // down the page — the viewport itself doesn't move, so on a tall
@@ -354,23 +351,6 @@ export default function ServicesPageContent({ rate }) {
               <motion.p variants={fadeRight} className="text-text-muted text-base leading-relaxed mb-8">
                 From focused one-off execution to complete business growth packages, every service is engineered to generate real leads and measurable outcomes.
               </motion.p>
-
-              {/* Stats */}
-              <motion.div ref={statsRef} variants={fadeRight} className="flex gap-8 mb-8">
-                {[
-                  { end: general.length, label: "Individual\nServices"  },
-                  { end: bundles.length, label: "Growth\nPackages"      },
-                  { end: services.length,label: "Total\nSolutions"      },
-                ].map(({ end, label }) => (
-                  <div key={label}>
-                    <p className="text-4xl font-extrabold text-primary-dark leading-none mb-1"
-                       aria-label={`${end} ${label.replace("\n", " ")}`}>
-                      {statsInView ? <CountUp end={end} duration={1.6} /> : end}
-                    </p>
-                    <p className="text-text-muted text-xs whitespace-pre-line leading-tight">{label}</p>
-                  </div>
-                ))}
-              </motion.div>
 
               {/* Feature chips */}
               <motion.div variants={stagger} className="flex flex-wrap gap-3">
