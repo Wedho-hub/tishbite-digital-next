@@ -175,8 +175,21 @@ export default function ServicesPageContent({ rate }) {
       <Reveal key={service._id} as="li" variant="bounce" index={index}>
       <motion.div
         whileTap={{ scale: 0.98 }}
-        className={`relative flex flex-col bg-white rounded-2xl p-6 border ${isBundle ? "border-accent/30" : "border-primary/10"} shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300`}
+        className={`group relative flex flex-col bg-white rounded-2xl p-6 border ${isBundle ? "border-accent/30" : "border-primary/10"} shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-primary/40 transition-all duration-300 ${product?.slug ? "cursor-pointer" : ""}`}
       >
+        {/* Whole-card link to the detail page — sits BEHIND the other
+            interactive elements (Read More / Pay Now / Book a Call, each
+            lifted onto their own z-10 layer below) so a click anywhere
+            else on the card still goes to /services/[slug], while those
+            specific actions keep working as their own separate clicks. */}
+        {product?.slug && (
+          <Link
+            href={`/services/${product.slug}`}
+            className="absolute inset-0 z-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            aria-label={`View details for ${getDisplayTitle(service)}`}
+          />
+        )}
+
         {badge && (
           <span className="absolute -top-2.5 left-5 text-[10px] font-extrabold uppercase tracking-wide px-2.5 py-1 rounded-full bg-primary-dark text-white shadow-sm">
             {badge}
@@ -208,15 +221,16 @@ export default function ServicesPageContent({ rate }) {
         )}
 
         <h3
-          className="text-base font-bold text-primary-dark mb-3 leading-snug"
+          className="flex items-start gap-1.5 text-base font-bold text-primary-dark group-hover:text-primary mb-3 leading-snug transition-colors duration-200 pointer-events-none"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          {product?.slug ? (
-            <Link href={`/services/${product.slug}`} className="text-primary-dark no-underline hover:text-primary hover:underline">
-              {getDisplayTitle(service)}
-            </Link>
-          ) : (
-            getDisplayTitle(service)
+          <span>{getDisplayTitle(service)}</span>
+          {product?.slug && (
+            <FaArrowRight
+              size={11}
+              aria-hidden="true"
+              className="shrink-0 mt-1 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+            />
           )}
         </h3>
 
@@ -232,7 +246,7 @@ export default function ServicesPageContent({ rate }) {
           </p>
         )}
 
-        <div className="flex items-center gap-3 mt-4 pt-4 border-t border-primary/8">
+        <div className="relative z-10 flex items-center gap-3 mt-4 pt-4 border-t border-primary/8">
           <button
             className="text-xs font-semibold text-primary hover:text-primary-dark transition-colors"
             onClick={() => toggle(service._id)}
