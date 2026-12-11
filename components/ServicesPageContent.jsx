@@ -19,7 +19,9 @@ import {
 } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
-import { PRODUCTS, getProductByTitle, formatZAR, installmentTotal } from "@/lib/products";
+import CurrencyToggle from "@/components/CurrencyToggle";
+import { useCurrencyToggle } from "@/hooks/useCurrencyToggle";
+import { PRODUCTS, getProductByTitle, installmentTotal } from "@/lib/products";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 /* ── Animation variants ─────────────────────────────── */
@@ -80,11 +82,8 @@ const PRICING_ROWS = PRODUCTS.map((p) => ({
   service: p.title,
   slug: p.slug,
   startingPrice: p.price,
-  subscription: p.installment
-    ? `${p.installment.months} monthly instalments of ${formatZAR(p.installment.amount)} (${formatZAR(installmentTotal(p.installment))} total)`
-    : p.numericPrice
-      ? "Once-off, or ask about instalments"
-      : "Ongoing — no long-term contract",
+  installment: p.installment,
+  numericPrice: p.numericPrice,
   maintenance: p.freeSupport ? "1 month free maintenance & support" : "—",
   notes: p.shortDescription,
   checkoutService: p.numericPrice ? p.slug : null,
@@ -116,8 +115,9 @@ function SectionLabel({ children }) {
   );
 }
 
-export default function ServicesPageContent() {
+export default function ServicesPageContent({ rate }) {
   const router = useRouter();
+  const { currency, setCurrency, formatAmount, formatPrice } = useCurrencyToggle(rate);
   const [services,       setServices]       = useState(FALLBACK_SERVICES);
   const [expanded,       setExpanded]       = useState({});
   const [showAllGeneral, setShowAllGeneral] = useState(false);
@@ -193,12 +193,12 @@ export default function ServicesPageContent() {
         </div>
 
         <p className={`text-sm font-bold mb-1 ${isBundle ? "text-[#8a6500]" : "text-primary"}`}>
-          {getServicePrice(service)}
+          {formatPrice(getServicePrice(service))}
         </p>
         {product?.installment && (
           <p className="text-xs text-text-muted mb-2">
-            or {product.installment.months} × {formatZAR(product.installment.amount)}/month
-            {" "}({formatZAR(installmentTotal(product.installment))} total)
+            or {product.installment.months} × {formatAmount(product.installment.amount)}/month
+            {" "}({formatAmount(installmentTotal(product.installment))} total)
           </p>
         )}
         {product?.timeline && (
@@ -211,7 +211,13 @@ export default function ServicesPageContent() {
           className="text-base font-bold text-primary-dark mb-3 leading-snug"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          {getDisplayTitle(service)}
+          {product?.slug ? (
+            <Link href={`/services/${product.slug}`} className="text-primary-dark no-underline hover:text-primary hover:underline">
+              {getDisplayTitle(service)}
+            </Link>
+          ) : (
+            getDisplayTitle(service)
+          )}
         </h3>
 
         <div className={`flex-1 text-sm text-text-muted leading-relaxed overflow-hidden transition-all duration-300 ${isExpanded ? "max-h-250" : "max-h-20"}`}>
@@ -454,18 +460,23 @@ export default function ServicesPageContent() {
             viewport={VIEW}
             className="mb-8"
           >
-            <motion.div variants={fadeUp} className="flex flex-col">
-              <SectionLabel>Individual Services</SectionLabel>
-              <h2
-                id="general-services-heading"
-                className="text-2xl lg:text-3xl font-extrabold text-primary-dark mb-2"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                General Services
-              </h2>
-              <p className="text-text-muted text-sm max-w-xl">
-                Flexible individual services tailored to your business needs.
-              </p>
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <SectionLabel>Individual Services</SectionLabel>
+                <h2
+                  id="general-services-heading"
+                  className="text-2xl lg:text-3xl font-extrabold text-primary-dark mb-2"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  General Services
+                </h2>
+                <p className="text-text-muted text-sm max-w-xl">
+                  Flexible individual services tailored to your business needs.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <CurrencyToggle currency={currency} onChange={setCurrency} />
+              </div>
             </motion.div>
           </motion.div>
 
@@ -650,20 +661,25 @@ export default function ServicesPageContent() {
             viewport={VIEW}
             className="mb-8"
           >
-            <motion.div variants={fadeUp} className="flex flex-col">
-              <p className="inline-flex self-start items-center px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent font-extrabold text-xs uppercase tracking-wider mb-3">
-                Transparent Pricing
-              </p>
-              <h2
-                id="pricing-heading"
-                className="text-2xl lg:text-3xl font-extrabold text-white mb-2"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-              >
-                Pricing &amp; Payment Options
-              </h2>
-              <p className="text-white/55 text-sm max-w-xl">
-                Starting prices and flexible payment plans for all services and bundles.
-              </p>
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <div>
+                <p className="inline-flex self-start items-center px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent font-extrabold text-xs uppercase tracking-wider mb-3">
+                  Transparent Pricing
+                </p>
+                <h2
+                  id="pricing-heading"
+                  className="text-2xl lg:text-3xl font-extrabold text-white mb-2"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Pricing &amp; Payment Options
+                </h2>
+                <p className="text-white/55 text-sm max-w-xl">
+                  Starting prices and flexible payment plans for all services and bundles. Checkout is always charged in South African Rand (ZAR) — USD is shown for reference only.
+                </p>
+              </div>
+              <div className="shrink-0">
+                <CurrencyToggle currency={currency} onChange={setCurrency} dark />
+              </div>
             </motion.div>
           </motion.div>
 
@@ -691,9 +707,19 @@ export default function ServicesPageContent() {
                     key={row.service}
                     className={`${i % 2 === 0 ? "bg-white/4" : "bg-transparent"} border-b border-white/8 hover:bg-white/8 transition-colors`}
                   >
-                    <th scope="row" className="px-4 py-3.5 font-semibold text-white whitespace-nowrap text-left">{row.service}</th>
-                    <td className="px-4 py-3.5 text-accent font-bold whitespace-nowrap">{row.startingPrice}</td>
-                    <td className="px-4 py-3.5 text-white/65">{row.subscription}</td>
+                    <th scope="row" className="px-4 py-3.5 font-semibold text-white whitespace-nowrap text-left">
+                      <Link href={`/services/${row.slug}`} className="text-white no-underline hover:text-accent hover:underline">
+                        {row.service}
+                      </Link>
+                    </th>
+                    <td className="px-4 py-3.5 text-accent font-bold whitespace-nowrap">{formatPrice(row.startingPrice)}</td>
+                    <td className="px-4 py-3.5 text-white/65">
+                      {row.installment
+                        ? `${row.installment.months} monthly instalments of ${formatAmount(row.installment.amount)} (${formatAmount(installmentTotal(row.installment))} total)`
+                        : row.numericPrice
+                          ? "Once-off, or ask about instalments"
+                          : "Ongoing — no long-term contract"}
+                    </td>
                     <td className="px-4 py-3.5 text-white/65">{row.maintenance}</td>
                     <td className="px-4 py-3.5 text-white/50 text-xs">{row.notes}</td>
                     <td className="px-4 py-3.5">
