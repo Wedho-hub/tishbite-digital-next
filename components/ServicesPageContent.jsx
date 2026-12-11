@@ -13,7 +13,7 @@ import { motion } from "framer-motion";
 import {
   FaBullhorn, FaCode, FaSearch, FaCogs, FaLayerGroup, FaRocket,
   FaArrowRight, FaCheckCircle, FaMapMarkerAlt, FaCalendarCheck, FaShieldAlt,
-  FaUsers, FaPaintBrush, FaPen, FaMoneyBillWave,
+  FaUsers, FaPaintBrush, FaPen, FaMoneyBillWave, FaChevronDown,
 } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
@@ -244,13 +244,19 @@ export default function ServicesPageContent({ rate }) {
         )}
 
         <div className="relative z-10 flex items-center gap-3 mt-4 pt-4 border-t border-primary/8">
-          <button
-            className="text-xs font-semibold text-primary hover:text-primary-dark transition-colors"
+          <motion.button
+            className="flex items-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-lg bg-primary/8 border border-primary/15 text-primary hover:bg-primary/15 hover:border-primary/30 transition-colors"
             onClick={() => toggle(service._id)}
             aria-expanded={isExpanded}
+            whileTap={{ scale: 0.95 }}
           >
             {isExpanded ? "Show Less" : "Read More"}
-          </button>
+            <FaChevronDown
+              size={10}
+              aria-hidden="true"
+              className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+            />
+          </motion.button>
           {checkoutPrice ? (
             <div className="ml-auto flex items-center gap-2">
               <motion.button
