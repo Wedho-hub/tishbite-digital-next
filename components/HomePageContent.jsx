@@ -15,11 +15,6 @@ import {
   FaWhatsapp,
   FaGlobeAfrica,
   FaRocket,
-  FaShoppingCart,
-  FaBriefcase,
-  FaUserMd,
-  FaHammer,
-  FaBuilding,
   FaCode,
   FaPaintBrush,
   FaPen,
@@ -35,6 +30,7 @@ import { useSwipeCarousel } from "@/hooks/useSwipeCarousel";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 import { HOME_STATS } from "@/lib/stats";
 import { PROJECTS } from "@/lib/projects";
+import { WHO_WE_HELP } from "@/lib/audiences";
 
 const VIEW = { once: true, amount: 0.2 };
 
@@ -95,39 +91,6 @@ const FAQ_ITEMS = [
     question: "Can I see examples of your work before hiring you?",
     answer:
       "Absolutely. Visit our Projects page to see websites and digital systems we have built for South African businesses. We are happy to walk you through the results each project achieved.",
-  },
-];
-
-const WHO_WE_HELP = [
-  {
-    Icon: FaRocket,
-    label: "New Entrepreneurs",
-    desc: "Launch your idea with a credible brand, website, and digital presence from day one.",
-  },
-  {
-    Icon: FaShoppingCart,
-    label: "Retail & Product Businesses",
-    desc: "Drive traffic to your store or online shop and turn browsers into paying customers.",
-  },
-  {
-    Icon: FaBriefcase,
-    label: "Freelancers & Consultants",
-    desc: "Build authority, attract better clients, and stop relying on word-of-mouth alone.",
-  },
-  {
-    Icon: FaUserMd,
-    label: "Health & Wellness Providers",
-    desc: "Connect with clients searching for your treatments, sessions, or products online.",
-  },
-  {
-    Icon: FaHammer,
-    label: "Trades, Crafts & Creatives",
-    desc: "Show your work professionally and get enquiries from clients who value quality.",
-  },
-  {
-    Icon: FaBuilding,
-    label: "Growing SMEs & Startups",
-    desc: "Scale your systems, reach new markets, and compete with bigger players digitally.",
   },
 ];
 
@@ -370,8 +333,9 @@ export default function HomePageContent() {
           Turn website traffic into conversations and clients
         </SectionHeading>
         <p className="text-primary-dark/85 max-w-xl text-base text-center mx-auto -mt-6 mb-10">
-          Strong SEO and GEO performance starts with clear offers, answer-first
-          content, and fast next steps for high-intent visitors.
+          Showing up on Google — and in AI tools like ChatGPT — starts with
+          clear offers, answer-first content, and fast next steps for
+          visitors who are ready to buy.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           <motion.article

@@ -26,7 +26,7 @@ const OPTIMIZED_DESCRIPTIONS = [
 
 **Result Focus:** Better online credibility, stronger service clarity, and improved lead quality from organic search and direct website enquiries.
 
-**SEO & GEO Angle:** Location-aware service messaging and keyword-focused page structure support better visibility for HR and recruitment-related searches in South Africa.`,
+**Search Visibility Angle:** Location-aware service messaging and keyword-focused page structure support better visibility for HR and recruitment-related searches in South Africa.`,
   },
   {
     matcher: /(tool tracker|tool tracking)/i,
@@ -36,7 +36,7 @@ const OPTIMIZED_DESCRIPTIONS = [
 
 **Result Focus:** Fewer losses, faster operational control, and clearer responsibility across teams.
 
-**SEO & GEO Angle:** The project demonstrates practical business software for operations-heavy industries, attracting search intent around inventory management and tool accountability.`,
+**Search Visibility Angle:** The project demonstrates practical business software for operations-heavy industries, attracting search intent around inventory management and tool accountability.`,
   },
   {
     matcher: /(church|inkosi)/i,
@@ -46,7 +46,7 @@ const OPTIMIZED_DESCRIPTIONS = [
 
 **Result Focus:** Stronger digital engagement, easier communication with members, and improved discoverability for visitors searching online.
 
-**SEO & GEO Angle:** Structured content and local relevance signals help improve search visibility for faith-community and regional church discovery queries.`,
+**Search Visibility Angle:** Structured content and local relevance signals help improve search visibility for faith-community and regional church discovery queries.`,
   },
   {
     matcher: /kupuma/i,
@@ -56,7 +56,7 @@ const OPTIMIZED_DESCRIPTIONS = [
 
 **Result Focus:** Clear, upfront pricing reduces back-and-forth enquiries, and the one-tap contact options mean families can reach the team the moment they need to.
 
-**SEO & GEO Angle:** Structured service and pricing content improves visibility for funeral and repatriation service searches across South Africa and the wider SADC region.`,
+**Search Visibility Angle:** Structured service and pricing content improves visibility for funeral and repatriation service searches across South Africa and the wider SADC region.`,
   },
   {
     matcher: /(nozuko|fog educare|educare)/i,
@@ -66,7 +66,7 @@ const OPTIMIZED_DESCRIPTIONS = [
 
 **Result Focus:** Better parent confidence, smoother enquiry flow, and stronger digital visibility for education-related local searches.
 
-**SEO & GEO Angle:** GEO-focused messaging and location-aware education keywords improve discoverability for nearby families looking for trusted childcare options.`,
+**Search Visibility Angle:** Location-aware education keywords and AI-search-friendly messaging improve discoverability for nearby families looking for trusted childcare options.`,
   },
 ];
 
