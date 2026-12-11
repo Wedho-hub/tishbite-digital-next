@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import dynamic from "next/dynamic";
 
@@ -13,43 +14,8 @@ import dynamic from "next/dynamic";
 const ReactMarkdown = dynamic(() => import("react-markdown"));
 import { FaArrowRight, FaTimes, FaGlobe } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
-
-const FALLBACK_PROJECTS = [
-  {
-    _id: "fallback-maffy-online",
-    title: "Maffy Online",
-    description: "Corporate website designed to improve trust, clarify service offers, and support more inbound HR and recruitment enquiries.",
-    image: "/assets/MaffyPic.png",
-    link: "https://maffyonline.netlify.app/",
-  },
-  {
-    _id: "fallback-fog-educare",
-    title: "FOG Educare",
-    description: "Education-focused website with a clean user journey to help parents quickly understand services and contact the school.",
-    image: "/assets/fogPic.png",
-  },
-  {
-    _id: "fallback-tool-tracking",
-    title: "Tool Tracking App",
-    description: "Operational system for tracking tool movement, reducing losses, and improving accountability in day-to-day workflows.",
-    image: "/assets/toolTrackPic.png",
-    link: "https://tooltracking.netlify.app/",
-  },
-  {
-    _id: "fallback-church-website",
-    title: "Church Website",
-    description: "Community website built to improve communication, event visibility, and online reach beyond physical gatherings.",
-    image: "/assets/churchWebPic.png",
-    link: "https://inkosiyezasdachurch.netlify.app/",
-  },
-  {
-    _id: "fallback-kupuma",
-    title: "Kupuma",
-    description: "Funeral and repatriation services website with transparent package pricing and instant WhatsApp/call booking for families.",
-    image: "/assets/kupumaPic.png",
-    link: "https://kupuma.vercel.app/",
-  },
-];
+import { PROJECTS as FALLBACK_PROJECTS, isFallbackProject } from "@/lib/projects";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 const OPTIMIZED_DESCRIPTIONS = [
   {
@@ -103,9 +69,6 @@ const OPTIMIZED_DESCRIPTIONS = [
 **SEO & GEO Angle:** GEO-focused messaging and location-aware education keywords improve discoverability for nearby families looking for trusted childcare options.`,
   },
 ];
-
-const isFallbackProject = (project) =>
-  typeof project?._id === "string" && project._id.startsWith("fallback-");
 
 // Real, DB-backed projects always show exactly what was typed into the admin
 // panel. The hardcoded enriched copy below is only used for the static
@@ -374,6 +337,26 @@ export default function ProjectsPageContent({ initialProjects = [] }) {
               })}
             </motion.div>
           )}
+        </div>
+      </section>
+
+      <section className="py-14 bg-linear-to-r from-primary-dark to-primary text-center">
+        <div className="container mx-auto px-4 max-w-2xl">
+          <h2
+            className="text-2xl lg:text-3xl font-extrabold text-white mb-3"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Want results like these for your business?
+          </h2>
+          <p className="text-white/85 text-base mb-6">
+            Get a free, no-pressure audit of your website and Google presence — we&rsquo;ll tell you exactly what to fix first.
+          </p>
+          <Link
+            href={FREE_AUDIT_HREF}
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent text-primary-dark font-bold text-sm no-underline hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
+          >
+            {FREE_AUDIT_LABEL} <FaArrowRight size={11} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

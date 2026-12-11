@@ -33,6 +33,8 @@ import Card, { CardMuted } from "@/components/Card";
 import AuditForm from "@/components/AuditForm";
 import { useSwipeCarousel } from "@/hooks/useSwipeCarousel";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
+import { HOME_STATS } from "@/lib/stats";
+import { PROJECTS } from "@/lib/projects";
 
 const VIEW = { once: true, amount: 0.2 };
 
@@ -96,39 +98,6 @@ const FAQ_ITEMS = [
   },
 ];
 
-const PROJECTS = [
-  {
-    img: "/assets/MaffyPic.png",
-    name: "Maffy Online",
-    desc: "Corporate HR & recruitment website",
-    link: "https://maffyonline.netlify.app/",
-  },
-  {
-    img: "/assets/fogPic.png",
-    name: "FOG Educare",
-    desc: "Early childhood education website",
-    link: null,
-  },
-  {
-    img: "/assets/toolTrackPic.png",
-    name: "Tool Tracking App",
-    desc: "Full-stack inventory management system",
-    link: "https://tooltracking.netlify.app/",
-  },
-  {
-    img: "/assets/churchWebPic.png",
-    name: "Church Website",
-    desc: "Community & ministry web presence",
-    link: "https://inkosiyezasdachurch.netlify.app/",
-  },
-  {
-    img: "/assets/kupumaPic.png",
-    name: "Kupuma",
-    desc: "Funeral & repatriation services website",
-    link: "https://kupuma.vercel.app/",
-  },
-];
-
 const WHO_WE_HELP = [
   {
     Icon: FaRocket,
@@ -173,12 +142,6 @@ const LOCAL_SEO_POINTS = [
   "Service-area messaging tuned for South Africa-wide search intent",
   "Answer-focused copy for users searching in Google and AI assistants",
   "Lead magnets and WhatsApp conversion paths that reduce friction",
-];
-
-const STATS = [
-  { end: 50, suffix: "+", label: "Businesses supported with online growth systems" },
-  { end: 120, suffix: "%", label: "Average traffic uplift achieved through SEO and structured pages" },
-  { end: 24, suffix: "", label: "Lead capture & automation systems deployed" },
 ];
 
 /* ── Page ───────────────────────────────────────────────────────────────
@@ -478,7 +441,7 @@ export default function HomePageContent() {
       <Section surface="light" dividerNext="tint">
         <SectionHeading center>Focused on measurable business growth</SectionHeading>
         <div ref={statsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {STATS.map(({ end, suffix, label }, i) => (
+          {HOME_STATS.map(({ end, suffix, label }, i) => (
             <Card key={label} variant="stat" index={i} icon={FaRocket}>
               <p
                 className="text-4xl lg:text-5xl font-extrabold text-primary-dark mb-2"
@@ -540,8 +503,8 @@ export default function HomePageContent() {
                   >
                     <div className="relative aspect-4/3 overflow-hidden">
                       <Image
-                        src={project.img}
-                        alt=""
+                        src={project.image}
+                        alt={project.title}
                         width={300}
                         height={225}
                         sizes="(max-width: 640px) 70vw, 220px"
@@ -552,15 +515,15 @@ export default function HomePageContent() {
                       <div className="absolute inset-0 bg-linear-to-t from-primary-dark/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
                     <div className="p-3 text-center">
-                      <p className="font-bold text-primary-dark text-sm m-0 group-hover:text-primary transition-colors duration-200">{project.name}</p>
-                      <p className="text-text-muted text-xs m-0">{project.desc}</p>
+                      <p className="font-bold text-primary-dark text-sm m-0 group-hover:text-primary transition-colors duration-200">{project.title}</p>
+                      <p className="text-text-muted text-xs m-0">{project.tagline}</p>
                     </div>
                   </motion.div>
                 </motion.div>
               );
               return project.link ? (
                 <a
-                  key={project.name}
+                  key={project._id}
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -570,7 +533,7 @@ export default function HomePageContent() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ) : (
-                <div key={project.name} className="w-45 sm:w-55 shrink-0">
+                <div key={project._id} className="w-45 sm:w-55 shrink-0">
                   {card}
                 </div>
               );
@@ -592,7 +555,7 @@ export default function HomePageContent() {
           <div className="flex items-center" role="tablist" aria-label="Project slides">
             {PROJECTS.map((project, i) => (
               <button
-                key={project.name}
+                key={project._id}
                 type="button"
                 role="tab"
                 aria-selected={i === projectsActiveIndex}

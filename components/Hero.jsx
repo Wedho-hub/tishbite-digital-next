@@ -86,6 +86,8 @@ export default function Hero() {
       aria-label="Tishbite Digital helping South African businesses get more clients online"
     >
       {/* Background photo — lightly scrimmed only enough to keep text readable, with a subtle scroll parallax */}
+      {/* TODO(Wedho): swap for a real, on-brand photo (your team, a client site,
+          or your own workspace) — this is a generic stock-style background. */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <Image
           ref={bgRef}
