@@ -178,7 +178,7 @@ export default function Hero() {
                 >
                   <Link
                     href={FREE_AUDIT_HREF}
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-linear-to-r from-primary to-primary-light text-white ring-1 ring-white/20 font-bold text-[0.98rem] no-underline"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-linear-to-r from-primary-dark to-primary-light text-white ring-1 ring-white/20 font-bold text-[0.98rem] no-underline"
                   >
                     <span>{FREE_AUDIT_LABEL}</span>
                     <motion.span
