@@ -97,6 +97,10 @@ export const metadata = {
     locale: "en_ZA",
     type: "website",
   },
+
+  other: {
+    "p:domain_verify": "2b680d3a11d3afd36117aea5921a72e2",
+  },
 };
 
 export default function RootLayout({ children }) {
