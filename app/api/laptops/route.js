@@ -51,11 +51,9 @@ export async function POST(request) {
     data = await request.json();
   }
 
-  if (data.price !== undefined) {
-    data.price = Number(data.price);
-    if (!Number.isFinite(data.price) || data.price < 0) {
-      return Response.json({ message: "A valid price is required." }, { status: 400 });
-    }
+  data.price = Number(data.price);
+  if (!Number.isFinite(data.price) || data.price < 0) {
+    return Response.json({ message: "A valid price is required." }, { status: 400 });
   }
 
   if (imageFiles.length) {
