@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaArrowRight, FaTimes, FaWhatsapp } from "react-icons/fa";
+import { FaTimes, FaWhatsapp } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
 
 const FALLBACK_IMAGE = "/assets/tishbiteHero.png";
@@ -31,18 +31,25 @@ function LaptopCard({ laptop, layoutId, isOpen, onOpen }) {
   const isSold = laptop.status === "sold";
 
   return (
-    <motion.button
-      type="button"
-      onClick={() => onOpen(laptop)}
+    <motion.div
       variants={cardVariants}
       whileHover={{ y: -6, scale: 1.015 }}
-      whileTap={{ scale: 0.98 }}
       layoutId={layoutId}
-      aria-haspopup="dialog"
       style={{ visibility: isOpen ? "hidden" : "visible" }}
-      className="group relative flex flex-col text-left bg-white rounded-2xl border border-primary/8 shadow-sm hover:shadow-xl overflow-hidden transition-shadow duration-300 cursor-pointer"
+      className="group relative flex flex-col bg-white rounded-2xl border border-primary/8 shadow-sm hover:shadow-xl overflow-hidden transition-shadow duration-300"
     >
-      <div className={`relative aspect-16/10 overflow-hidden ${isSold ? "opacity-60" : ""}`}>
+      {/* Whole-card click target for the detail modal — the WhatsApp link
+          below needs its own click, so this sits behind it (z-0) rather
+          than wrapping it in a <button> (invalid: a link can't nest in one). */}
+      <button
+        type="button"
+        onClick={() => onOpen(laptop)}
+        aria-haspopup="dialog"
+        aria-label={`View details for ${laptop.title}`}
+        className="absolute inset-0 z-0 cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      />
+
+      <div className={`relative z-10 aspect-16/10 overflow-hidden pointer-events-none ${isSold ? "opacity-60" : ""}`}>
         <Image
           src={imageUrl}
           alt=""
@@ -51,13 +58,14 @@ function LaptopCard({ laptop, layoutId, isOpen, onOpen }) {
           loading="lazy"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        {isSold && (
-          <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-red-600 text-white font-bold text-xs">
-            SOLD
-          </span>
-        )}
       </div>
-      <div className="flex flex-col flex-1 p-6">
+      {isSold && (
+        <span className="absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-red-600 text-white font-bold text-xs pointer-events-none">
+          SOLD
+        </span>
+      )}
+
+      <div className="relative z-10 flex flex-col flex-1 p-6 pointer-events-none">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-primary/8 border border-primary/15 rounded-full px-2.5 py-1 self-start mb-2">
           {laptop.condition || "Used"}
         </span>
@@ -75,16 +83,18 @@ function LaptopCard({ laptop, layoutId, isOpen, onOpen }) {
             Sold
           </span>
         ) : (
-          <motion.span
-            className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-primary"
-            animate={{ x: [0, 4, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          <a
+            href={whatsAppHref(laptop)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="relative z-20 pointer-events-auto mt-4 inline-flex items-center gap-1.5 w-fit text-xs font-bold text-white bg-green-600 hover:bg-green-700 rounded-lg px-3 py-2 transition-colors duration-200"
           >
-            Tap for details <FaArrowRight size={10} aria-hidden="true" />
-          </motion.span>
+            <FaWhatsapp size={12} /> WhatsApp Me
+          </a>
         )}
       </div>
-    </motion.button>
+    </motion.div>
   );
 }
 
@@ -258,7 +268,7 @@ export default function StorePageContent({ initialLaptops = [] }) {
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }}
+              viewport={{ once: true, amount: "some" }}
             >
               {initialLaptops.map((laptop) => {
                 const key = keyOf(laptop);

@@ -52,8 +52,16 @@ export default function ManageLaptopsPage() {
     setError("");
   };
 
+  const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
   const handleImageChange = (e) => {
-    const files = Array.from(e.target.files).slice(0, 4);
+    const selected = Array.from(e.target.files).slice(0, 4);
+    const files = selected.filter((file) => file.size <= MAX_IMAGE_BYTES);
+    if (files.length < selected.length) {
+      setError("One or more photos are over 5MB and were not added.");
+    } else {
+      setError("");
+    }
     setImages(files);
     setImagePreviews(files.map((file) => URL.createObjectURL(file)));
   };
