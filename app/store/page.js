@@ -22,7 +22,7 @@ async function getLaptops() {
 }
 
 export const metadata = {
-  title: "Laptops for Sale — Tishbite Digital",
+  title: "Laptops for Sale",
   description:
     "Browse laptops for sale from Tishbite Digital. Message us on WhatsApp to check availability and close the sale.",
   alternates: { canonical: "https://www.tishbitedigital.co.za/store" },
