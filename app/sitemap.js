@@ -37,6 +37,12 @@ const STATIC_ENTRIES = [
     priority: 0.8,
   },
   {
+    url: `${BASE_URL}/store`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.6,
+  },
+  {
     url: `${BASE_URL}/how-we-work`,
     lastModified: new Date(),
     changeFrequency: "monthly",
