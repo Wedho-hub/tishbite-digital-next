@@ -1,7 +1,7 @@
 import connectDB from "@/lib/db";
 import BlogPost from "@/models/BlogPost";
 import { slugify } from "@/lib/blog";
-import { SERVICES } from "@/lib/services";
+import { SERVICES, getPrimaryServiceForProduct } from "@/lib/services";
 import { PRODUCTS } from "@/lib/products";
 
 const BASE_URL = "https://www.tishbitedigital.co.za";
@@ -93,7 +93,9 @@ const STATIC_ENTRIES = [
   },
 ];
 
-const SERVICE_ENTRIES = PRODUCTS.map((p) => ({
+// Products covered by a service page point their canonical there, so only
+// the service page is listed.
+const SERVICE_ENTRIES = PRODUCTS.filter((p) => !getPrimaryServiceForProduct(p.slug)).map((p) => ({
   url: `${BASE_URL}/services/${p.slug}`,
   lastModified: new Date(),
   changeFrequency: "monthly",

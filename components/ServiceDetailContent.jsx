@@ -12,6 +12,7 @@ import Card from "@/components/Card";
 import CurrencyToggle from "@/components/CurrencyToggle";
 import { useCurrencyToggle } from "@/hooks/useCurrencyToggle";
 import { PRODUCTS, installmentTotal } from "@/lib/products";
+import { getPrimaryServiceForProduct } from "@/lib/services";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 // Same code-splitting rationale as ServicesPageContent — react-markdown
@@ -26,6 +27,7 @@ export default function ServiceDetailContent({ product, rate }) {
 
   const goCheckout = () => router.push(`/checkout?service=${encodeURIComponent(product.slug)}`);
   const canCheckout = Boolean(product.numericPrice);
+  const primaryService = getPrimaryServiceForProduct(product.slug);
 
   const related = PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
 
@@ -55,6 +57,16 @@ export default function ServiceDetailContent({ product, rate }) {
             <p className="text-white/85 text-base leading-relaxed mb-6">
               {product.shortDescription}
             </p>
+            {primaryService && (
+              <p className="text-sm mb-6">
+                <Link
+                  href={`/services/${primaryService.slug}`}
+                  className="inline-flex items-center gap-1.5 text-accent font-semibold no-underline hover:underline"
+                >
+                  Full guide: {primaryService.h1} <FaArrowRight size={10} aria-hidden="true" />
+                </Link>
+              </p>
+            )}
 
             <div className="flex flex-wrap items-center gap-3">
               {canCheckout ? (

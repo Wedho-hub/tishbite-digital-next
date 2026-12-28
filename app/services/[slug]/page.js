@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import ServiceDetailContent from "@/components/ServiceDetailContent";
 import { PRODUCTS, getProductBySlug } from "@/lib/products";
+import { getPrimaryServiceForProduct } from "@/lib/services";
 import { getZarPerUsd } from "@/lib/currency";
 
 const BASE_URL = "https://www.tishbitedigital.co.za";
@@ -14,14 +15,16 @@ export async function generateMetadata({ params }) {
   const product = getProductBySlug(slug);
   if (!product) return { title: "Service Not Found" };
 
+  const canonical = `${BASE_URL}/services/${getPrimaryServiceForProduct(slug)?.slug ?? slug}`;
+
   return {
     title: `${product.title} — Tishbite Digital`,
     description: product.shortDescription,
-    alternates: { canonical: `${BASE_URL}/services/${slug}` },
+    alternates: { canonical },
     openGraph: {
       title: product.title,
       description: product.shortDescription,
-      url: `${BASE_URL}/services/${slug}`,
+      url: canonical,
       images: [{ url: `${BASE_URL}/assets/tishbiteHero.png` }],
     },
   };
