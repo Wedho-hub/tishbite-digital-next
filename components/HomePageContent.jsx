@@ -36,7 +36,7 @@ const GROWTH_PILLARS = [
     Icon: FaSearch,
     title: "Rank for searches your buyers are already making",
     description:
-      "Get found when customers across South Africa search for what you sell or offer, with SEO-ready pages and conversion-focused structure built for your market.",
+      "Get found when customers in South Africa and worldwide search for what you sell or offer, with SEO-ready pages and conversion-focused structure built for your market.",
   },
   {
     Icon: FaWhatsapp,
@@ -56,7 +56,7 @@ const FAQ_ITEMS = [
   {
     question: "Do you only work with businesses in Cape Town?",
     answer:
-      "No. We're based in Cape Town, but we work with small businesses and entrepreneurs across South Africa — our web design, SEO, and digital growth services are fully remote-friendly, wherever your business is based.",
+      "No. We're based in Cape Town, but we work with small businesses and entrepreneurs across South Africa and worldwide — our web design, SEO, and digital growth services are fully remote-friendly, wherever your business is based.",
   },
   {
     question: "What does the free Website and SEO audit include?",
@@ -98,7 +98,7 @@ const TEAM_SKILLS = [
 ];
 
 const LOCAL_SEO_POINTS = [
-  "Service-area messaging tuned for South Africa-wide search intent",
+  "Service-area messaging tuned for South African and international search intent",
   "Answer-focused copy for users searching in Google and AI assistants",
   "Lead magnets and WhatsApp conversion paths that reduce friction",
 ];
@@ -199,7 +199,7 @@ export default function HomePageContent() {
               {[
                 "Position your business clearly so customers know why to choose you",
                 "Capture more leads and sales with strong calls to action and WhatsApp paths",
-                "Improve search visibility for high-intent buyers across South Africa",
+                "Improve search visibility for high-intent buyers in South Africa and worldwide",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-text-muted text-sm">
                   <FaCheckCircle className="text-primary mt-0.5 shrink-0" aria-hidden="true" />

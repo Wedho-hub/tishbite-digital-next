@@ -53,7 +53,7 @@ export async function GET() {
     <title>Tishbite Digital Blog</title>
     <link>${SITE_URL}/blog</link>
     <atom:link href="${SITE_URL}/blog/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Practical strategies for South African businesses to improve visibility, attract leads, and grow online.</description>
+    <description>Practical strategies for businesses in South Africa and worldwide to improve visibility, attract leads, and grow online.</description>
     <language>en-za</language>${items}
   </channel>
 </rss>`;

@@ -2,7 +2,7 @@ import nodemailer from "nodemailer";
 import connectDB from "@/lib/db";
 import Enquiry from "@/models/Enquiry";
 import { escapeHtml } from "@/lib/textToHtml";
-import { isValidEmail, isValidSAPhone } from "@/lib/validate";
+import { isValidEmail, isValidPhone, PHONE_ERROR } from "@/lib/validate";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -152,8 +152,8 @@ export async function POST(request) {
       return Response.json({ error: "Invalid email address." }, { status: 400 });
     }
 
-    if (!isValidSAPhone(phone.trim())) {
-      return Response.json({ error: "Please enter a valid South African WhatsApp or phone number." }, { status: 400 });
+    if (!isValidPhone(phone.trim())) {
+      return Response.json({ error: PHONE_ERROR }, { status: 400 });
     }
 
     const smtpUser = process.env.ZOHO_SMTP_USER;

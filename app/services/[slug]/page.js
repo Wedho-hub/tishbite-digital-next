@@ -41,7 +41,10 @@ export default async function ServiceDetailPage({ params }) {
     description: product.shortDescription,
     url: `${BASE_URL}/services/${slug}`,
     provider: { "@id": `${BASE_URL}/#organization` },
-    areaServed: { "@type": "Country", name: "South Africa" },
+    areaServed: [
+      { "@type": "Country", name: "South Africa" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
     ...(product.numericPrice
       ? {
           offers: {

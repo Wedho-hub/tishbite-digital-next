@@ -68,7 +68,7 @@ export const metadata = {
   },
 
   description:
-    "Tishbite Digital helps small businesses and new entrepreneurs across South Africa get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
+    "Tishbite Digital helps small businesses and new entrepreneurs in South Africa and worldwide get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
 
   keywords: [
     "web development South Africa",
@@ -82,6 +82,8 @@ export const metadata = {
     "website design company South Africa",
     "Google Business Profile optimization South Africa",
     "SME digital marketing South Africa",
+    "web design agency worldwide",
+    "remote web design and SEO agency",
   ],
 
   alternates: {
@@ -91,7 +93,7 @@ export const metadata = {
   openGraph: {
     title: "Tishbite Digital | Web Design, SEO & Digital Growth in South Africa",
     description:
-      "Tishbite Digital helps small businesses and new entrepreneurs across South Africa get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
+      "Tishbite Digital helps small businesses and new entrepreneurs in South Africa and worldwide get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
     url: "/",
     siteName: "Tishbite Digital",
     locale: "en_ZA",

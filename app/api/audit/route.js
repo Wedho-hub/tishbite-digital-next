@@ -3,7 +3,7 @@ import Enquiry from "@/models/Enquiry";
 import { requireAdmin } from "@/lib/auth";
 import { sendMail, brandedEmail } from "@/lib/mail";
 import { escapeHtml } from "@/lib/textToHtml";
-import { isValidSAPhone } from "@/lib/validate";
+import { isValidPhone, PHONE_ERROR } from "@/lib/validate";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 const CHALLENGE_LABELS = {
@@ -35,8 +35,8 @@ export async function POST(request) {
     if (!name?.trim()) {
       return Response.json({ error: "Please enter your name." }, { status: 400 });
     }
-    if (!whatsapp?.trim() || !isValidSAPhone(whatsapp.trim())) {
-      return Response.json({ error: "Please enter a valid South African WhatsApp number." }, { status: 400 });
+    if (!whatsapp?.trim() || !isValidPhone(whatsapp.trim())) {
+      return Response.json({ error: PHONE_ERROR }, { status: 400 });
     }
     if (!challenge?.trim()) {
       return Response.json({ error: "Please choose your biggest challenge." }, { status: 400 });

@@ -117,8 +117,8 @@ export default function Footer() {
             </motion.div>
             <p className="text-white/60 text-sm leading-relaxed m-0">
               South African digital agency helping small businesses and new
-              entrepreneurs get more clients, better Google visibility, and
-              sustainable online growth.
+              entrepreneurs in South Africa and worldwide get more clients,
+              better Google visibility, and sustainable online growth.
             </p>
           </motion.div>
 

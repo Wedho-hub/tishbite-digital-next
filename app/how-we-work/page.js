@@ -4,7 +4,7 @@ import { HOW_WE_WORK_STEPS } from "@/lib/howWeWorkSteps";
 export const metadata = {
   title: "Our Process: How We Build Digital Growth Systems",
   description:
-    "Discover our transparent, collaborative 4-step process: Discovery, Strategy, Development, and Launch. Built to deliver measurable results for South African businesses.",
+    "Discover our transparent, collaborative 4-step process: Discovery, Strategy, Development, and Launch. Built to deliver measurable results for businesses in South Africa and worldwide.",
   keywords: [
     "web design process South Africa",
     "digital agency workflow",

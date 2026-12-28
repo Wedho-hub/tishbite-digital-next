@@ -9,7 +9,7 @@ export const revalidate = 300;
 export const metadata = {
   title: "Blog — Digital Growth Insights",
   description:
-    "Practical strategies for South African businesses to improve visibility, attract leads, and grow online.",
+    "Practical strategies for businesses in South Africa and worldwide to improve visibility, attract leads, and grow online.",
   keywords: [
     "digital marketing blog South Africa",
     "SEO tips South Africa",
@@ -23,7 +23,7 @@ export const metadata = {
   openGraph: {
     title: "Digital Growth Insights — Tishbite Digital Blog",
     description:
-      "Practical strategies for South African businesses to improve visibility, attract leads, and grow online.",
+      "Practical strategies for businesses in South Africa and worldwide to improve visibility, attract leads, and grow online.",
     url: "https://www.tishbitedigital.co.za/blog",
     images: [{ url: "https://www.tishbitedigital.co.za/assets/tishbiteHero.png" }],
   },
@@ -95,7 +95,7 @@ export default async function BlogPage() {
     <>
       <PageHeader
         title="Digital Growth Insights"
-        subtitle="Practical strategies for South African businesses to improve visibility, attract leads, and grow online."
+        subtitle="Practical strategies for businesses in South Africa and worldwide to improve visibility, attract leads, and grow online."
         background="dark"
       />
 

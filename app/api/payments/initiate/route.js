@@ -3,7 +3,7 @@ import connectDB from "@/lib/db";
 import Payment from "@/models/Payment";
 import { generateSignature, PAYFAST_URL } from "@/lib/payfast";
 import { getProductBySlug } from "@/lib/products";
-import { isValidSAPhone } from "@/lib/validate";
+import { isValidPhone, isValidSAPhone, PHONE_ERROR } from "@/lib/validate";
 
 const MERCHANT_ID = process.env.PAYFAST_MERCHANT_ID;
 const MERCHANT_KEY = process.env.PAYFAST_MERCHANT_KEY;
@@ -18,8 +18,8 @@ export async function POST(request) {
     if (!firstName || !lastName || !email || !serviceSlug) {
       return Response.json({ message: "Missing required fields." }, { status: 400 });
     }
-    if (!phone || !isValidSAPhone(phone)) {
-      return Response.json({ message: "A valid South African phone or WhatsApp number is required." }, { status: 400 });
+    if (!phone || !isValidPhone(phone)) {
+      return Response.json({ message: PHONE_ERROR }, { status: 400 });
     }
 
     // The amount is never taken from the client — it's looked up here from
@@ -63,7 +63,10 @@ export async function POST(request) {
       name_first: firstName,
       name_last: lastName,
       email_address: email,
-      cell_number: phone,
+      // Optional PayFast field — only sent for South African numbers so a
+      // foreign format can't get the payment rejected. The full number is
+      // always kept on the Payment record above.
+      cell_number: isValidSAPhone(phone) ? phone : undefined,
       m_payment_id: internalRef,
       amount: parsedAmount.toFixed(2),
       item_name: product.title,

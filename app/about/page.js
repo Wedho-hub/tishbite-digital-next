@@ -3,7 +3,7 @@ import AboutPageContent from "@/components/AboutPageContent";
 export const metadata = {
   title: "About Us — South Africa Web Design Agency",
   description:
-    "Tishbite Digital is a small, multi-skilled team led by founder Wellington Dhliwayo, building websites and digital growth systems for small businesses and entrepreneurs across South Africa.",
+    "Tishbite Digital is a small, multi-skilled team led by founder Wellington Dhliwayo, building websites and digital growth systems for small businesses and entrepreneurs in South Africa and worldwide.",
   keywords: [
     "Tishbite Digital",
     "Wellington Dhliwayo",
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     title: "About Tishbite Digital — A Small Team Built for Results",
     description:
-      "Founded by a HyperionDev Top Student, now a small multi-skilled team building real-world applications and growing South African businesses online.",
+      "Founded by a HyperionDev Top Student, now a small multi-skilled team building real-world applications and growing businesses online in South Africa and worldwide.",
     url: "https://www.tishbitedigital.co.za/about",
     images: [{ url: "https://www.tishbitedigital.co.za/assets/tishbiteHero.png" }],
   },

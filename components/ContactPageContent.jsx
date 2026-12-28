@@ -8,7 +8,7 @@ import { FaWhatsapp, FaPaperPlane, FaClock, FaCalendarAlt, FaPhone, FaEnvelope, 
 import PageHeader from "@/components/PageHeader";
 import AuditForm from "@/components/AuditForm";
 import { getProductBySlug } from "@/lib/products";
-import { isValidSAPhone } from "@/lib/validate";
+import { isValidPhone, PHONE_ERROR } from "@/lib/validate";
 import { trackEvent } from "@/lib/analytics";
 
 // The old dropdown listed all 16 individual products/bundles by name —
@@ -33,7 +33,7 @@ const validate = (name, value) => {
   }
   if (name === "phone") {
     if (!v) return "Please enter your WhatsApp or phone number.";
-    return isValidSAPhone(v) ? "" : "Enter a valid South African number, e.g. 064 058 4229 or +27 64 058 4229.";
+    return isValidPhone(v) ? "" : PHONE_ERROR;
   }
   if (name === "message") {
     if (!v) return "Please enter your message.";
@@ -330,7 +330,7 @@ export default function ContactPageContent() {
                       required
                       aria-invalid={Boolean(errors.phone)}
                       aria-describedby={errors.phone ? "contact-phone-error" : undefined}
-                      placeholder="e.g. 064 058 4229 or +27 64 058 4229"
+                      placeholder="e.g. 064 058 4229 or +44 7911 123456"
                       className={errors.phone && touched.phone ? errorBase : inputBase}
                     />
                     {errors.phone && touched.phone && (

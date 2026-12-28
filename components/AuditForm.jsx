@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
-import { isValidSAPhone } from "@/lib/validate";
+import { isValidPhone, PHONE_ERROR } from "@/lib/validate";
 import { trackEvent } from "@/lib/analytics";
 
 const CHALLENGE_OPTIONS = [
@@ -34,9 +34,9 @@ export default function AuditForm({ source = "audit", compact = false }) {
     if (field === "name") return value.trim() ? "" : "Please enter your name.";
     if (field === "whatsapp") {
       if (!value.trim()) return "Please enter your WhatsApp number.";
-      return isValidSAPhone(value.trim())
+      return isValidPhone(value.trim())
         ? ""
-        : "Enter a valid South African number, e.g. 064 058 4229 or +27 64 058 4229.";
+        : PHONE_ERROR;
     }
     if (field === "challenge") return value ? "" : "Please choose your biggest challenge.";
     return "";
@@ -173,7 +173,7 @@ export default function AuditForm({ source = "audit", compact = false }) {
             required
             aria-invalid={Boolean(errors.whatsapp)}
             aria-describedby={errors.whatsapp ? `${rawId}-whatsapp-error` : undefined}
-            placeholder="e.g. 064 058 4229 or +27 64 058 4229"
+            placeholder="e.g. 064 058 4229 or +44 7911 123456"
             className={errors.whatsapp && touched.whatsapp ? errorInput : inputBase}
           />
           {errors.whatsapp && touched.whatsapp && (

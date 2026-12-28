@@ -93,7 +93,7 @@ export default function AboutPageContent() {
             initial="hidden"
             animate="visible"
           >
-            Web Design · Digital Marketing · Growth Systems · South Africa
+            Web Design · Digital Marketing · Growth Systems · South Africa & Worldwide
           </motion.p>
           <motion.h1
             className="text-4xl lg:text-5xl font-extrabold text-white mb-3 leading-tight"
@@ -112,7 +112,7 @@ export default function AboutPageContent() {
             animate="visible"
             transition={{ delay: 0.2 }}
           >
-            A small, skilled team building modern digital systems and empowering South African businesses to compete and grow online.
+            A small, skilled team building modern digital systems and empowering businesses in South Africa and worldwide to compete and grow online.
           </motion.p>
         </div>
       </motion.section>

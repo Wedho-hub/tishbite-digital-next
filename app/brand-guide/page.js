@@ -62,7 +62,7 @@ const FONTS = [
   {
     name: "Space Grotesk",
     role: "Hero headline only — a bolder, more distinctive display face reserved for first impressions",
-    sample: "We Help South African Businesses Get More Clients Online",
+    sample: "Get More Clients From Google and WhatsApp",
     style: { fontFamily: "var(--font-space-grotesk), sans-serif", fontWeight: 700 },
   },
   {

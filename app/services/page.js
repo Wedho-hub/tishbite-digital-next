@@ -4,7 +4,7 @@ import { getZarPerUsd } from "@/lib/currency";
 export const metadata = {
   title: "Website Design, SEO & Marketing in South Africa",
   description:
-    "Website design, SEO, ads, and WhatsApp automation built for small businesses and new entrepreneurs across South Africa who want real growth, not just a website.",
+    "Website design, SEO, ads, and WhatsApp automation built for small businesses and new entrepreneurs in South Africa and worldwide who want real growth, not just a website.",
   keywords: [
     "website design South Africa",
     "SEO services small business South Africa",
@@ -13,6 +13,7 @@ export const metadata = {
     "WhatsApp marketing South Africa",
     "web development South Africa",
     "startup digital services South Africa",
+    "web design services worldwide",
   ],
   alternates: {
     canonical: "https://www.tishbitedigital.co.za/services",
@@ -20,7 +21,7 @@ export const metadata = {
   openGraph: {
     title: "Website Design, SEO & Digital Marketing Services",
     description:
-      "Growth-focused digital services for South African businesses.",
+      "Growth-focused digital services for businesses in South Africa and worldwide.",
     url: "https://www.tishbitedigital.co.za/services",
     images: [{ url: "https://www.tishbitedigital.co.za/assets/tishbiteHero.png" }],
   },
@@ -31,7 +32,7 @@ const servicesStructuredData = {
   "@type": "ItemList",
   name: "Digital Services — Tishbite Digital",
   description:
-    "Website design, SEO, digital marketing, and automation services for South African businesses.",
+    "Website design, SEO, digital marketing, and automation services for businesses in South Africa and worldwide.",
   url: "https://www.tishbitedigital.co.za/services",
   provider: { "@id": "https://www.tishbitedigital.co.za/#organization" },
   itemListElement: [

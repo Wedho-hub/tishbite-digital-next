@@ -96,7 +96,7 @@ const TEAM_CAPABILITIES = [
 ];
 
 const HERO_FEATURES = [
-  { Icon:FaMapMarkerAlt,  label:"Serving All of South Africa" },
+  { Icon:FaMapMarkerAlt,  label:"Serving South Africa & Worldwide" },
   { Icon:FaCalendarCheck, label:"Instalment Plans"     },
   { Icon:FaShieldAlt,     label:"1 Month Free Support on Growth Bundles" },
   { Icon:FaCheckCircle,   label:"Results Focused"       },
