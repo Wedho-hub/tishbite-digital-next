@@ -6,7 +6,7 @@ const SITE_URL = "https://www.tishbitedigital.co.za";
 export const metadata = {
   title: "Website Design, SEO & Digital Marketing Services in South Africa",
   description:
-    "Website design, SEO, Google Business Profile, WhatsApp setup, branding, custom web apps and digital marketing for small businesses and new entrepreneurs across South Africa.",
+    "Website design, SEO, Google Business Profile, WhatsApp setup, branding, custom web apps and digital marketing for small businesses and new entrepreneurs in South Africa and worldwide.",
   keywords: [
     "website design South Africa",
     "SEO services small business South Africa",
@@ -15,13 +15,14 @@ export const metadata = {
     "WhatsApp marketing South Africa",
     "web development South Africa",
     "startup digital services South Africa",
+    "web design services worldwide",
   ],
   alternates: {
     canonical: `${SITE_URL}/services`,
   },
   openGraph: {
     title: "Website Design, SEO & Digital Marketing Services",
-    description: "Growth-focused digital services for South African businesses.",
+    description: "Growth-focused digital services for businesses in South Africa and worldwide.",
     url: `${SITE_URL}/services`,
     images: [{ url: `${SITE_URL}/assets/tishbiteHero.png` }],
   },
@@ -34,7 +35,7 @@ const servicesStructuredData = {
       "@type": "ItemList",
       name: "Digital Services — Tishbite Digital",
       description:
-        "Website design, SEO, Google Business Profile, WhatsApp setup, branding, custom web apps and digital marketing for South African businesses.",
+        "Website design, SEO, Google Business Profile, WhatsApp setup, branding, custom web apps and digital marketing for businesses in South Africa and worldwide.",
       url: `${SITE_URL}/services`,
       provider: { "@id": `${SITE_URL}/#organization` },
       itemListElement: SERVICES.map((s, i) => ({

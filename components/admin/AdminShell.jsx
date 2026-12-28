@@ -17,6 +17,7 @@ import {
   FaClipboardList,
   FaUsers,
   FaPaperPlane,
+  FaLaptop,
 } from "react-icons/fa";
 
 const NAV_LINKS = [
@@ -26,6 +27,7 @@ const NAV_LINKS = [
   { href: "/admin/projects", label: "Projects", icon: FaBriefcase },
   { href: "/admin/case-studies", label: "Case Studies", icon: FaChartLine },
   { href: "/admin/services", label: "Services", icon: FaCogs },
+  { href: "/admin/laptops", label: "Laptops", icon: FaLaptop },
   { href: "/admin/testimonials", label: "Testimonials", icon: FaStar },
   { href: "/admin/enquiries", label: "Enquiries", icon: FaEnvelope },
   { href: "/admin/subscribers", label: "Subscribers", icon: FaUsers },

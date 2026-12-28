@@ -50,7 +50,11 @@ export default function ManageOnboardingPage() {
     }
   };
 
-  useEffect(() => { fetchSubmissions(); }, []);
+  useEffect(() => {
+    (async () => {
+      await fetchSubmissions();
+    })();
+  }, []);
 
   const handleStatusChange = async (id, status) => {
     setSubmissions((prev) => prev.map((s) => (s._id === id ? { ...s, status } : s)));

@@ -1,58 +1,33 @@
 "use client";
 
-import Script from "next/script";
+import { useEffect } from "react";
 import Link from "next/link";
 import { FaWhatsapp, FaArrowRight } from "react-icons/fa";
 import { getOfferBySlug } from "@/lib/leadOffers";
-
-const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-
-// Both look like real IDs but aren't wired to a real Meta/Google account —
-// swap them in .env.local (see .env.example) once you have real ones.
-const isPlaceholder = (id) => !id || id.startsWith("REPLACE_");
+import { trackEvent } from "@/lib/analytics";
 
 export default function ThankYouPageContent({ offerSlug }) {
   const offer = getOfferBySlug(offerSlug);
   const offerLabel = offer?.offerLabel || "resource";
   const headline = offer?.thankYouHeadline || "You're all set!";
   const body = offer?.thankYouBody || "Check your inbox shortly.";
-  const offerLabelJson = JSON.stringify(offerLabel);
+
+  // GA4/Meta Pixel (if consented and configured — see components/Analytics.jsx)
+  // are already loaded site-wide by the time this page renders, so firing
+  // the lead-conversion events here is just a trackEvent call, not a
+  // separate script injection.
+  useEffect(() => {
+    trackEvent("generate_lead", { event_category: "lead", event_label: offerLabel });
+    if (typeof window !== "undefined" && typeof window.fbq === "function") {
+      window.fbq("track", "Lead", { content_name: offerLabel });
+    }
+  }, [offerLabel]);
 
   const waMessage = `Hi Tishbite, I just requested my free ${offerLabel}`;
   const waHref = `https://wa.me/27640584229?text=${encodeURIComponent(waMessage)}`;
 
   return (
     <>
-      {!isPlaceholder(FB_PIXEL_ID) && (
-        <Script id="fb-pixel-lead" strategy="afterInteractive">
-          {`!function(f,b,e,v,n,t,s)
-          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-          n.queue=[];t=b.createElement(e);t.async=!0;
-          t.src=v;s=b.getElementsByTagName(e)[0];
-          s.parentNode.insertBefore(t,s)}(window, document,'script',
-          'https://connect.facebook.net/en_US/fbevents.js');
-          fbq('init', '${FB_PIXEL_ID}');
-          fbq('track', 'PageView');
-          fbq('track', 'Lead', { content_name: ${offerLabelJson} });`}
-        </Script>
-      )}
-
-      {!isPlaceholder(GA_MEASUREMENT_ID) && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
-          <Script id="ga-lead" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-            gtag('event', 'generate_lead', { event_category: 'lead', event_label: ${offerLabelJson} });`}
-          </Script>
-        </>
-      )}
-
       <section className="min-h-screen bg-bg flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-md bg-white rounded-2xl border border-primary/10 shadow-lg p-8 text-center">
           <div className="w-20 h-20 rounded-full bg-green-50 border-4 border-green-200 flex items-center justify-center mx-auto mb-6">

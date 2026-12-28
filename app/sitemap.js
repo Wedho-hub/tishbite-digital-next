@@ -2,6 +2,7 @@ import connectDB from "@/lib/db";
 import BlogPost from "@/models/BlogPost";
 import { slugify } from "@/lib/blog";
 import { SERVICES } from "@/lib/services";
+import { PRODUCTS } from "@/lib/products";
 
 const BASE_URL = "https://www.tishbitedigital.co.za";
 
@@ -49,6 +50,12 @@ const STATIC_ENTRIES = [
     priority: 0.8,
   },
   {
+    url: `${BASE_URL}/store`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: 0.6,
+  },
+  {
     url: `${BASE_URL}/how-we-work`,
     lastModified: new Date(),
     changeFrequency: "monthly",
@@ -86,6 +93,13 @@ const STATIC_ENTRIES = [
   },
 ];
 
+const SERVICE_ENTRIES = PRODUCTS.map((p) => ({
+  url: `${BASE_URL}/services/${p.slug}`,
+  lastModified: new Date(),
+  changeFrequency: "monthly",
+  priority: 0.7,
+}));
+
 export default async function sitemap() {
   let blogEntries = [];
   let categoryEntries = [];
@@ -113,5 +127,5 @@ export default async function sitemap() {
     // DB unavailable at build/request time — sitemap still serves static pages
   }
 
-  return [...STATIC_ENTRIES, ...blogEntries, ...categoryEntries];
+  return [...STATIC_ENTRIES, ...SERVICE_ENTRIES, ...blogEntries, ...categoryEntries];
 }

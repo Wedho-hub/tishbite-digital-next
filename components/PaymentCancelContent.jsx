@@ -18,6 +18,10 @@ export default function PaymentCancelContent() {
   const retryUrl = service
     ? `/checkout?service=${encodeURIComponent(service)}`
     : "/services";
+  const waMessage = service
+    ? `Hi Tishbite, my payment for ${service} didn't go through. Can you help?`
+    : "Hi Tishbite, my payment didn't go through. Can you help?";
+  const waHref = `https://wa.me/27640584229?text=${encodeURIComponent(waMessage)}`;
 
   return (
     <section className="min-h-screen bg-bg flex items-center justify-center px-4 py-20">
@@ -56,7 +60,7 @@ export default function PaymentCancelContent() {
             </Link>
           </motion.div>
           <motion.a
-            href="https://wa.me/27640584229"
+            href={waHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25d366] text-primary-dark font-bold text-sm no-underline"

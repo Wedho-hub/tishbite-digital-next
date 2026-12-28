@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
+import { trackEvent } from "@/lib/analytics";
 
 export default function WhatsAppFloat() {
   // On phones the Hero image sits above the H1, pushing it into the same
@@ -71,6 +72,7 @@ export default function WhatsAppFloat() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with Tishbite Digital on WhatsApp"
+              onClick={() => trackEvent("whatsapp_click", { placement: "float" })}
               className="relative w-16 h-16 rounded-full bg-[#25d366] text-primary-dark flex items-center justify-center shadow-xl"
               whileHover={{ scale: 1.14 }}
               whileTap={{ scale: 0.93 }}

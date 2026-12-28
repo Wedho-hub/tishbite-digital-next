@@ -17,6 +17,7 @@ import Section, { SectionHeading } from "@/components/Section";
 import Card, { CardMuted } from "@/components/Card";
 import { getProductByTitle, formatZAR, installmentTotal } from "@/lib/products";
 import { getServiceBySlug } from "@/lib/services";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 const WA_BASE = "https://wa.me/27640584229?text=";
 
@@ -54,7 +55,7 @@ export default function ServicePageTemplate({ service, relevantProjects = [], re
       <Section surface="dark" texture dividerNext="tint">
         <div className="max-w-3xl">
           <p className="inline-flex self-start items-center px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent font-extrabold text-xs uppercase tracking-wider mb-4">
-            South African Digital Agency · Cape Town
+            Cape Town · South Africa & Worldwide
           </p>
           <h1
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight"
@@ -81,10 +82,10 @@ export default function ServicePageTemplate({ service, relevantProjects = [], re
             </motion.a>
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }}>
               <Link
-                href="/contact"
+                href={FREE_AUDIT_HREF}
                 className="flex items-center gap-2 border border-white/30 text-white font-bold px-5 py-3 rounded-xl text-sm no-underline"
               >
-                Get a Free Website &amp; SEO Audit <FaArrowRight size={11} />
+                {FREE_AUDIT_LABEL} <FaArrowRight size={11} />
               </Link>
             </motion.div>
           </div>

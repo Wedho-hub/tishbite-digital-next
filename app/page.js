@@ -1,9 +1,9 @@
 import HomePageContent from "@/components/HomePageContent";
 
 export const metadata = {
-  title: "South Africa Web Design, SEO & Lead Generation | Tishbite Digital",
+  title: "South Africa Web Design, SEO & Lead Generation",
   description:
-    "Websites, SEO, and digital systems built for small businesses and new entrepreneurs across South Africa — turn online traffic into real leads and sales.",
+    "Websites, SEO, and digital systems built for small businesses and new entrepreneurs in South Africa and worldwide — turn online traffic into real leads and sales.",
   keywords: [
     "web design South Africa",
     "SEO South Africa",
@@ -14,6 +14,8 @@ export const metadata = {
     "startup website South Africa",
     "digital marketing agency South Africa",
     "website design company South Africa",
+    "web design agency worldwide",
+    "remote web design and SEO agency",
   ],
   alternates: {
     canonical: "https://www.tishbitedigital.co.za/",
@@ -21,7 +23,7 @@ export const metadata = {
   openGraph: {
     title: "Digital Growth for South African Small Businesses & Entrepreneurs",
     description:
-      "Websites. SEO. Ads. Built to generate leads, sales, and WhatsApp enquiries for small businesses and new entrepreneurs across South Africa.",
+      "Websites. SEO. Ads. Built to generate leads, sales, and WhatsApp enquiries for small businesses and new entrepreneurs in South Africa and worldwide.",
     url: "https://www.tishbitedigital.co.za/",
     images: [
       {
@@ -69,7 +71,7 @@ const homeStructuredData = {
         telephone: "+27640584229",
         contactType: "customer service",
         availableLanguage: ["English"],
-        areaServed: "ZA",
+        areaServed: ["ZA", "Worldwide"],
       },
       sameAs: SOCIAL_PROFILES,
     },
@@ -91,9 +93,10 @@ const homeStructuredData = {
         { "@type": "City", name: "Stellenbosch" },
         { "@type": "City", name: "Somerset West" },
         { "@type": "City", name: "Paarl" },
+        { "@type": "Place", name: "Worldwide" },
       ],
       description:
-        "Tishbite Digital helps small businesses and new entrepreneurs across South Africa get more clients online through websites, SEO, ads, WhatsApp lead generation, and automation.",
+        "Tishbite Digital helps small businesses and new entrepreneurs in South Africa and worldwide get more clients online through websites, SEO, ads, WhatsApp lead generation, and automation.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Cape Town",
@@ -125,7 +128,7 @@ const faqSchema = {
     {
       "@type": "Question",
       name: "Do you only work with businesses in Cape Town?",
-      acceptedAnswer: { "@type": "Answer", text: "No. We're based in Cape Town, but we work with small businesses and entrepreneurs across South Africa — our web design, SEO, and digital growth services are fully remote-friendly, wherever your business is based." },
+      acceptedAnswer: { "@type": "Answer", text: "No. We're based in Cape Town, but we work with small businesses and entrepreneurs across South Africa and worldwide — our web design, SEO, and digital growth services are fully remote-friendly, wherever your business is based." },
     },
     {
       "@type": "Question",

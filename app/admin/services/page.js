@@ -32,7 +32,9 @@ export default function ManageServicesPage() {
   };
 
   useEffect(() => {
-    fetchServices();
+    (async () => {
+      await fetchServices();
+    })();
   }, []);
 
   const resetForm = () => {

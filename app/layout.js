@@ -1,6 +1,8 @@
 import { Montserrat, Inter, Fraunces, Source_Serif_4, Noto_Serif_Hebrew, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import PublicWrapper from "@/components/PublicWrapper";
+import Analytics from "@/components/Analytics";
+import ConsentBanner from "@/components/ConsentBanner";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -66,7 +68,7 @@ export const metadata = {
   },
 
   description:
-    "Tishbite Digital helps small businesses and new entrepreneurs across South Africa get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
+    "Tishbite Digital helps small businesses and new entrepreneurs in South Africa and worldwide get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
 
   keywords: [
     "web development South Africa",
@@ -80,6 +82,8 @@ export const metadata = {
     "website design company South Africa",
     "Google Business Profile optimization South Africa",
     "SME digital marketing South Africa",
+    "web design agency worldwide",
+    "remote web design and SEO agency",
   ],
 
   alternates: {
@@ -89,11 +93,15 @@ export const metadata = {
   openGraph: {
     title: "Tishbite Digital | Web Design, SEO & Digital Growth in South Africa",
     description:
-      "Tishbite Digital helps small businesses and new entrepreneurs across South Africa get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
+      "Tishbite Digital helps small businesses and new entrepreneurs in South Africa and worldwide get more clients online with lead-generating websites, SEO, Google visibility, and growth-focused digital systems.",
     url: "/",
     siteName: "Tishbite Digital",
     locale: "en_ZA",
     type: "website",
+  },
+
+  other: {
+    "p:domain_verify": "2b680d3a11d3afd36117aea5921a72e2",
   },
 };
 
@@ -106,6 +114,8 @@ export default function RootLayout({ children }) {
     >
       <body className="flex flex-col min-h-screen bg-bg text-text-dark">
         <PublicWrapper>{children}</PublicWrapper>
+        <Analytics />
+        <ConsentBanner />
       </body>
     </html>
   );

@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { FaArrowRight, FaCheckCircle, FaWhatsapp } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -50,9 +51,9 @@ const proofVariants = {
 };
 
 const PROOF_ITEMS = [
-  "More qualified leads",
-  "Better Google visibility",
-  "Faster WhatsApp follow-up",
+  "5-page website R7,500",
+  "Instalments available",
+  "Live in 2 to 4 weeks",
 ];
 
 export default function Hero() {
@@ -82,9 +83,11 @@ export default function Hero() {
     <section
       ref={sectionRef}
       className={`${spaceGrotesk.variable} relative overflow-hidden isolate bg-[#102015] pt-1 pb-14`}
-      aria-label="Tishbite Digital helping South African businesses get more clients online"
+      aria-label="Tishbite Digital helping businesses in South Africa and the world get more clients"
     >
       {/* Background photo — lightly scrimmed only enough to keep text readable, with a subtle scroll parallax */}
+      {/* TODO(Wedho): swap for a real, on-brand photo (your team, a client site,
+          or your own workspace) — this is a generic stock-style background. */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
         <Image
           ref={bgRef}
@@ -119,7 +122,7 @@ export default function Hero() {
                 animate={{ opacity: [1, 0.3, 1], scale: [1, 1.3, 1] }}
                 transition={{ duration: 1.8, repeat: Infinity }}
               />
-              Brand, Web Design, SEO, Ads and WhatsApp Lead Generation
+              Web Design, SEO & Ads
             </motion.p>
 
             <motion.h1
@@ -127,24 +130,21 @@ export default function Hero() {
               className="text-[clamp(2.1rem,4vw,3.2rem)] font-bold leading-[1.16] tracking-tight text-white mb-4 text-balance"
               style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
             >
-              We Help South African Businesses Get More Clients Online
+              Get More Clients From Google and WhatsApp
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
               className="text-[1.05rem] text-white/85 max-w-135 mb-5 leading-relaxed"
             >
-              Brand. Websites. SEO. Ads. Built to generate leads, sales,
-              bookings, and WhatsApp enquiries — not just look good. Whether you are a small
-              business owner, a new entrepreneur, or a growing brand, we help
-              you build a digital presence that turns online attention into real
-              clients.
+              We build your website, get you found on Google, and make it easy
+              for customers to message you. Start with a free audit.
             </motion.p>
 
             <motion.div
               variants={containerVariants}
               className="flex flex-wrap gap-2 mb-6"
-              aria-label="Business growth benefits"
+              aria-label="Pricing and timeline"
             >
               {PROOF_ITEMS.map((item) => (
                 <motion.span
@@ -174,10 +174,10 @@ export default function Hero() {
                   className="rounded-xl"
                 >
                   <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-linear-to-r from-primary to-primary-light text-white ring-1 ring-white/20 font-bold text-[0.98rem] no-underline"
+                    href={FREE_AUDIT_HREF}
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-linear-to-r from-primary-dark to-primary-light text-white ring-1 ring-white/20 font-bold text-[0.98rem] no-underline"
                   >
-                    <span>Get Free Website &amp; SEO Audit</span>
+                    <span>{FREE_AUDIT_LABEL}</span>
                     <motion.span
                       variants={{ rest: { x: 0 }, hover: { x: 5 } }}
                       transition={{ type: "spring", stiffness: 300, damping: 18 }}
@@ -218,9 +218,7 @@ export default function Hero() {
               variants={itemVariants}
               className="mt-3 text-white/65 text-sm leading-relaxed max-w-140"
             >
-              Serving small businesses, startups, and entrepreneurs across
-              South Africa — from Cape Town to anywhere in the country, at
-              any stage.
+              Based in Cape Town, serving South Africa and the world.
             </motion.p>
           </motion.div>
 

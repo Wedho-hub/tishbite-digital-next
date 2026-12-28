@@ -3,7 +3,7 @@ import ScorecardQuiz from "@/components/ScorecardQuiz";
 import { LEAD_OFFERS } from "@/lib/leadOffers";
 
 export const metadata = {
-  title: "Is Your Business Invisible Online? | Tishbite Digital",
+  title: "Is Your Business Invisible Online?",
   description:
     "Take our 60-second, 10-question quiz to see your Online Visibility Score and get your full breakdown by email.",
   alternates: { canonical: "https://www.tishbitedigital.co.za/scorecard" },

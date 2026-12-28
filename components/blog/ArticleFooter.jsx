@@ -4,12 +4,17 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import ShareButtons from "@/components/blog/ShareButtons";
 import AuthorCard from "@/components/blog/AuthorCard";
 import Reveal from "@/components/Reveal";
+import LeadMagnet from "@/components/LeadMagnet";
 import { cloudinaryOptimizedUrl } from "@/lib/cloudinaryUrl";
 
 export default function ArticleFooter({ post, url, tags, related, prevPost, nextPost }) {
   return (
     <footer className="article-footer-share mt-14 pt-8 border-t border-primary/10">
       <AuthorCard author={post.author} authorBio={post.authorBio} authorAvatar={post.authorAvatar} />
+
+      <div className="mb-8">
+        <LeadMagnet source="blog-post" />
+      </div>
 
       {tags?.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-8">

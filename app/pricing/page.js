@@ -1,11 +1,12 @@
 import PricingPageContent from "@/components/PricingPageContent";
+import { getZarPerUsd } from "@/lib/currency";
 
 const SITE_URL = "https://www.tishbitedigital.co.za";
 
 export const metadata = {
   title: "Pricing & Payment Options",
   description:
-    "Real starting prices for website design, SEO, branding, WhatsApp setup and growth bundles in South Africa — with instalment plans, no quote required to see what things cost.",
+    "Real starting prices for website design, SEO, branding, WhatsApp setup and growth bundles in South Africa and worldwide — with instalment plans, no quote required to see what things cost.",
   alternates: { canonical: `${SITE_URL}/pricing` },
   openGraph: {
     title: "Pricing & Payment Options | Tishbite Digital",
@@ -24,14 +25,15 @@ const breadcrumbJsonLd = {
   ],
 };
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const rate = await getZarPerUsd();
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <PricingPageContent />
+      <PricingPageContent rate={rate} />
     </>
   );
 }

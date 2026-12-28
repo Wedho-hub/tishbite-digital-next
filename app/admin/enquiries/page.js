@@ -23,7 +23,9 @@ export default function ManageEnquiriesPage() {
   };
 
   useEffect(() => {
-    fetchEnquiries();
+    (async () => {
+      await fetchEnquiries();
+    })();
   }, []);
 
   const handleDelete = async (id) => {

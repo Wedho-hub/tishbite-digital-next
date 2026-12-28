@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { authFetch, resolveUploadUrl } from "@/lib/adminApi";
 import { FaEdit, FaTrash, FaTimes, FaStar } from "react-icons/fa";
 
@@ -35,7 +36,11 @@ export default function ManageTestimonialsPage() {
     }
   };
 
-  useEffect(() => { fetchTestimonials(); }, []);
+  useEffect(() => {
+    (async () => {
+      await fetchTestimonials();
+    })();
+  }, []);
 
   const resetForm = () => {
     setEditing(null);
@@ -200,7 +205,7 @@ export default function ManageTestimonialsPage() {
             {imagePreview && (
               <div className="mt-3">
                 <p className="text-[#0f2016]/50 text-xs mb-1.5">Preview:</p>
-                <img src={imagePreview} alt="Preview" className="w-16 h-16 object-cover rounded-full border border-[#0f2016]/10" />
+                <Image src={imagePreview} alt="Preview" width={64} height={64} unoptimized className="w-16 h-16 object-cover rounded-full border border-[#0f2016]/10" />
               </div>
             )}
           </div>
@@ -238,11 +243,13 @@ export default function ManageTestimonialsPage() {
             className={`flex items-center gap-4 px-5 py-4 ${i > 0 ? "border-t border-[#0f2016]/6" : ""}`}
           >
             {t.image ? (
-              <div className="w-12 h-12 rounded-full overflow-hidden shrink-0 bg-[#0f2016]/5">
-                <img
+              <div className="relative w-12 h-12 rounded-full overflow-hidden shrink-0 bg-[#0f2016]/5">
+                <Image
                   src={resolveUploadUrl(t.image)}
                   alt={t.name}
-                  className="w-full h-full object-cover"
+                  fill
+                  unoptimized
+                  className="object-cover"
                 />
               </div>
             ) : (

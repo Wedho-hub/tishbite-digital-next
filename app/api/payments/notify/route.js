@@ -19,6 +19,24 @@ export async function POST(request) {
       return new Response("Invalid ITN", { status: 400 });
     }
 
+    await connectDB();
+    const payment = await Payment.findOne({ internalRef: itnData.m_payment_id });
+    if (!payment) {
+      console.warn("[PayFast ITN] No matching payment for", itnData.m_payment_id);
+      return new Response("Unknown payment", { status: 400 });
+    }
+
+    // The amount PayFast says it collected must match what we told it to
+    // charge at initiate time — catches a notify replayed/forged with a
+    // different amount against a real, known m_payment_id.
+    const paidAmount = parseFloat(itnData.amount_gross);
+    if (Math.abs(paidAmount - payment.amount) > 0.01) {
+      console.warn(
+        `[PayFast ITN] Amount mismatch for ${itnData.m_payment_id}: expected ${payment.amount}, got ${paidAmount}`
+      );
+      return new Response("Amount mismatch", { status: 400 });
+    }
+
     const statusMap = {
       COMPLETE: "complete",
       FAILED: "failed",
@@ -27,11 +45,10 @@ export async function POST(request) {
     };
     const newStatus = statusMap[itnData.payment_status] || "failed";
 
-    await connectDB();
-    await Payment.findOneAndUpdate(
-      { internalRef: itnData.m_payment_id },
-      { status: newStatus, pfPaymentId: itnData.pf_payment_id, itnRaw: itnData }
-    );
+    payment.status = newStatus;
+    payment.pfPaymentId = itnData.pf_payment_id;
+    payment.itnRaw = itnData;
+    await payment.save();
 
     return new Response("OK", { status: 200 });
   } catch (err) {

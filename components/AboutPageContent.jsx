@@ -81,7 +81,7 @@ export default function AboutPageContent() {
     <div className="overflow-hidden">
       {/* ── Hero ── */}
       <motion.section
-        className="py-16 bg-linear-to-br from-primary-dark via-primary to-primary-light text-center"
+        className="py-16 bg-linear-to-br from-primary-dark to-primary text-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7 }}
@@ -93,7 +93,7 @@ export default function AboutPageContent() {
             initial="hidden"
             animate="visible"
           >
-            Web Design · Digital Marketing · Growth Systems · South Africa
+            Web Design · Digital Marketing · Growth Systems · South Africa & Worldwide
           </motion.p>
           <motion.h1
             className="text-4xl lg:text-5xl font-extrabold text-white mb-3 leading-tight"
@@ -106,13 +106,13 @@ export default function AboutPageContent() {
             About Tishbite Digital
           </motion.h1>
           <motion.p
-            className="text-white/70 text-base max-w-2xl mx-auto"
+            className="text-white/85 text-base max-w-2xl mx-auto"
             variants={fadeUp}
             initial="hidden"
             animate="visible"
             transition={{ delay: 0.2 }}
           >
-            A small, skilled team building modern digital systems and empowering South African businesses to compete and grow online.
+            A small, skilled team building modern digital systems and empowering businesses in South Africa and worldwide to compete and grow online.
           </motion.p>
         </div>
       </motion.section>
@@ -144,7 +144,7 @@ export default function AboutPageContent() {
                   Wellington built Tishbite Digital to bridge a real gap: small and growing businesses across South Africa deserve the same digital quality as large corporates. Every system we deliver — from websites and SEO to CRM automation — is engineered to produce <strong className="text-text-dark">measurable results</strong>, not just aesthetics.
                 </p>
                 <p>
-                  What started as a one-person operation has grown into a small, multi-skilled team. Wellington leads technical delivery, with team members bringing dedicated skills in <strong className="text-text-dark">digital marketing, design and brand identity, and content and editing</strong> — so every project gets a complete, specialist approach rather than one person wearing every hat.
+                  Tishbite Digital is a small, multi-skilled team. Wellington leads technical delivery, with team members bringing dedicated skills in <strong className="text-text-dark">digital marketing, design and brand identity, and content and editing</strong> — so every project gets a complete, specialist approach rather than one person wearing every hat.
                 </p>
               </div>
 
@@ -410,7 +410,7 @@ export default function AboutPageContent() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="py-16 bg-linear-to-r from-primary-dark via-primary to-primary-light" aria-labelledby="about-cta-heading">
+      <section className="py-16 bg-linear-to-r from-primary-dark to-primary" aria-labelledby="about-cta-heading">
         <div className="container mx-auto px-4 max-w-3xl text-center">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={vp} className="flex flex-col items-center">
             <Eyebrow light>Let&apos;s Work Together</Eyebrow>
@@ -421,7 +421,7 @@ export default function AboutPageContent() {
             >
               Ready to Build Something Great?
             </h2>
-            <p className="text-white/70 text-base max-w-lg mb-6">
+            <p className="text-white/85 text-base max-w-lg mb-6">
               Whether you need a web development team or a growth partner for your business — let&apos;s talk about what&apos;s possible.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">

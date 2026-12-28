@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { authFetch, resolveUploadUrl } from "@/lib/adminApi";
 import { FaEdit, FaTrash, FaTimes, FaGlobe } from "react-icons/fa";
 
@@ -37,7 +38,11 @@ export default function ManageCaseStudiesPage() {
     }
   };
 
-  useEffect(() => { fetchCaseStudies(); }, []);
+  useEffect(() => {
+    (async () => {
+      await fetchCaseStudies();
+    })();
+  }, []);
 
   const resetForm = () => {
     setEditing(null);
@@ -244,7 +249,7 @@ export default function ManageCaseStudiesPage() {
             {imagePreview && (
               <div className="mt-3">
                 <p className="text-[#0f2016]/50 text-xs mb-1.5">Preview:</p>
-                <img src={imagePreview} alt="Preview" className="w-32 h-20 object-cover rounded-lg border border-[#0f2016]/10" />
+                <Image src={imagePreview} alt="Preview" width={128} height={80} unoptimized className="w-32 h-20 object-cover rounded-lg border border-[#0f2016]/10" />
               </div>
             )}
           </div>
@@ -282,11 +287,13 @@ export default function ManageCaseStudiesPage() {
             className={`flex items-center gap-4 px-5 py-4 ${i > 0 ? "border-t border-[#0f2016]/6" : ""}`}
           >
             {cs.image && (
-              <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-[#0f2016]/5">
-                <img
+              <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-[#0f2016]/5">
+                <Image
                   src={resolveUploadUrl(cs.image)}
                   alt={cs.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  unoptimized
+                  className="object-cover"
                 />
               </div>
             )}

@@ -29,7 +29,7 @@ const ICON_MAP = [
 const getServiceIcon = (s) => ICON_MAP.find(({ matcher }) => matcher.test(s.title))?.icon || FaCode;
 
 const HERO_FEATURES = [
-  { Icon: FaMapMarkerAlt,  label: "Serving All of South Africa" },
+  { Icon: FaMapMarkerAlt,  label: "Serving South Africa & Worldwide" },
   { Icon: FaCalendarCheck, label: "Instalment Plans"            },
   { Icon: FaShieldAlt,     label: "1 Month Free Support on Growth Bundles" },
   { Icon: FaCheckCircle,   label: "Results Focused"             },
@@ -55,7 +55,7 @@ export default function ServicesPageContent() {
           className="max-w-3xl"
         >
           <motion.p variants={fadeUp} className="text-text-muted text-base leading-relaxed mb-6">
-            We help South African small businesses and new entrepreneurs get found online and turn
+            We help small businesses and new entrepreneurs in South Africa and worldwide get found online and turn
             that visibility into real enquiries — through websites, SEO, Google visibility, WhatsApp,
             branding, custom software and digital marketing. Every service below links through to a
             full breakdown of what&apos;s included and what it costs.

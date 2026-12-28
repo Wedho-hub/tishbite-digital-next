@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
+import { trackEvent } from "@/lib/analytics";
 
 const NEED_OPTIONS = ["Website", "Social Media", "Branding", "Ads", "Not sure"];
 
@@ -45,6 +46,10 @@ export default function LeadForm({ offer, extraData }) {
     const { name, value } = e.target;
     setTouched((prev) => ({ ...prev, [name]: true }));
     setErrors((prev) => ({ ...prev, [name]: validate(name, value) }));
+  };
+
+  const handleFocus = () => {
+    trackEvent("lead_form_start", { offer: offer.slug });
   };
 
   const handleSubmit = async (e) => {
@@ -90,6 +95,7 @@ export default function LeadForm({ offer, extraData }) {
         return;
       }
 
+      trackEvent("lead_form_submit", { offer: offer.slug });
       router.push(`/thank-you?offer=${encodeURIComponent(offer.slug)}`);
     } catch {
       setSubmitError("Couldn't reach the server. Check your connection and try again.");
@@ -128,6 +134,7 @@ export default function LeadForm({ offer, extraData }) {
             value={form.firstName}
             onChange={handleChange}
             onBlur={handleBlur}
+            onFocus={handleFocus}
             autoComplete="given-name"
             required
             aria-invalid={Boolean(errors.firstName)}

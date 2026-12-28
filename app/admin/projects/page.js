@@ -36,7 +36,12 @@ export default function ManageProjectsPage() {
     }
   };
 
-  useEffect(() => { fetchProjects(page); }, [page]);
+  useEffect(() => {
+    (async () => {
+      await fetchProjects(page);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
 
   const resetForm = () => {
     setEditing(null);
@@ -173,7 +178,7 @@ export default function ManageProjectsPage() {
             {imagePreview && (
               <div className="mt-3">
                 <p className="text-[#0f2016]/50 text-xs mb-1.5">Preview:</p>
-                <img src={imagePreview} alt="Preview" className="w-32 h-20 object-cover rounded-lg border border-[#0f2016]/10" />
+                <Image src={imagePreview} alt="Preview" width={128} height={80} unoptimized className="w-32 h-20 object-cover rounded-lg border border-[#0f2016]/10" />
               </div>
             )}
           </div>
@@ -211,11 +216,13 @@ export default function ManageProjectsPage() {
             className={`flex items-center gap-4 px-5 py-4 ${i > 0 ? "border-t border-[#0f2016]/6" : ""}`}
           >
             {proj.image && (
-              <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-[#0f2016]/5">
-                <img
+              <div className="relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-[#0f2016]/5">
+                <Image
                   src={resolveUploadUrl(proj.image)}
                   alt={proj.title}
-                  className="w-full h-full object-cover"
+                  fill
+                  unoptimized
+                  className="object-cover"
                 />
               </div>
             )}

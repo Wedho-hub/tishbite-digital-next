@@ -15,8 +15,10 @@ const stagger = {
 };
 
 // `quizSlot` lets /scorecard drop its quiz UI in above the form instead of
-// jumping straight to it — everything else about the template stays shared.
-export default function LandingPageContent({ offer, quizSlot = null }) {
+// jumping straight to it; `formSlot` lets a page swap in a form other than
+// the generic <LeadForm> (e.g. /audit's 4-field <AuditForm>) — everything
+// else about the template stays shared.
+export default function LandingPageContent({ offer, quizSlot = null, formSlot = null }) {
   return (
     <>
       <section className="pt-3 pb-8 lg:pt-8 lg:pb-14 bg-linear-to-br from-[#f3f9f5] via-white to-[#e6f2eb]">
@@ -72,7 +74,7 @@ export default function LandingPageContent({ offer, quizSlot = null }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              {quizSlot || <LeadForm offer={offer} />}
+              {quizSlot || formSlot || <LeadForm offer={offer} />}
             </motion.div>
           </div>
         </div>

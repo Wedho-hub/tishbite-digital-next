@@ -1,7 +1,7 @@
 import ThankYouPageContent from "@/components/ThankYouPageContent";
 
 export const metadata = {
-  title: "Thank You | Tishbite Digital",
+  title: "Thank You",
   robots: { index: false, follow: false },
 };
 

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import PaymentCancelContent from "@/components/PaymentCancelContent";
 
 export const metadata = {
-  title: "Payment Cancelled | Tishbite Digital",
+  title: "Payment Cancelled",
   robots: { index: false, follow: false },
 };
 
