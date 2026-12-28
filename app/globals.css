@@ -422,3 +422,15 @@ body {
   background-size: 200% 100%;
   animation: cta-pulse 2.4s ease-in-out infinite, cta-gradient-shift 4.8s ease-in-out infinite;
 }
+
+/* Joins the character sets from app/fonts/index.js into one variable per
+   typeface. Latin goes last: it carries the system fallback, which would
+   otherwise be picked before the extra character sets. */
+html {
+  --font-montserrat: var(--font-montserrat-latin-ext), var(--font-montserrat-latin);
+  --font-inter: var(--font-inter-latin-ext), var(--font-inter-greek), var(--font-inter-greek-ext), var(--font-inter-latin);
+  --font-fraunces: var(--font-fraunces-latin-ext), var(--font-fraunces-latin);
+  --font-source-serif: var(--font-source-serif-latin-ext), var(--font-source-serif-greek), var(--font-source-serif-latin);
+  --font-noto-hebrew: var(--font-noto-hebrew-hebrew);
+  --font-noto-greek: var(--font-noto-greek-greek), var(--font-noto-greek-greek-ext);
+}

@@ -3,25 +3,16 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Space_Grotesk } from "next/font/google";
 import { motion } from "framer-motion";
 import { FaArrowRight, FaCheckCircle, FaWhatsapp } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
+import { spaceGroteskLatin } from "@/app/fonts";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-// Loaded locally so the bolder, more distinctive display face stays scoped
-// to the hero headline instead of changing heading type site-wide.
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -82,7 +73,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className={`${spaceGrotesk.variable} relative overflow-hidden isolate bg-[#102015] pt-1 pb-14`}
+      className={`${spaceGroteskLatin.variable} relative overflow-hidden isolate bg-[#102015] pt-1 pb-14`}
       aria-label="Tishbite Digital helping businesses in South Africa and the world get more clients"
     >
       {/* Background photo — lightly scrimmed only enough to keep text readable, with a subtle scroll parallax */}
