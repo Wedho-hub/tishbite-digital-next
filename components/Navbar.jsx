@@ -314,14 +314,14 @@ export default function Navbar() {
         aria-label="Navigation menu"
         aria-hidden={!menuOpen}
         {...(!menuOpen ? { inert: true } : {})}
-        className={`on-dark fixed inset-0 top-24 z-40 lg:hidden transition-opacity duration-300 ${
+        className={`on-dark fixed inset-0 top-(--nav-height-mobile) z-40 lg:hidden overflow-y-auto overscroll-contain transition-opacity duration-300 ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
         }`}
         style={{ background: "rgba(11,22,15,0.97)", backdropFilter: "blur(12px)" }}
       >
-        <div className="p-6 max-w-sm mx-auto">
+        <div className="p-6 pb-28 max-w-sm mx-auto">
           <ul className="list-none m-0 p-0 space-y-1">
             {NAV_LINKS.map((link) => {
               if (link.dropdown) {
@@ -413,7 +413,7 @@ export default function Navbar() {
       {menuOpen && (
         <button
           type="button"
-          className="fixed inset-0 top-24 z-30 lg:hidden cursor-default"
+          className="fixed inset-0 top-(--nav-height-mobile) z-30 lg:hidden cursor-default"
           aria-label="Close menu"
           onClick={closeMenu}
           tabIndex={-1}

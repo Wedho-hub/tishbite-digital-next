@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { FaArrowRight, FaCheckCircle, FaWhatsapp } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import TypedText from "@/components/TypedText";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 import { spaceGroteskLatin } from "@/app/fonts";
 
@@ -40,6 +41,8 @@ const proofVariants = {
     transition: { type: "spring", stiffness: 220, damping: 18 },
   },
 };
+
+const HEADLINE = "Get More Clients From Google and WhatsApp";
 
 const PROOF_ITEMS = [
   "5-page website R7,500",
@@ -116,13 +119,13 @@ export default function Hero() {
               Web Design, SEO & Ads
             </motion.p>
 
-            <motion.h1
-              variants={itemVariants}
+            <h1
+              aria-label={HEADLINE}
               className="text-[clamp(2.1rem,4vw,3.2rem)] font-bold leading-[1.16] tracking-tight text-white mb-4 text-balance"
               style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
             >
-              Get More Clients From Google and WhatsApp
-            </motion.h1>
+              <TypedText text={HEADLINE} />
+            </h1>
 
             <motion.p
               variants={itemVariants}
@@ -209,7 +212,7 @@ export default function Hero() {
               variants={itemVariants}
               className="mt-3 text-white/65 text-sm leading-relaxed max-w-140"
             >
-              Based in Cape Town, serving South Africa and the world.
+              Serving South Africa and the world.
             </motion.p>
           </motion.div>
 

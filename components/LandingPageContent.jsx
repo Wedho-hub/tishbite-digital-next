@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { FaCheckCircle, FaQuoteLeft, FaStar } from "react-icons/fa";
+import { PAGE_HEADER_BG } from "@/components/PageHeader";
+import TypedText from "@/components/TypedText";
 import LeadForm from "@/components/LeadForm";
 import Reveal from "@/components/Reveal";
 
@@ -21,7 +23,7 @@ const stagger = {
 export default function LandingPageContent({ offer, quizSlot = null, formSlot = null }) {
   return (
     <>
-      <section className="pt-3 pb-8 lg:pt-8 lg:pb-14 bg-linear-to-br from-[#f3f9f5] via-white to-[#e6f2eb]">
+      <section className={`pt-3 pb-8 lg:pt-8 lg:pb-14 ${PAGE_HEADER_BG}`}>
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="flex flex-col lg:flex-row gap-6 lg:gap-12 lg:items-center">
             {/* Copy column */}
@@ -33,22 +35,22 @@ export default function LandingPageContent({ offer, quizSlot = null, formSlot = 
             >
               <motion.p
                 variants={fadeUp}
-                className="inline-flex self-start items-center gap-2 px-2.5 py-1 rounded-full bg-accent/22 border border-accent/45 text-[#173828] text-[0.7rem] font-extrabold uppercase tracking-wider mb-2.5"
+                className="inline-flex self-start items-center gap-2 px-2.5 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent text-[0.7rem] font-extrabold uppercase tracking-wider mb-2.5"
               >
                 {offer.eyebrow}
               </motion.p>
 
-              <motion.h1
-                variants={fadeUp}
-                className="text-[clamp(1.5rem,4.5vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight text-primary-dark mb-2"
+              <h1
+                aria-label={offer.headline}
+                className="text-[clamp(1.5rem,4.5vw,2.5rem)] font-extrabold leading-[1.15] tracking-tight text-white mb-2"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
-                {offer.headline}
-              </motion.h1>
+                <TypedText key={offer.headline} text={offer.headline} />
+              </h1>
 
               <motion.p
                 variants={fadeUp}
-                className="hidden sm:block text-[0.98rem] text-[#2e4037] max-w-120 mb-3 leading-relaxed"
+                className="hidden sm:block text-[0.98rem] text-white/85 max-w-120 mb-3 leading-relaxed"
               >
                 {offer.subheadline}
               </motion.p>

@@ -10,6 +10,7 @@ import {
   FaArrowRight, FaCode, FaBullhorn, FaPaintBrush, FaPen, FaHardHat,
 } from "react-icons/fa";
 import { SiNextdotjs, SiTailwindcss } from "react-icons/si";
+import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 
 const fadeUp = {
@@ -79,43 +80,11 @@ function SectionTitle({ id, children, light = false }) {
 export default function AboutPageContent() {
   return (
     <div className="overflow-hidden">
-      {/* ── Hero ── */}
-      <motion.section
-        className="py-16 bg-linear-to-br from-primary-dark to-primary text-center"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.7 }}
-      >
-        <div className="container mx-auto px-4 max-w-4xl">
-          <motion.p
-            className="inline-flex items-center px-3 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-accent text-xs font-extrabold uppercase tracking-wider mb-4"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-          >
-            Web Design · Digital Marketing · Growth Systems · South Africa & Worldwide
-          </motion.p>
-          <motion.h1
-            className="text-4xl lg:text-5xl font-extrabold text-white mb-3 leading-tight"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.1 }}
-          >
-            About Tishbite Digital
-          </motion.h1>
-          <motion.p
-            className="text-white/85 text-base max-w-2xl mx-auto"
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 0.2 }}
-          >
-            A small, skilled team building modern digital systems and empowering businesses in South Africa and worldwide to compete and grow online.
-          </motion.p>
-        </div>
-      </motion.section>
+      <PageHeader
+        eyebrow="Web Design · Digital Marketing · Growth Systems · South Africa & Worldwide"
+        title="About Tishbite Digital"
+        subtitle="A small, skilled team building modern digital systems and empowering businesses in South Africa and worldwide to compete and grow online."
+      />
 
       {/* ── Founder Story ── */}
       <section className="py-16 bg-bg" aria-labelledby="founder-heading">
@@ -135,7 +104,7 @@ export default function AboutPageContent() {
               </p>
               <div className="space-y-4 text-text-muted text-base leading-relaxed">
                 <p>
-                  Tishbite Digital was founded by <strong className="text-text-dark">Wellington Dhliwayo</strong>, a full-stack web developer based in Cape Town — but before code, there were <strong className="text-text-dark">10 years on site as a trade-tested journeyman</strong>, working boilermaking, pipe fitting, and site supervision. That background shapes how we work: measure first, build to spec, test before handover, and stand behind what you deliver.
+                  Tishbite Digital was founded by <strong className="text-text-dark">Wellington Dhliwayo</strong>, a full-stack web developer — but before code, there were <strong className="text-text-dark">10 years on site as a trade-tested journeyman</strong>, working boilermaking, pipe fitting, and site supervision. That background shapes how we work: measure first, build to spec, test before handover, and stand behind what you deliver.
                 </p>
                 <p>
                   Wellington later graduated as a <strong className="text-text-dark">top student at HyperionDev</strong> after completing an intensive programme covering modern JavaScript, React, Node.js, and full-stack application architecture — pairing a tradesman&rsquo;s discipline with a developer&rsquo;s toolkit.

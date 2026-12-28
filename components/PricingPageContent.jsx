@@ -310,7 +310,6 @@ export default function PricingPageContent({ rate }) {
       <PageHeader
         title="Pricing & Payment Options"
         subtitle="Every service and growth bundle we offer, with real starting prices and instalment plans — no quote required to see what things cost."
-        background="light"
       />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Pricing" }]} />
 

@@ -54,9 +54,9 @@ const GROWTH_PILLARS = [
 
 const FAQ_ITEMS = [
   {
-    question: "Do you only work with businesses in Cape Town?",
+    question: "Do you only work with businesses in South Africa?",
     answer:
-      "No. We're based in Cape Town, but we work with small businesses and entrepreneurs across South Africa and worldwide — our web design, SEO, and digital growth services are fully remote-friendly, wherever your business is based.",
+      "No. We work with small businesses and entrepreneurs across South Africa and worldwide. Our web design, SEO and digital growth services are fully remote, so it doesn't matter where your business is.",
   },
   {
     question: "What does the free Website and SEO audit include?",

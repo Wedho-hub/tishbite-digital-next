@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import PageHeader from "@/components/PageHeader";
 import { FREE_AUDIT_LABEL, FREE_AUDIT_HREF } from "@/lib/cta";
 import { HOW_WE_WORK_STEPS } from "@/lib/howWeWorkSteps";
 import {
@@ -22,8 +23,15 @@ const STEP_ICONS = [FaComments, FaClipboardList, FaLaptopCode, FaRocket];
 
 export default function HowWeWorkPageContent() {
   return (
+    <>
+    <PageHeader
+      id="how-we-work-heading"
+      eyebrow="Our Process"
+      title="How We Work"
+      subtitle="Transparent, collaborative, and focused on measurable outcomes — every step is designed to keep you informed and get real results."
+    />
     <motion.section
-      className="py-8 bg-bg"
+      className="py-14 bg-bg"
       role="region"
       aria-labelledby="how-we-work-heading"
       variants={containerVariants}
@@ -32,23 +40,6 @@ export default function HowWeWorkPageContent() {
       viewport={{ once: true, amount: 0.05 }}
     >
       <div className="container mx-auto px-4 max-w-5xl">
-        {/* Header */}
-        <motion.div variants={itemVariants} className="text-center flex flex-col items-center py-14">
-          <p className="inline-flex items-center px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-extrabold uppercase tracking-wider mb-4">
-            Our Process
-          </p>
-          <h1
-            id="how-we-work-heading"
-            className="text-4xl lg:text-5xl font-extrabold text-primary-dark mb-4"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            How We Work
-          </h1>
-          <p className="text-text-muted text-base max-w-2xl">
-            Transparent, collaborative, and focused on measurable outcomes — every step is designed to keep you informed and get real results.
-          </p>
-        </motion.div>
-
         {/* Steps */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {HOW_WE_WORK_STEPS.map((step, i) => {
@@ -175,5 +166,6 @@ export default function HowWeWorkPageContent() {
         </motion.div>
       </div>
     </motion.section>
+    </>
   );
 }

@@ -10,6 +10,7 @@ const pickLaptopPayload = (body = {}) => {
     condition: body.condition,
     specs: body.specs,
   };
+  if (body.category) payload.category = body.category;
   if (body.status !== undefined) payload.status = body.status;
   return payload;
 };
@@ -30,7 +31,7 @@ export async function GET(request) {
   const [total, laptops] = await Promise.all([
     Laptop.countDocuments(),
     Laptop.find()
-      .select("title condition specs price images imagePublicIds status createdAt updatedAt")
+      .select("title category condition specs price images imagePublicIds status createdAt updatedAt")
       .sort({ status: 1, createdAt: -1 })
       .skip(skip)
       .limit(limit)

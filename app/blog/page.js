@@ -96,7 +96,6 @@ export default async function BlogPage() {
       <PageHeader
         title="Digital Growth Insights"
         subtitle="Practical strategies for businesses in South Africa and worldwide to improve visibility, attract leads, and grow online."
-        background="dark"
       />
 
       <section className="py-14 bg-bg">

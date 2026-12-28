@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { authFetch, resolveUploadUrl } from "@/lib/adminApi";
+import { STORE_CATEGORIES, DEFAULT_STORE_CATEGORY } from "@/lib/storeCategories";
 import { FaEdit, FaTrash, FaTimes } from "react-icons/fa";
 
 export default function ManageLaptopsPage() {
@@ -16,6 +17,7 @@ export default function ManageLaptopsPage() {
 
   const [editing, setEditing] = useState(null);
   const [title, setTitle] = useState("");
+  const [category, setCategory] = useState("");
   const [condition, setCondition] = useState("");
   const [specs, setSpecs] = useState("");
   const [price, setPrice] = useState("");
@@ -47,7 +49,7 @@ export default function ManageLaptopsPage() {
 
   const resetForm = () => {
     setEditing(null);
-    setTitle(""); setCondition(""); setSpecs(""); setPrice(""); setStatus("available");
+    setTitle(""); setCategory(""); setCondition(""); setSpecs(""); setPrice(""); setStatus("available");
     setImages([]); setImagePreviews([]);
     setError("");
   };
@@ -70,6 +72,7 @@ export default function ManageLaptopsPage() {
     e.preventDefault();
     setSuccess("");
     if (!title.trim()) { setError("Title cannot be empty."); return; }
+    if (!category) { setError("Please choose a category."); return; }
     const parsedPrice = Number(price);
     if (!price || !Number.isFinite(parsedPrice) || parsedPrice < 0) {
       setError("A valid price is required.");
@@ -78,6 +81,7 @@ export default function ManageLaptopsPage() {
 
     const formData = new FormData();
     formData.append("title", title);
+    formData.append("category", category);
     formData.append("condition", condition);
     formData.append("specs", specs);
     formData.append("price", price);
@@ -107,6 +111,7 @@ export default function ManageLaptopsPage() {
   const handleEdit = (laptop) => {
     setEditing(laptop._id);
     setTitle(laptop.title);
+    setCategory(laptop.category || DEFAULT_STORE_CATEGORY);
     setCondition(laptop.condition || "");
     setSpecs(laptop.specs || "");
     setPrice(laptop.price != null ? String(laptop.price) : "");
@@ -161,6 +166,18 @@ export default function ManageLaptopsPage() {
             disabled={submitting}
             className={inputBase}
           />
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Category"
+            disabled={submitting}
+            className={inputBase}
+          >
+            <option value="">Choose a category</option>
+            {STORE_CATEGORIES.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
           <div>
             <input
               value={condition}
@@ -290,7 +307,7 @@ export default function ManageLaptopsPage() {
                 {laptop.title}
               </p>
               <p className="text-xs text-[#0f2016]/60 mt-0.5">
-                {laptop.condition} · R{laptop.price?.toLocaleString("en-ZA") ?? "—"}
+                {laptop.category || DEFAULT_STORE_CATEGORY} · {laptop.condition} · R{laptop.price?.toLocaleString("en-ZA") ?? "—"}
               </p>
             </div>
             <span

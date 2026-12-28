@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import {
   FaArrowRight, FaArrowLeft, FaCalendarCheck, FaShieldAlt, FaCheckCircle, FaWhatsapp,
 } from "react-icons/fa";
+import { PAGE_HEADER_BG } from "@/components/PageHeader";
+import TypedText from "@/components/TypedText";
 import Section, { SectionHeading } from "@/components/Section";
 import Card from "@/components/Card";
 import CurrencyToggle from "@/components/CurrencyToggle";
@@ -34,7 +36,7 @@ export default function ServiceDetailContent({ product, rate }) {
   return (
     <>
       {/* ── Hero (dark) ── */}
-      <Section surface="dark" dividerNext="light">
+      <Section surface="dark" dividerNext="light" className={PAGE_HEADER_BG}>
         <nav aria-label="Breadcrumb" className="mb-6 text-sm">
           <Link href="/services" className="text-white/70 hover:text-white no-underline inline-flex items-center gap-1.5">
             <FaArrowLeft size={10} aria-hidden="true" /> All Services
@@ -49,10 +51,11 @@ export default function ServiceDetailContent({ product, rate }) {
               </span>
             )}
             <h1
+              aria-label={product.title}
               className="text-3xl lg:text-5xl font-extrabold text-white leading-tight mb-4"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
-              {product.title}
+              <TypedText text={product.title} />
             </h1>
             <p className="text-white/85 text-base leading-relaxed mb-6">
               {product.shortDescription}

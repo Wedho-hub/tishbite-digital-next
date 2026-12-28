@@ -127,8 +127,8 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Do you only work with businesses in Cape Town?",
-      acceptedAnswer: { "@type": "Answer", text: "No. We're based in Cape Town, but we work with small businesses and entrepreneurs across South Africa and worldwide — our web design, SEO, and digital growth services are fully remote-friendly, wherever your business is based." },
+      name: "Do you only work with businesses in South Africa?",
+      acceptedAnswer: { "@type": "Answer", text: "No. We work with small businesses and entrepreneurs across South Africa and worldwide. Our web design, SEO and digital growth services are fully remote, so it doesn't matter where your business is." },
     },
     {
       "@type": "Question",

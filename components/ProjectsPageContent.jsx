@@ -284,7 +284,6 @@ export default function ProjectsPageContent({ initialProjects = [] }) {
       <PageHeader
         title="Our Projects"
         subtitle="See some of the projects we've delivered for our clients."
-        background="light"
       />
 
       <section className="py-14 bg-bg" role="region" aria-labelledby="projects-heading">

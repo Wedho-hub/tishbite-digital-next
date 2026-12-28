@@ -41,7 +41,6 @@ export default function ServicesPageContent() {
       <PageHeader
         title="Website Design, SEO & Digital Marketing Services in South Africa"
         subtitle="Seven core services — pick one, or combine them into a growth package. Every price below is real."
-        background="light"
       />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
 

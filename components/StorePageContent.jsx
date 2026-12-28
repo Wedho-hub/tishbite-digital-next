@@ -5,10 +5,15 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaTimes, FaWhatsapp } from "react-icons/fa";
 import PageHeader from "@/components/PageHeader";
+import { STORE_CATEGORIES, DEFAULT_STORE_CATEGORY } from "@/lib/storeCategories";
 
 const FALLBACK_IMAGE = "/assets/tishbiteHero.png";
 
 const getImageUrl = (laptop) => laptop.images?.[0] || FALLBACK_IMAGE;
+
+const getCategory = (laptop) => laptop.category || DEFAULT_STORE_CATEGORY;
+
+const ALL = "All";
 
 const formatPrice = (price) => `R${Number(price || 0).toLocaleString("en-ZA")}`;
 
@@ -225,6 +230,14 @@ function LaptopModal({ laptop, layoutId, onClose }) {
 
 export default function StorePageContent({ initialLaptops = [] }) {
   const [selected, setSelected] = useState(null);
+  const [category, setCategory] = useState(ALL);
+
+  // Only categories with something in them, so a filter never leads nowhere.
+  const usedCategories = STORE_CATEGORIES.filter((name) =>
+    initialLaptops.some((laptop) => getCategory(laptop) === name)
+  );
+  const visibleLaptops =
+    category === ALL ? initialLaptops : initialLaptops.filter((laptop) => getCategory(laptop) === category);
 
   const keyOf = (laptop) => laptop._id || laptop.title;
   const selectedKey = selected ? keyOf(selected) : null;
@@ -234,7 +247,6 @@ export default function StorePageContent({ initialLaptops = [] }) {
       <PageHeader
         title="Tech Gadgets for Sale"
         subtitle="Quality tech gadgets at fair prices. Message us on WhatsApp to check availability."
-        background="light"
       />
 
       <section className="py-14 bg-bg" role="region" aria-labelledby="store-heading">
@@ -258,19 +270,49 @@ export default function StorePageContent({ initialLaptops = [] }) {
             </p>
           </motion.div>
 
+          {usedCategories.length > 1 && (
+            <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2 mb-8">
+              {[ALL, ...usedCategories].map((name) => {
+                const active = category === name;
+                const count =
+                  name === ALL
+                    ? initialLaptops.length
+                    : initialLaptops.filter((laptop) => getCategory(laptop) === name).length;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => setCategory(name)}
+                    aria-pressed={active}
+                    className={`px-4 py-2.5 rounded-full border text-sm font-bold transition-colors duration-200 ${
+                      active
+                        ? "bg-primary-dark border-primary-dark text-white"
+                        : "bg-white border-primary/20 text-primary-dark hover:border-primary/50 hover:bg-primary/5"
+                    }`}
+                  >
+                    {name} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {initialLaptops.length === 0 ? (
             <p className="text-text-muted text-base text-center py-16">
               No gadgets listed yet — check back soon!
             </p>
           ) : (
+            // Keyed by category so the reveal animation runs again for each
+            // filter; without it, cards added later would stay invisible.
             <motion.div
+              key={category}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: "some" }}
             >
-              {initialLaptops.map((laptop) => {
+              {visibleLaptops.map((laptop) => {
                 const key = keyOf(laptop);
                 return (
                   <LaptopCard

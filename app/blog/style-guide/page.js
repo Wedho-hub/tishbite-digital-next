@@ -61,7 +61,6 @@ export default function BlogStyleGuidePage() {
       <PageHeader
         title="Blog Style Guide"
         subtitle="Every block type a post can use, with sample content — the visual reference for this blog's editorial pipeline."
-        background="dark"
       />
 
       <article className="py-14 bg-bg">

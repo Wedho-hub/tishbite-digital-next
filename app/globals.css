@@ -49,7 +49,7 @@
 
 :root {
   --nav-height: 76px;
-  --nav-height-mobile: 96px;
+  --nav-height-mobile: 5.25rem;
 }
 
 *,
@@ -433,4 +433,24 @@ html {
   --font-source-serif: var(--font-source-serif-latin-ext), var(--font-source-serif-greek), var(--font-source-serif-latin);
   --font-noto-hebrew: var(--font-noto-hebrew-hebrew);
   --font-noto-greek: var(--font-noto-greek-greek), var(--font-noto-greek-greek-ext);
+}
+
+/* ── Typed page titles (components/TypedText.jsx) ── */
+.typed-rest {
+  opacity: 0;
+}
+.typed-caret {
+  position: absolute;
+  width: 3px;
+  height: 1em;
+  margin: 0.12em 0 0 3px;
+  background: var(--color-accent);
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .typed-rest {
+    opacity: 1;
+  }
+  .typed-caret {
+    display: none;
+  }
 }

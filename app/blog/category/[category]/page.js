@@ -64,7 +64,7 @@ export default async function BlogCategoryPage({ params }) {
 
   return (
     <>
-      <PageHeader title={resolved} subtitle="Articles in this category." background="dark" />
+      <PageHeader title={resolved} subtitle="Articles in this category." />
 
       <section className="py-14 bg-bg">
         <div className="container mx-auto px-4 max-w-7xl">

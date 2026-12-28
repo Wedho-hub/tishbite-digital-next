@@ -13,6 +13,8 @@ import {
 } from "react-icons/fa";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Reveal from "@/components/Reveal";
+import { PAGE_HEADER_BG } from "@/components/PageHeader";
+import TypedText from "@/components/TypedText";
 import Section, { SectionHeading } from "@/components/Section";
 import Card, { CardMuted } from "@/components/Card";
 import { getProductByTitle, formatZAR, installmentTotal } from "@/lib/products";
@@ -52,18 +54,19 @@ export default function ServicePageTemplate({ service, relevantProjects = [], re
       />
 
       {/* ── Hero ── */}
-      <Section surface="dark" texture dividerNext="tint">
+      <Section surface="dark" texture dividerNext="tint" className={PAGE_HEADER_BG}>
         <div className="max-w-3xl">
           <p className="inline-flex self-start items-center px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent font-extrabold text-xs uppercase tracking-wider mb-4">
-            Cape Town · South Africa & Worldwide
+            Serving South Africa & Worldwide
           </p>
           <h1
+            aria-label={service.h1}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            {service.h1}
+            <TypedText text={service.h1} />
           </h1>
-          <div className="text-white/75 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl space-y-3">
+          <div className="text-white/85 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl space-y-3">
             {service.intro.split("\n\n").map((para) => (
               <p key={para.slice(0, 24)} className="m-0">{para}</p>
             ))}

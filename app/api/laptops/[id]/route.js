@@ -7,6 +7,7 @@ import { pingIndexNow } from "@/lib/indexNow";
 const pickLaptopPayload = (body = {}) => {
   const payload = {};
   if (body.title !== undefined) payload.title = body.title;
+  if (body.category) payload.category = body.category;
   if (body.condition !== undefined) payload.condition = body.condition;
   if (body.specs !== undefined) payload.specs = body.specs;
   if (body.status !== undefined) payload.status = body.status;

@@ -90,7 +90,6 @@ export default function BrandGuidePage() {
       <PageHeader
         title="Tishbite Digital — Brand Guide"
         subtitle="The one-page reference for our own colors, fonts, logo rules and voice — so every future design decision has something to check against instead of being guessed from scratch."
-        background="light"
       />
 
       <article className="py-14 bg-bg">

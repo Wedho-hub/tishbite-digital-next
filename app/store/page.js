@@ -8,7 +8,7 @@ async function getLaptops() {
   try {
     await connectDB();
     const laptops = await Laptop.find()
-      .select("title condition specs price images status createdAt")
+      .select("title category condition specs price images status createdAt")
       .sort({ status: 1, createdAt: -1 })
       .lean();
     return laptops.map((laptop) => ({
@@ -24,7 +24,7 @@ async function getLaptops() {
 export const metadata = {
   title: "Tech Gadgets for Sale",
   description:
-    "Browse tech gadgets for sale from Tishbite Digital in Cape Town, South Africa. See photos, specs and prices, then message us on WhatsApp to check availability and buy.",
+    "Browse tech gadgets for sale from Tishbite Digital, South Africa. See photos, specs and prices, then message us on WhatsApp to check availability and buy.",
   alternates: { canonical: "https://www.tishbitedigital.co.za/store" },
 };
 
