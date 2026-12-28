@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { FaArrowRight, FaClipboardCheck } from "react-icons/fa";
 import { isValidEmail } from "@/lib/validate";
 import { trackEvent } from "@/lib/analytics";
+import MarketingOptIn from "@/components/MarketingOptIn";
 
 const OFFER_SLUG = "gbp-checklist";
 
@@ -19,6 +20,7 @@ export default function LeadMagnet({ source = "blog" }) {
   const honeypotRef = useRef(null);
 
   const [form, setForm] = useState({ firstName: "", email: "" });
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -71,7 +73,7 @@ export default function LeadMagnet({ source = "blog" }) {
       const res = await fetch("/api/subscribers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, offerSlug: OFFER_SLUG }),
+        body: JSON.stringify({ ...form, marketingOptIn, offerSlug: OFFER_SLUG }),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -152,6 +154,8 @@ export default function LeadMagnet({ source = "blog" }) {
             <p className="mt-1 text-red-200 text-xs" role="alert">{errors.email}</p>
           )}
         </div>
+
+        <MarketingOptIn id={`${rawId}-marketingOptIn`} checked={marketingOptIn} onChange={setMarketingOptIn} dark />
 
         <motion.button
           type="submit"

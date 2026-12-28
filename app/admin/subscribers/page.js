@@ -12,8 +12,14 @@ const SOURCE_LABELS = {
   call: "Strategy Call",
 };
 
+const STATUS_LABELS = {
+  subscribed: "Subscribed",
+  "resource-only": "Resource only",
+  unsubscribed: "Unsubscribed",
+};
+
 function toCsv(rows) {
-  const header = ["First Name", "Email", "WhatsApp", "Need", "Source", "UTM Source", "UTM Medium", "UTM Campaign", "UTM Content", "Status", "Signed Up"];
+  const header = ["First Name", "Email", "WhatsApp", "Need", "Source", "UTM Source", "UTM Medium", "UTM Campaign", "UTM Content", "Status", "Opted In", "Signed Up"];
   const lines = rows.map((s) => [
     s.firstName,
     s.email,
@@ -24,7 +30,8 @@ function toCsv(rows) {
     s.utmMedium || "",
     s.utmCampaign || "",
     s.utmContent || "",
-    s.status,
+    STATUS_LABELS[s.status] || s.status,
+    s.marketingOptInAt ? new Date(s.marketingOptInAt).toLocaleDateString("en-ZA") : "",
     new Date(s.createdAt).toLocaleDateString("en-ZA"),
   ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
   return [header.join(","), ...lines].join("\n");
@@ -68,7 +75,7 @@ export default function ManageSubscribersPage() {
     });
   }, [subscribers, statusFilter, sourceFilter, utmFilter]);
 
-  const activeCount = subscribers.filter((s) => s.status === "subscribed").length;
+  const countByStatus = (status) => subscribers.filter((s) => s.status === status).length;
 
   const handleDelete = async (id) => {
     if (!confirm("Delete this subscriber? This can't be undone.")) return;
@@ -97,18 +104,22 @@ export default function ManageSubscribersPage() {
   return (
     <div className="max-w-5xl flex flex-col gap-5">
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white rounded-2xl border border-[#0f2016]/8 p-5">
-          <p className="text-[#0f2016]/50 text-xs font-semibold uppercase tracking-wide mb-1">Total Subscribers</p>
+          <p className="text-[#0f2016]/50 text-xs font-semibold uppercase tracking-wide mb-1">Total Contacts</p>
           <p className="text-2xl font-extrabold text-[#0f2016]">{subscribers.length}</p>
         </div>
         <div className="bg-white rounded-2xl border border-[#0f2016]/8 p-5">
           <p className="text-[#0f2016]/50 text-xs font-semibold uppercase tracking-wide mb-1">Active (Subscribed)</p>
-          <p className="text-2xl font-extrabold text-primary">{activeCount}</p>
+          <p className="text-2xl font-extrabold text-primary">{countByStatus("subscribed")}</p>
+        </div>
+        <div className="bg-white rounded-2xl border border-[#0f2016]/8 p-5">
+          <p className="text-[#0f2016]/50 text-xs font-semibold uppercase tracking-wide mb-1">Resource Only</p>
+          <p className="text-2xl font-extrabold text-[#0f2016]">{countByStatus("resource-only")}</p>
         </div>
         <div className="bg-white rounded-2xl border border-[#0f2016]/8 p-5">
           <p className="text-[#0f2016]/50 text-xs font-semibold uppercase tracking-wide mb-1">Unsubscribed</p>
-          <p className="text-2xl font-extrabold text-[#0f2016]/40">{subscribers.length - activeCount}</p>
+          <p className="text-2xl font-extrabold text-[#0f2016]/40">{countByStatus("unsubscribed")}</p>
         </div>
       </div>
 
@@ -123,6 +134,7 @@ export default function ManageSubscribersPage() {
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className={selectBase}>
           <option value="all">All statuses</option>
           <option value="subscribed">Subscribed</option>
+          <option value="resource-only">Resource only</option>
           <option value="unsubscribed">Unsubscribed</option>
         </select>
         <select value={sourceFilter} onChange={(e) => setSourceFilter(e.target.value)} className={selectBase}>
@@ -203,7 +215,7 @@ export default function ManageSubscribersPage() {
                     <span className={`inline-block text-xs font-bold px-2 py-0.5 rounded-full ${
                       s.status === "subscribed" ? "bg-green-50 text-green-600" : "bg-[#0f2016]/8 text-[#0f2016]/40"
                     }`}>
-                      {s.status}
+                      {STATUS_LABELS[s.status] || s.status}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-[#0f2016]/50 whitespace-nowrap">

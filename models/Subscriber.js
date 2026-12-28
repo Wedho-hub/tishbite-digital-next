@@ -12,7 +12,12 @@ const subscriberSchema = new mongoose.Schema(
     utmMedium: { type: String, required: false, trim: true },
     utmCampaign: { type: String, required: false, trim: true },
     utmContent: { type: String, required: false, trim: true },
-    status: { type: String, enum: ["subscribed", "unsubscribed"], default: "subscribed", index: true },
+    // "resource-only" = asked for a free resource but didn't opt in to
+    // marketing. Campaigns only go to "subscribed".
+    status: { type: String, enum: ["subscribed", "resource-only", "unsubscribed"], default: "resource-only", index: true },
+    // When they last ticked the opt-in box, kept as a record of consent.
+    // Empty on anyone who signed up before the box existed.
+    marketingOptInAt: { type: Date, default: null },
     unsubscribeToken: {
       type: String,
       required: true,

@@ -5,6 +5,7 @@ import { sendMail, brandedEmail } from "@/lib/mail";
 import { getOfferBySlug, LEAD_OFFER_EMAILS } from "@/lib/leadOffers";
 import { escapeHtml } from "@/lib/textToHtml";
 import { isValidEmail } from "@/lib/validate";
+import { buildSubscriberUpdate } from "@/lib/subscriberUpdate";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request) {
@@ -15,7 +16,7 @@ export async function POST(request) {
     }
 
     const body = await request.json();
-    const { firstName, email, whatsapp, need, offerSlug, company, score, band } = body;
+    const { firstName, email, whatsapp, need, offerSlug, company, score, band, marketingOptIn } = body;
     const utm = {
       utmSource: body.utm_source || "",
       utmMedium: body.utm_medium || "",
@@ -46,16 +47,16 @@ export async function POST(request) {
 
     const subscriber = await Subscriber.findOneAndUpdate(
       { email: email.trim().toLowerCase() },
-      {
-        $set: {
+      buildSubscriberUpdate(
+        {
           firstName: firstName.trim(),
           whatsapp: whatsapp?.trim() || "",
           need: need?.trim() || "",
           source: offer.slug,
-          status: "subscribed",
           ...utm,
         },
-      },
+        marketingOptIn
+      ),
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
 
@@ -101,6 +102,7 @@ export async function POST(request) {
               ${whatsapp ? `<p style="margin:0 0 8px;"><strong>WhatsApp:</strong> ${safeWhatsapp}</p>` : ""}
               ${need ? `<p style="margin:0 0 8px;"><strong>Need:</strong> ${safeNeed}</p>` : ""}
               <p style="margin:0 0 8px;"><strong>Offer:</strong> ${offer.slug}</p>
+              <p style="margin:0 0 8px;"><strong>Marketing emails:</strong> ${marketingOptIn === true ? "Opted in" : "Not opted in"}</p>
               ${Number.isFinite(score) ? `<p style="margin:0 0 8px;"><strong>Scorecard result:</strong> ${score}/10${band ? ` — ${band}` : ""}</p>` : ""}
               ${utm.utmSource ? `<p style="margin:0;color:#9ca3af;font-size:12px;">UTM: ${safeUtm.utmSource} / ${safeUtm.utmMedium} / ${safeUtm.utmCampaign} / ${safeUtm.utmContent}</p>` : ""}
             `,

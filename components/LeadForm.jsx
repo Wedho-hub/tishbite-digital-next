@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import { trackEvent } from "@/lib/analytics";
+import MarketingOptIn from "@/components/MarketingOptIn";
 
 const NEED_OPTIONS = ["Website", "Social Media", "Branding", "Ads", "Not sure"];
 
@@ -19,6 +20,7 @@ export default function LeadForm({ offer, extraData }) {
   const rawId = useId().replace(/[^a-zA-Z0-9]/g, "");
 
   const [form, setForm] = useState({ firstName: "", email: "", whatsapp: "", need: "", preferredTime: "" });
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -82,6 +84,7 @@ export default function LeadForm({ offer, extraData }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          marketingOptIn,
           offerSlug: offer.slug,
           ...utm,
           ...extraData,
@@ -232,6 +235,8 @@ export default function LeadForm({ offer, extraData }) {
             ))}
           </select>
         </div>
+
+        <MarketingOptIn id={`${rawId}-marketingOptIn`} checked={marketingOptIn} onChange={setMarketingOptIn} />
 
         <motion.button
           type="submit"
