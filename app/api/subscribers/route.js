@@ -5,7 +5,7 @@ import { sendMail, brandedEmail } from "@/lib/mail";
 import { getOfferBySlug, LEAD_OFFER_EMAILS } from "@/lib/leadOffers";
 import { escapeHtml } from "@/lib/textToHtml";
 import { isValidEmail } from "@/lib/validate";
-import { buildSubscriberUpdate } from "@/lib/subscriberUpdate";
+import { buildSubscriberUpdate, CAMPAIGN_RECIPIENTS } from "@/lib/subscriberUpdate";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request) {
@@ -132,6 +132,7 @@ export async function GET(request) {
   const filter = {};
   if (status) filter.status = status;
   if (source) filter.source = source;
+  if (searchParams.get("campaign") === "1") Object.assign(filter, CAMPAIGN_RECIPIENTS);
 
   const subscribers = await Subscriber.find(filter).sort({ createdAt: -1 }).lean();
   return Response.json({ data: subscribers, total: subscribers.length });

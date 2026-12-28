@@ -2,6 +2,7 @@ import connectDB from "@/lib/db";
 import Campaign from "@/models/Campaign";
 import Subscriber from "@/models/Subscriber";
 import { requireAdmin } from "@/lib/auth";
+import { CAMPAIGN_RECIPIENTS } from "@/lib/subscriberUpdate";
 import { sendMail, brandedEmail } from "@/lib/mail";
 import { plainTextToEmailHtml } from "@/lib/textToHtml";
 
@@ -34,9 +35,9 @@ export async function POST(request) {
     return Response.json({ message: "Subject and body are required." }, { status: 400 });
   }
 
-  const recipients = await Subscriber.find({ status: "subscribed" }).select("email firstName unsubscribeToken").lean();
+  const recipients = await Subscriber.find(CAMPAIGN_RECIPIENTS).select("email firstName unsubscribeToken").lean();
   if (recipients.length === 0) {
-    return Response.json({ message: "No active subscribers to send to." }, { status: 400 });
+    return Response.json({ message: "No opted-in subscribers to send to." }, { status: 400 });
   }
 
   let sent = 0;

@@ -29,7 +29,7 @@ export default function ManageCampaignsPage() {
 
   const fetchSubscriberCount = async () => {
     try {
-      const res = await authFetch("/api/subscribers?status=subscribed");
+      const res = await authFetch("/api/subscribers?campaign=1");
       if (!res.ok) return;
       const data = await res.json();
       setSubscriberCount(data.total ?? null);
@@ -48,7 +48,7 @@ export default function ManageCampaignsPage() {
       setError("Subject and body are required.");
       return;
     }
-    if (!confirm(`Send this email to ${subscriberCount ?? "all"} active subscriber(s)? This can't be undone.`)) return;
+    if (!confirm(`Send this email to ${subscriberCount ?? "all"} opted-in subscriber(s)? This can't be undone.`)) return;
 
     setSending(true);
     try {
@@ -80,7 +80,7 @@ export default function ManageCampaignsPage() {
           New Broadcast
         </h2>
         <p className="text-[#0f2016]/50 text-xs mb-4">
-          Sends to every <strong>active</strong> subscriber{subscriberCount !== null ? ` (${subscriberCount} right now)` : ""}.
+          Sends to every <strong>opted-in</strong> subscriber{subscriberCount !== null ? ` (${subscriberCount} right now)` : ""}.
           Sent through your own Zoho Mail account — fine for smaller lists, but watch your daily send limit as it grows.
         </p>
 
