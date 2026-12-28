@@ -38,7 +38,7 @@ export default function ConsentBanner() {
         >
           <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-primary/15 shadow-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <p className="text-text-dark text-sm m-0 flex-1">
-              We use cookies for basic analytics to understand how visitors use this site, in line with POPIA. You can accept or decline —{" "}
+              If you accept, we use cookies to understand how visitors use this site and to measure our advertising. You can change your choice at any time —{" "}
               <Link href="/privacy-policy" className="text-primary font-semibold underline underline-offset-2">
                 read our Privacy Policy
               </Link>.
