@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   const canonical = `${BASE_URL}/services/${getPrimaryServiceForProduct(slug)?.slug ?? slug}`;
 
   return {
-    title: `${product.title} — Tishbite Digital`,
+    title: product.title,
     description: product.shortDescription,
     alternates: { canonical },
     openGraph: {
