@@ -27,7 +27,7 @@ export default function ManageLaptopsPage() {
     setError("");
     try {
       const res = await authFetch(`/api/laptops?page=${pg}&limit=10`);
-      if (!res.ok) throw new Error("Failed to load laptops");
+      if (!res.ok) throw new Error("Failed to load gadgets");
       const data = await res.json();
       setLaptops(data.data || data);
       setTotalPages(data.totalPages || 1);
@@ -92,9 +92,9 @@ export default function ManageLaptopsPage() {
         : await authFetch("/api/laptops", { method: "POST", body: formData });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || "Failed to save laptop");
+        throw new Error(err.message || "Failed to save gadget");
       }
-      setSuccess(editing ? "Laptop updated." : "Laptop created.");
+      setSuccess(editing ? "Gadget updated." : "Gadget created.");
       resetForm();
       fetchLaptops(page);
     } catch (err) {
@@ -119,12 +119,12 @@ export default function ManageLaptopsPage() {
   };
 
   const handleDelete = async (id) => {
-    if (!confirm("Delete this laptop?")) return;
+    if (!confirm("Delete this gadget?")) return;
     try {
       await authFetch(`/api/laptops/${id}`, { method: "DELETE" });
       fetchLaptops(page);
     } catch {
-      setError("Error deleting laptop");
+      setError("Error deleting gadget");
     }
   };
 
@@ -139,7 +139,7 @@ export default function ManageLaptopsPage() {
           className="text-base font-bold text-[#0f2016] mb-4"
           style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
         >
-          {editing ? "Edit Laptop" : "New Laptop"}
+          {editing ? "Edit Gadget" : "New Gadget"}
         </h2>
 
         {error && (
@@ -157,7 +157,7 @@ export default function ManageLaptopsPage() {
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Laptop title (e.g. Dell Latitude 5420)"
+            placeholder="Gadget name (e.g. Samsung Galaxy S23, Dell Latitude 5420)"
             disabled={submitting}
             className={inputBase}
           />
@@ -178,7 +178,7 @@ export default function ManageLaptopsPage() {
           </div>
           <div>
             <p className="text-[#0f2016]/50 text-xs mb-1.5">
-              Plain text — CPU, RAM, storage, screen, one per line
+              Plain text, one per line — e.g. storage, colour, battery, screen size, what&rsquo;s in the box
             </p>
             <textarea
               value={specs}
@@ -262,9 +262,9 @@ export default function ManageLaptopsPage() {
 
       {/* List */}
       <div className="bg-white rounded-2xl border border-[#0f2016]/8 overflow-hidden">
-        {loading && <p className="text-[#0f2016]/50 text-sm p-5">Loading laptops...</p>}
+        {loading && <p className="text-[#0f2016]/50 text-sm p-5">Loading gadgets...</p>}
         {!loading && laptops.length === 0 && (
-          <p className="text-[#0f2016]/50 text-sm p-5">No laptops found.</p>
+          <p className="text-[#0f2016]/50 text-sm p-5">No gadgets found.</p>
         )}
         {laptops.map((laptop, i) => (
           <div

@@ -137,7 +137,7 @@ function LaptopModal({ laptop, layoutId, onClose }) {
         <motion.button
           type="button"
           onClick={onClose}
-          aria-label="Close and return to laptop card"
+          aria-label="Close and return to the store"
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.15, type: "spring", stiffness: 300, damping: 16 }}
@@ -232,8 +232,8 @@ export default function StorePageContent({ initialLaptops = [] }) {
   return (
     <>
       <PageHeader
-        title="Laptops for Sale"
-        subtitle="Quality laptops at fair prices. Message us on WhatsApp to check availability."
+        title="Tech Gadgets for Sale"
+        subtitle="Quality tech gadgets at fair prices. Message us on WhatsApp to check availability."
         background="light"
       />
 
@@ -251,7 +251,7 @@ export default function StorePageContent({ initialLaptops = [] }) {
               className="text-3xl font-extrabold text-primary-dark mb-2"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
-              Available Laptops
+              Available Gadgets
             </h2>
             <p className="text-text-muted text-base max-w-xl">
               Click any listing for full specs and photos. Message us on WhatsApp to close the sale.
@@ -260,7 +260,7 @@ export default function StorePageContent({ initialLaptops = [] }) {
 
           {initialLaptops.length === 0 ? (
             <p className="text-text-muted text-base text-center py-16">
-              No laptops listed yet — check back soon!
+              No gadgets listed yet — check back soon!
             </p>
           ) : (
             <motion.div

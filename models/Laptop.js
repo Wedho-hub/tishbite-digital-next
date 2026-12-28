@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+// Every store listing, whatever the gadget. The store began as laptops only;
+// the model, collection and API keep that name so nothing has to migrate.
 const laptopSchema = new mongoose.Schema(
   {
     title: { type: String, required: true, trim: true },

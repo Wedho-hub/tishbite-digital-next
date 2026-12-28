@@ -23,7 +23,7 @@ export async function GET(request, { params }) {
   await connectDB();
   const { id } = await params;
   const laptop = await Laptop.findById(id).lean();
-  if (!laptop) return Response.json({ message: "Laptop not found" }, { status: 404 });
+  if (!laptop) return Response.json({ message: "Gadget not found" }, { status: 404 });
 
   return Response.json(laptop, {
     headers: { "Cache-Control": "public, max-age=60, s-maxage=120" },
@@ -37,7 +37,7 @@ export async function PUT(request, { params }) {
   await connectDB();
   const { id } = await params;
   const existingLaptop = await Laptop.findById(id);
-  if (!existingLaptop) return Response.json({ message: "Laptop not found" }, { status: 404 });
+  if (!existingLaptop) return Response.json({ message: "Gadget not found" }, { status: 404 });
 
   const contentType = request.headers.get("content-type") || "";
   let body = {};
@@ -100,7 +100,7 @@ export async function DELETE(request, { params }) {
   await connectDB();
   const { id } = await params;
   const laptop = await Laptop.findByIdAndDelete(id);
-  if (!laptop) return Response.json({ message: "Laptop not found" }, { status: 404 });
+  if (!laptop) return Response.json({ message: "Gadget not found" }, { status: 404 });
 
   const images = laptop.images || [];
   const imagePublicIds = laptop.imagePublicIds || [];
@@ -109,5 +109,5 @@ export async function DELETE(request, { params }) {
   );
 
   await pingIndexNow("/store");
-  return Response.json({ message: "Laptop deleted" });
+  return Response.json({ message: "Gadget deleted" });
 }

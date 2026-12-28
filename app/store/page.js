@@ -22,9 +22,9 @@ async function getLaptops() {
 }
 
 export const metadata = {
-  title: "Laptops for Sale",
+  title: "Tech Gadgets for Sale",
   description:
-    "Browse laptops for sale from Tishbite Digital. Message us on WhatsApp to check availability and close the sale.",
+    "Browse tech gadgets for sale from Tishbite Digital in Cape Town, South Africa. See photos, specs and prices, then message us on WhatsApp to check availability and buy.",
   alternates: { canonical: "https://www.tishbitedigital.co.za/store" },
 };
 
